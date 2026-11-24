@@ -1165,6 +1165,7 @@ export default function App() {
         <div style={{ fontSize:28, marginBottom:8 }}>🍽️</div>
         <p style={{ fontSize:13, fontWeight:700, color:textMuted, marginBottom:16 }}>Food Continent</p>
         <div style={{ display:"flex", justifyContent:"center", flexWrap:"wrap", gap:16, marginBottom:16 }}>
+          <a href="/guides" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Guides</a>
           <a href="/about" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>About</a>
           <a href="/contact" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Contact</a>
           <a href="/privacy" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Privacy Policy</a>
