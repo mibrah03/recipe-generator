@@ -1160,6 +1160,11 @@ export default function App() {
           </div>)}
           <button onClick={()=>findRestaurants(true)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF7A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 Find Different Restaurants</button>
         </div>}
+      {/* How it works */}
+      <div style={{ maxWidth:700, margin:"32px auto 0", padding:"0 20px" }}>
+        <h2 style={{ fontSize:18, fontWeight:800, color:darkMode?"#fff":"#111", marginBottom:8 }}>How Food Continent works</h2>
+        <p style={{ fontSize:13, lineHeight:1.8, color:textMuted }}>Pick a cuisine, add any dietary restrictions, and choose a type of dish. We show you several dishes with photos. Tap one to get a full recipe with ingredients, steps, nutrition and a shopping list. Not in the mood to cook? Switch to Eat Out to find real restaurants near you. New to a cuisine? Read our <a href="/guides" style={{ color:"#FF7A00" }}>cuisine guides</a>.</p>
+      </div>
       {/* Footer */}
       <div style={{ textAlign:"center", padding:"28px 20px 48px", borderTop:"1px solid "+(darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.08)"), marginTop:20, background:darkMode?"rgba(0,0,0,0.2)":"rgba(0,0,0,0.03)" }}>
         <div style={{ fontSize:28, marginBottom:8 }}>🍽️</div>

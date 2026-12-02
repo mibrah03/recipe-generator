@@ -87,6 +87,72 @@ const GUIDES = [
       { h: "Dishes to try first", p: "Green curry with chicken, pad thai, tom yum soup, and mango with sticky rice cover the main flavor styles." },
     ],
   },
+  {
+    slug: "ethiopian", flag: "🇪🇹", title: "Ethiopian Cooking: Injera, Spice Blends and Shared Plates",
+    summary: "Berbere, slow-cooked stews and eating together from one platter.",
+    intro: "Ethiopian meals are social. Food is served on a large shared platter lined with injera, a spongy sour flatbread, and everyone eats with their right hand, tearing off pieces of injera to scoop up stews and vegetables.",
+    sections: [
+      { h: "Injera", p: "Injera is traditionally made from teff, a tiny grain, fermented for a few days. The fermentation gives it a mild sour taste and a soft, porous texture that soaks up sauces. It acts as the plate, the utensil and part of the meal." },
+      { h: "Berbere and niter kibbeh", p: "Berbere is a deep red spice blend that usually includes chili, fenugreek, coriander, garlic and ginger. Niter kibbeh is butter clarified with spices. Together they give Ethiopian stews, called wat, their rich, warm character." },
+      { h: "Fasting and vegetarian food", p: "Many Ethiopians follow fasting days on which no animal products are eaten. As a result the cuisine has an excellent range of vegetable and lentil dishes, such as misir wat (red lentils) and gomen (collard greens)." },
+      { h: "Dishes to try first", p: "Misir wat, shiro (ground chickpea stew), doro wat (chicken stew with boiled eggs) and tibs (sautéed meat) are good places to start. A coffee ceremony traditionally ends the meal." },
+    ],
+  },
+  {
+    slug: "lebanese", flag: "🇱🇧", title: "Lebanese Cooking: Mezze, Herbs and Lemon",
+    summary: "Fresh herbs, olive oil and plates meant for sharing.",
+    intro: "Lebanese food is built around freshness: herbs, lemon, olive oil, garlic, grains and vegetables. A typical gathering begins with mezze, many small dishes placed in the center of the table for everyone to share.",
+    sections: [
+      { h: "Mezze", p: "Hummus, baba ganoush, tabbouleh, fattoush, stuffed grape leaves and small pastries are common. Tabbouleh is mostly parsley, with a little bulgur, tomato and mint, dressed in lemon and olive oil." },
+      { h: "Main dishes", p: "Grilled meats such as shish taouk (marinated chicken) and kafta, slow-cooked stews with rice, and kibbeh, a mixture of ground meat and bulgur, are popular. Garlic sauce, toum, is served with grilled chicken." },
+      { h: "Pantry basics", p: "Olive oil, lemon, garlic, tahini, chickpeas, bulgur, sumac, za'atar, allspice and pomegranate molasses show up in many recipes. Fresh flatbread is served with nearly every meal." },
+      { h: "Dishes to try first", p: "Hummus, tabbouleh, fattoush salad, chicken shawarma and lentil soup with lemon are easy to make at home." },
+    ],
+  },
+  {
+    slug: "korean", flag: "🇰🇷", title: "Korean Cooking: Fermented Flavor and Balance",
+    summary: "Gochujang, kimchi and the many small side dishes.",
+    intro: "A Korean meal is built around steamed rice, soup or stew, and several small side dishes called banchan. Fermented foods are central, and flavors tend to be bold, savory and a little spicy.",
+    sections: [
+      { h: "Fermented staples", p: "Kimchi, gochujang (chili paste), doenjang (soybean paste) and ganjang (soy sauce) provide much of the flavor. Fermentation develops deep savory taste and also preserves vegetables through the winter." },
+      { h: "Banchan", p: "Small dishes such as seasoned spinach, bean sprouts, pickled radish and braised potatoes are served alongside the main dish. They add variety and balance, and many can be made ahead and kept in the fridge." },
+      { h: "Cooking methods", p: "Grilling at the table, simmering in earthenware pots, and quick stir-frying are all common. Sesame oil, garlic, green onion and gochugaru (chili flakes) are used throughout." },
+      { h: "Dishes to try first", p: "Bibimbap, kimchi fried rice, bulgogi, kimchi jjigae (stew) and japchae (glass noodles) are good beginner choices." },
+    ],
+  },
+  {
+    slug: "greek", flag: "🇬🇷", title: "Greek Cooking: Olive Oil, Lemon and Oregano",
+    summary: "Simple, sunny food built on vegetables, grains and good oil.",
+    intro: "Greek cooking is the heart of the Mediterranean diet. Olive oil, lemon, oregano, tomatoes, beans and greens form the base, with fish, lamb and chicken eaten in moderate amounts.",
+    sections: [
+      { h: "Core flavors", p: "Extra virgin olive oil is used generously. Lemon juice, oregano, garlic, dill, mint and feta cheese bring brightness. Fresh seasonal vegetables are the starting point of many meals." },
+      { h: "Everyday dishes", p: "Gemista (stuffed tomatoes and peppers), fasolada (white bean soup), and briam (roasted vegetables) are home staples, often eaten at room temperature." },
+      { h: "Grilling and baking", p: "Souvlaki, grilled fish and roasted lamb with potatoes are popular. Baked dishes such as moussaka and spanakopita (spinach pie) are made for family gatherings." },
+      { h: "Dishes to try first", p: "Greek salad (no lettuce, just tomato, cucumber, onion, olives and feta), chicken souvlaki with tzatziki, and lemon potatoes are easy and rewarding." },
+    ],
+  },
+  {
+    slug: "moroccan", flag: "🇲🇦", title: "Moroccan Cooking: Tagines, Couscous and Warm Spice",
+    summary: "Slow cooking, sweet-and-savory pairings and fragrant spices.",
+    intro: "Moroccan cuisine blends Berber, Arab and Mediterranean influences. Slow-cooked stews, fragrant spices and the combination of sweet and savory flavors define the style.",
+    sections: [
+      { h: "The tagine", p: "A tagine is both the name of a stew and the conical clay pot it is cooked in. The shape returns steam to the pot, keeping meat tender with little liquid. A heavy lidded pot works well as a substitute." },
+      { h: "Spices and preserved lemon", p: "Cumin, ginger, turmeric, cinnamon, paprika and saffron are common. Ras el hanout is a blend of many spices. Preserved lemons add a salty, floral sharpness to chicken and vegetable dishes." },
+      { h: "Couscous", p: "Couscous is traditionally steamed several times over a stew and served on Fridays. Seven-vegetable couscous is a classic. Instant couscous is a quick everyday alternative." },
+      { h: "Dishes to try first", p: "Chicken tagine with olives and lemon, harira (tomato and chickpea soup), and lamb with prunes and almonds show the range of the cuisine." },
+    ],
+  },
+  {
+    slug: "peruvian", flag: "🇵🇪", title: "Peruvian Cooking: Citrus, Chilies and a Global Mix",
+    summary: "Ceviche, potatoes and the fusion of Andean, Spanish and Asian traditions.",
+    intro: "Peruvian food reflects Andean ingredients and the influence of Spanish, African, Chinese and Japanese immigrants. It is known for its bright citrus flavors and remarkable range of potatoes and chilies.",
+    sections: [
+      { h: "Ceviche", p: "Ceviche is raw fresh fish briefly marinated in lime juice with onion, chili and cilantro. The acid firms the fish within minutes. It should be made with very fresh fish and eaten right away." },
+      { h: "Ají peppers", p: "Ají amarillo, a fruity yellow chili, appears in sauces and stews. Peruvian cooks use chilies for flavor as much as heat." },
+      { h: "Chinese and Japanese influence", p: "Chifa, Chinese-Peruvian cooking, gave rise to lomo saltado, a stir-fry of beef, onions and tomatoes served with fries and rice. Nikkei cooking blends Japanese technique with Peruvian ingredients." },
+      { h: "Dishes to try first", p: "Lomo saltado, aji de gallina (creamy chicken), papa a la huancaína (potatoes in cheese sauce) and ceviche are good introductions." },
+    ],
+  },
 ];
 
 const wrap = { minHeight: "100vh", background: "#0B0B0F", fontFamily: "'Inter',system-ui,sans-serif", color: "#fff", padding: "40px 20px" };
