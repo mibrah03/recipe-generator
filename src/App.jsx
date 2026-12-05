@@ -549,6 +549,7 @@ export default function App() {
   const [cuisine, setCuisine] = useState("");
   const [mealStyle, setMealStyle] = useState(()=>load("pref_style",""));
   const [mealType, setMealType] = useState("");
+  const [craving, setCraving] = useState("");
   const [timeFilter, setTimeFilter] = useState(0);
   const [difficultyFilter, setDifficultyFilter] = useState("");
   const [darkMode, setDarkMode] = useState(() => load("darkMode", true));
@@ -679,14 +680,17 @@ export default function App() {
   };
 
   const generateOptions = async () => {
-    if (!cuisine) { setError("Search for a cuisine first"); return; }
-    if (mode === "random" && !mealType) { setError("Pick a meal type"); return; }
+    const wantText = craving.trim().slice(0,60);
+    if (!cuisine && !(mode === "random" && wantText)) { setError("Search for a cuisine, or type what you're craving"); return; }
+    if (mode === "random" && !mealType && !wantText) { setError("Pick a meal type, or type what you're craving"); return; }
     if (mode === "pantry" && pantryItems.length === 0) { setError("Add at least one ingredient"); return; }
     setError(""); setLoadingOptions(true); setDishOptions(null); setRecipe(null); setRecipeImage(null);
     const styleText = mealStyle ? ` Must be ${mealStyle}.` : "";
     const prompt = mode === "pantry"
       ? `Suggest 6 different authentic ${cuisine} dish ideas using these ingredients: ${pantryItems.join(", ")}.${styleText}`
-      : `Suggest 6 different authentic ${cuisine} ${mealType} dish ideas.${styleText}`;
+      : wantText
+        ? `Suggest 6 different dish ideas featuring or centered on "${wantText}"${cuisine ? `, in ${cuisine} style` : ", from different world cuisines"}${mealType ? `, as a ${mealType}` : ""}.${styleText}`
+        : `Suggest 6 different authentic ${cuisine} ${mealType} dish ideas.${styleText}`;
     try {
       const text = await callClaude(`${prompt} Respond ONLY with JSON: {"dishes":[{"name":"Dish Name","description":"One enticing sentence","time":25,"difficulty":"Easy","emoji":"🍜"}]}`, 500);
       const parsed = JSON.parse(text);
@@ -703,8 +707,8 @@ export default function App() {
   };
 
   const generateRecipe=async(overridePrompt)=>{
-    if(!cuisine){setError("Search for a cuisine first");return;}
-    if(mode==="random"&&!mealType){setError("Pick a meal type");return;}
+    if(!overridePrompt&&!cuisine&&!craving.trim()){setError("Search for a cuisine, or type what you're craving");return;}
+    if(!overridePrompt&&mode==="random"&&!mealType&&!craving.trim()){setError("Pick a meal type, or type what you're craving");return;}
     if(mode==="pantry"&&pantryItems.length===0){setError("Add at least one ingredient");return;}
     setError("");setLoading(true);setRecipe(null);setRecipeImage(null);setNutrition(null);setFeedback(null);
     const styleText=mealStyle?` The recipe must be ${mealStyle}.`:"";
@@ -886,6 +890,10 @@ export default function App() {
           <Dropdown icon="🥗" value={mealStyle} onChange={setMealStyle} options={MEAL_STYLES} placeholder="Any dietary style…"/>
           {tab==="cook"&&mode==="random"&&<>
             <Dropdown icon="🍽️" value={mealType} onChange={setMealType} options={MEAL_TYPES} placeholder="What type of dish?…"/>
+            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid "+(craving?"rgba(255,122,0,0.5)":"rgba(255,255,255,0.08)"), background:craving?"rgba(255,122,0,0.08)":"rgba(255,255,255,0.04)" }}>
+              <span>🥩</span>
+              <input value={craving} maxLength={60} onChange={e=>{setCraving(e.target.value);}} onKeyDown={e=>{if(e.key==="Enter")generateOptions();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:darkMode?"#fff":"#111", fontSize:16 }}/>
+            </div>
           </>}
           <Dropdown icon="🌐" value={language} onChange={setLanguage} options={LANGUAGES} placeholder="Language…"/>
           {tab==="cook"&&mode==="pantry"&&<div style={{ padding:"13px 16px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)" }}>
@@ -960,7 +968,7 @@ export default function App() {
                 <div key={i} onClick={async () => {
                   setDishOptions(null);
                   setRecipeImage(optionImages[dish.name] || null);
-                  await generateRecipe(`Generate a full authentic ${cuisine} recipe for "${dish.name}".${mealStyle ? ` Must be ${mealStyle}.` : ""}`);
+                  await generateRecipe(`Generate a full authentic${cuisine ? ` ${cuisine}` : ""} recipe for "${dish.name}".${mealStyle ? ` Must be ${mealStyle}.` : ""}`);
                 }} style={{ borderRadius:16, overflow:"hidden", border:"1px solid "+cardBorder, background:cardBg, cursor:"pointer", transition:"all 0.2s" }}
                 onMouseEnter={e => e.currentTarget.style.border="1px solid rgba(255,122,0,0.5)"}
                 onMouseLeave={e => e.currentTarget.style.border="1px solid "+cardBorder}>
