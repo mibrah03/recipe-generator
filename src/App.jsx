@@ -687,14 +687,14 @@ export default function App() {
     setError(""); setLoadingOptions(true); setDishOptions(null); setRecipe(null); setRecipeImage(null);
     const styleText = mealStyle ? ` Must be ${mealStyle}.` : "";
     const prompt = mode === "pantry"
-      ? `Suggest 6 different authentic ${cuisine} dish ideas using these ingredients: ${pantryItems.join(", ")}.${styleText}`
+      ? `Suggest 8 different authentic ${cuisine} dish ideas using these ingredients: ${pantryItems.join(", ")}.${styleText}`
       : wantText
-        ? `Suggest 6 different dish ideas featuring or centered on "${wantText}"${cuisine ? `, in ${cuisine} style` : ", from different world cuisines"}${mealType ? `, as a ${mealType}` : ""}.${styleText}`
-        : `Suggest 6 different authentic ${cuisine} ${mealType} dish ideas.${styleText}`;
+        ? `Suggest 8 different dish ideas featuring or centered on "${wantText}"${cuisine ? `, in ${cuisine} style` : ", from different world cuisines"}${mealType ? `, as a ${mealType}` : ""}.${styleText}`
+        : `Suggest 8 different authentic ${cuisine} ${mealType} dish ideas.${styleText}`;
     try {
-      const text = await callClaude(`${prompt} Respond ONLY with JSON: {"dishes":[{"name":"Dish Name","description":"One enticing sentence","time":25,"difficulty":"Easy","emoji":"🍜"}]}`, 500);
+      const text = await callClaude(`${prompt} Respond ONLY with JSON: {"dishes":[{"name":"Dish Name","description":"One enticing sentence","time":25,"difficulty":"Easy","emoji":"🍜"}]}`, 950);
       const parsed = JSON.parse(text);
-      setDishOptions(parsed.dishes.slice(0,4));
+      setDishOptions(parsed.dishes.slice(0,8));
       // Fetch images for all dishes in parallel
       const imgs = {};
       await Promise.all(parsed.dishes.map(async (dish) => {
