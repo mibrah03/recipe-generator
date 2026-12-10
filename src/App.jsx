@@ -543,6 +543,33 @@ function MapView({ restaurants, cuisine, onClose }) {
 }
 
 // ── MAIN APP ──────────────────────────────────────────────────────────────────
+// ── HOMEPAGE ICONS ───────────────────────────────────────────────────────────
+const sv = { fill:"none", stroke:"currentColor", strokeWidth:1.9, strokeLinecap:"round", strokeLinejoin:"round" };
+const Ico = {
+  search: (s=18)=><svg width={s} height={s} viewBox="0 0 24 24" {...sv} strokeWidth="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>,
+  user: (s=20)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>,
+  chev: (s=11)=><svg width={s} height={s} viewBox="0 0 12 12" {...sv} strokeWidth="2"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>,
+  pin: (s=24)=><svg width={s} height={s} viewBox="0 0 24 24"><path d="M12 22.5s-7.6-6.5-7.6-12.4a7.6 7.6 0 0 1 15.2 0C19.6 16 12 22.5 12 22.5z" fill="currentColor"/><circle cx="12" cy="10" r="2.9" fill="#fff"/></svg>,
+  fork: (s=22)=><svg width={s} height={s} viewBox="0 0 24 24" {...sv}><path d="M6.5 3v6.5a2.5 2.5 0 0 0 5 0V3M9 3v18M17.5 21V3c-2.6 1.6-3.7 4.6-3.7 8.2h3.7"/></svg>,
+  hat: (s=40)=><svg width={s} height={s} viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 22.5a6.5 6.5 0 0 1-1.2-12.8 7.5 7.5 0 0 1 14.4-1.3 6.5 6.5 0 0 1 5.5 12.4"/><path d="M11 22v11.5h18V22M11 28h18"/></svg>,
+  globe: (s=56)=><svg width={s} height={s} viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><circle cx="28" cy="28" r="22"/><ellipse cx="28" cy="28" rx="9.5" ry="22"/><path d="M6 28h44M9.5 17h37M9.5 39h37"/></svg>,
+  sparkles: (s=56)=><svg width={s} height={s} viewBox="0 0 56 56" fill="currentColor"><path d="M23 6c1.6 9.6 5.4 13.4 15 15-9.6 1.6-13.4 5.4-15 15-1.6-9.6-5.4-13.4-15-15 9.6-1.6 13.4-5.4 15-15z"/><path d="M42 30c.9 5.4 3 7.5 8.4 8.4-5.4.9-7.5 3-8.4 8.4-.9-5.4-3-7.5-8.4-8.4 5.4-.9 7.5-3 8.4-8.4z"/><path d="M42 6c.6 3.2 1.8 4.4 5 5-3.2.6-4.4 1.8-5 5-.6-3.2-1.8-4.4-5-5 3.2-.6 4.4-1.8 5-5z"/></svg>,
+  forkknife: (s=56)=><svg width={s} height={s} viewBox="0 0 56 56" fill="currentColor"><path d="M15 6c-1 0-1.6.6-1.6 1.8v13.5c0 3.2 1.8 5.4 4.7 6l-.7 22c0 1.6 1.2 2.7 2.6 2.7s2.6-1.1 2.6-2.7l-.7-22c2.9-.6 4.7-2.8 4.7-6V7.8c0-1.2-.6-1.8-1.6-1.8s-1.6.6-1.6 1.8v10.5h-1.6V7.8c0-1.2-.6-1.8-1.6-1.8s-1.6.6-1.6 1.8v10.5h-1.6V7.8C16.6 6.6 16 6 15 6zM41 6c-5 2.6-7.6 8.6-7.6 17.2 0 3.6 1.8 5.8 5 6.4l-.8 20.2c0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8V7.6C43.2 6.6 42.4 6 41 6z"/></svg>,
+  arrow: (s=18)=><svg width={s} height={s} viewBox="0 0 24 24" {...sv} strokeWidth="2.3"><path d="M4 12h15M13 6l6 6-6 6"/></svg>,
+  spark: (s=18)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M10 2c.8 5.6 2.4 7.2 8 8-5.6.8-7.2 2.4-8 8-.8-5.6-2.4-7.2-8-8 5.6-.8 7.2-2.4 8-8z"/><path d="M19 13c.4 2.6 1.4 3.6 4 4-2.6.4-3.6 1.4-4 4-.4-2.6-1.4-3.6-4-4 2.6-.4 3.6-1.4 4-4z"/></svg>,
+  burger: (s=22)=><svg width={s} height={s} viewBox="0 0 24 24" {...sv} strokeWidth="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>,
+};
+const POPULAR = [
+  { v:"Italian",  img:"/img/cuisine-italian.webp" },
+  { v:"Japanese", img:"/img/cuisine-japanese.webp" },
+  { v:"Chinese",  img:"/img/cuisine-chinese.webp" },
+  { v:"Indian",   img:"/img/cuisine-indian.webp" },
+  { v:"Mexican",  img:"/img/cuisine-mexican.webp" },
+];
+const HOME_CHIPS = ["Italian","Chinese","Indian","Mexican","Japanese"];
+const NAV_CUISINES = ["Italian","Japanese","Chinese","Indian","Mexican","Thai","Korean","Greek","Lebanese","Nigerian","Ethiopian","Sudanese","Iraqi","Moroccan","Peruvian","French"];
+
+
 export default function App() {
   const [tab, setTab] = useState("cook");
   const [mode, setMode] = useState("random");
@@ -552,7 +579,7 @@ export default function App() {
   const [craving, setCraving] = useState("");
   const [timeFilter, setTimeFilter] = useState(0);
   const [difficultyFilter, setDifficultyFilter] = useState("");
-  const [darkMode, setDarkMode] = useState(() => load("darkMode", true));
+  const darkMode = true; // results panel is always dark
   const [language, setLanguage] = useState("English");
   const [pantryInput, setPantryInput] = useState("");
   const [pantryItems, setPantryItems] = useState([]);
@@ -591,6 +618,19 @@ export default function App() {
   const [btnHover, setBtnHover] = useState(false);
   const [heroImg] = useState(()=>HERO_IMAGES[Math.floor(Math.random()*HERO_IMAGES.length)]);
   const [shuffledChips] = useState(()=>[...QUICK_CHIPS].sort(()=>Math.random()-0.5));
+  const [ingText, setIngText] = useState("");
+  const [showCustomize, setShowCustomize] = useState(false);
+  const [showAllCuisines, setShowAllCuisines] = useState(false);
+  const [navMenu, setNavMenu] = useState(null);
+  const resultsRef = useRef(null);
+  const scrollTo = (id) => setTimeout(()=>{ document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}); }, 60);
+  const parseIng = () => ingText.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,12);
+  const goHome = () => { setNavMenu(null); setDishOptions(null); setShowHistory(false); setShowFavourites(false); reset(); setError(""); window.scrollTo({top:0,behavior:"smooth"}); };
+  const pickCuisine = (v) => { setNavMenu(null); setCuisine(v); reset(); scrollTo("fc-create"); };
+  const pickAndGo = (v) => { setCuisine(v); reset(); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items, v); };
+  const onGenerate = () => { setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items); };
+  const findNearMe = () => { setNavMenu(null); setTab("eat"); setDishOptions(null); setShowHistory(false); setShowFavourites(false); findRestaurants(false); };
+  useEffect(()=>{ if((loadingOptions||loading||dishOptions||recipe||restaurants) && resultsRef.current){ resultsRef.current.scrollIntoView({behavior:"smooth",block:"start"}); } },[loadingOptions, loading, !!dishOptions, !!recipe, !!restaurants]);
   const todayCuisine = ALL_CUISINES[new Date().getDate()%ALL_CUISINES.length];
 
   // Firebase auth listener
@@ -617,7 +657,6 @@ export default function App() {
     try { await logOut(); setFavourites([]); } catch(e) {}
   };
 
-  const toggleDarkMode = () => { const next = !darkMode; setDarkMode(next); save("darkMode", next); };
   const toggleFav = async () => {
     if (!recipe) return;
     if (!user) { setShowSignInPrompt(true); return; }
@@ -679,18 +718,19 @@ export default function App() {
     return data.text;
   };
 
-  const generateOptions = async () => {
+  const generateOptions = async (itemsOverride, cuisineOverride) => {
+    const useCuisine = typeof cuisineOverride === "string" ? cuisineOverride : cuisine;
+    const items = Array.isArray(itemsOverride) ? itemsOverride : [];
     const wantText = craving.trim().slice(0,60);
-    if (!cuisine && !(mode === "random" && wantText)) { setError("Search for a cuisine, or type what you're craving"); return; }
-    if (mode === "random" && !mealType && !wantText) { setError("Pick a meal type, or type what you're craving"); return; }
-    if (mode === "pantry" && pantryItems.length === 0) { setError("Add at least one ingredient"); return; }
-    setError(""); setLoadingOptions(true); setDishOptions(null); setRecipe(null); setRecipeImage(null);
+    setError(""); setLoadingOptions(true); setDishOptions(null); setRecipe(null); setRecipeImage(null); setRestaurants(null);
     const styleText = mealStyle ? ` Must be ${mealStyle}.` : "";
-    const prompt = mode === "pantry"
-      ? `Suggest 8 different authentic ${cuisine} dish ideas using these ingredients: ${pantryItems.join(", ")}.${styleText}`
+    const typeText = mealType && mealType !== "any type of dish" ? ` ${mealType}` : "";
+    const cz = useCuisine ? `authentic ${useCuisine}` : "";
+    const prompt = items.length
+      ? `Suggest 8 different${cz ? " " + cz : ""} dish ideas using these ingredients: ${items.join(", ")}.${styleText}`
       : wantText
-        ? `Suggest 8 different dish ideas featuring or centered on "${wantText}"${cuisine ? `, in ${cuisine} style` : ", from different world cuisines"}${mealType ? `, as a ${mealType}` : ""}.${styleText}`
-        : `Suggest 8 different authentic ${cuisine} ${mealType} dish ideas.${styleText}`;
+        ? `Suggest 8 different dish ideas featuring or centered on "${wantText}"${useCuisine ? `, in ${useCuisine} style` : ", from different world cuisines"}${typeText ? `, as a${typeText}` : ""}.${styleText}`
+        : `Suggest 8 different${cz ? " " + cz : " popular"}${typeText} dish ideas${useCuisine ? "" : " from a variety of world cuisines"}.${styleText}`;
     try {
       const text = await callClaude(`${prompt} Respond ONLY with JSON: {"dishes":[{"name":"Dish Name","description":"One enticing sentence","time":25,"difficulty":"Easy","emoji":"🍜"}]}`, 950);
       const parsed = JSON.parse(text);
@@ -745,7 +785,7 @@ export default function App() {
   const regenerate=(thumbs)=>{setFeedback(thumbs);if(thumbs==="down"&&recipe)generateRecipe(`Generate a DIFFERENT authentic ${cuisine} ${mealType||"dish"} recipe. NOT ${recipe.name}.${mealStyle?` Must be ${mealStyle}.`:""}${timeFilter>0&&timeFilter<999?` Under ${timeFilter} minutes.`:""}`)};
 
   const findRestaurants=async(findDifferent=false)=>{
-    if(!cuisine){setError("Search for a cuisine first");return;}
+    
     setError("");setLoading(true);setRestaurants(null);setDishImages({});
     try {
       let lat=null,lng=null,locationLabel="your area";
@@ -753,20 +793,21 @@ export default function App() {
       const currentExcluded=findDifferent?[...(restaurants||[]).map(r=>r.name),...excludedRestaurants]:[];
       if(findDifferent)setExcludedRestaurants(currentExcluded);
       const styleText=mealStyle?` User prefers ${mealStyle}.`:"";
-      const eatIngText=eatIngredients.length>0?` User wants dishes featuring: ${eatIngredients.join(", ")}.`:"";
+      const ingList=eatIngredients.length?eatIngredients:ingText.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,8);
+      const eatIngText=ingList.length>0?` User wants dishes featuring: ${ingList.join(", ")}.`:"";
       const excludeText=currentExcluded.length>0?` Do NOT suggest: ${currentExcluded.join(", ")}.`:"";
       let restaurantData=[];
       try {
-        const placesRes=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat,lng,cuisine})});
+        const placesRes=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat,lng,cuisine:cuisine||""})});
         const placesData=await placesRes.json();
         if(placesRes.ok&&placesData.places?.length>0){
           const realPlaces=placesData.places.filter(p=>!currentExcluded.includes(p.name)).slice(0,3);
-          const enrichText=await callClaude(`These are real ${cuisine} restaurants near ${locationLabel}: ${realPlaces.slice(0,3).map(p=>p.name).join(", ")}.${styleText}${eatIngText} For each suggest 5 signature dishes. Respond ONLY with JSON: {"restaurants":[{"name":"Exact name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"]}]}`, 600);
+          const enrichText=await callClaude(`These are real ${cuisine||"local"} restaurants near ${locationLabel}: ${realPlaces.slice(0,3).map(p=>p.name).join(", ")}.${styleText}${eatIngText} For each suggest 5 signature dishes. Respond ONLY with JSON: {"restaurants":[{"name":"Exact name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"]}]}`, 600);
           const enriched=JSON.parse(enrichText);
           restaurantData=enriched.restaurants.map((r,idx)=>{const real=realPlaces[idx];const priceMap={"PRICE_LEVEL_FREE":"Free","PRICE_LEVEL_INEXPENSIVE":"$","PRICE_LEVEL_MODERATE":"$$","PRICE_LEVEL_EXPENSIVE":"$$$","PRICE_LEVEL_VERY_EXPENSIVE":"$$$$"};return{...r,name:real?.name||r.name,address:real?.address||"",rating:real?.rating||null,priceRange:real?.priceLevel?(priceMap[real.priceLevel]||"$$"):"$$",isOpen:real?.isOpen??null,placeId:real?.placeId||null,mapsUri:real?.mapsUri||null,isReal:true,lat,lng};});
         } else throw new Error("No places");
       } catch(e) {
-        const text=await callClaude(`User wants ${cuisine} food near ${locationLabel}.${styleText}${eatIngText}${excludeText} Suggest 3 DIFFERENT ${cuisine} restaurant types with 5 signature dishes each. Respond ONLY with JSON: {"restaurants":[{"name":"Name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"],"priceRange":"$$","searchTip":"Google Maps term"}]}`, 500);
+        const text=await callClaude(`User wants ${cuisine||"local"} food near ${locationLabel}.${styleText}${eatIngText}${excludeText} Suggest 3 DIFFERENT ${cuisine||"local"} restaurant types with 5 signature dishes each. Respond ONLY with JSON: {"restaurants":[{"name":"Name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"],"priceRange":"$$","searchTip":"Google Maps term"}]}`, 500);
         const parsed=JSON.parse(text);
         restaurantData=parsed.restaurants.map(r=>({...r,isReal:false,lat,lng}));
       }
@@ -808,6 +849,112 @@ export default function App() {
 
   const css=`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+    .fc-wrap{background:linear-gradient(180deg,#FEFAF7 0%,#FDF4EE 30%,#FEF6F0 52%,#FEFAF8 100%);min-height:100vh;color:#111;overflow-x:hidden}
+    .fc-nav{height:86px;display:flex;align-items:center;padding:0 32px;position:relative;z-index:60}
+    .fc-logo{display:flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;text-align:left}
+    .fc-logo img{height:68px;width:auto;display:block}
+    .fc-logo span{font-size:24px;font-weight:800;line-height:.98;color:#1c1c1c;letter-spacing:-.4px}
+    .fc-links{display:flex;align-items:center;gap:42px;margin-left:78px;flex:1;height:100%}
+    .fc-nw{position:relative;height:100%;display:flex;align-items:center}
+    .fc-link{position:relative;font-size:15.5px;font-weight:500;color:#222;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:100%;font-family:inherit;text-decoration:none}
+    .fc-link.on{color:#FF6A00}
+    .fc-link.on:after{content:"";position:absolute;left:0;right:0;bottom:19px;height:3px;border-radius:2px;background:#FF6A00}
+    .fc-right{margin-left:auto;display:flex;align-items:center;gap:0}
+    .fc-search{width:244px;height:42px;border:1px solid #DDD;border-radius:21px;background:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px;padding:0 16px;color:#777;font-size:14px;cursor:pointer;font-family:inherit;text-align:left}
+    .fc-prof{width:36px;height:36px;border-radius:50%;border:1.6px solid #BDBDBD;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:20px;color:#111;padding:0;overflow:hidden}
+    .fc-prof img{width:100%;height:100%;object-fit:cover}
+    .fc-burger{display:none;background:none;border:none;color:#111;cursor:pointer;margin-left:10px;padding:6px}
+    .fc-menu{position:absolute;top:74px;left:-14px;background:#fff;border-radius:16px;box-shadow:0 16px 50px rgba(0,0,0,.16);padding:8px;min-width:210px;z-index:60}
+    .fc-menu.grid{display:grid;grid-template-columns:repeat(2,1fr);min-width:300px}
+    .fc-menu.rt{left:auto;right:0;top:56px}
+    .fc-mi{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:10px;font-size:14px;background:none;border:none;cursor:pointer;color:#222;font-family:inherit;text-decoration:none}
+    .fc-mi:hover{background:#FFF1E6;color:#E55A00}
+    .fc-mobile{display:none}
+    .fc-hero{position:relative;text-align:center;padding:36px 20px 0}
+    .fc-hl{position:absolute;left:0;top:34px;width:270px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);mask-composite:intersect}
+    .fc-hr{position:absolute;right:0;top:0;width:223px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 4%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 4%,#000 88%,transparent 100%);mask-composite:intersect}
+    .fc-badge{position:relative;z-index:3;display:inline-flex;align-items:center;gap:9px;background:#F1F9EA;border:1px solid #D5EBC6;color:#2F8A1F;border-radius:22px;padding:9px 22px;font-size:14px;font-weight:700;letter-spacing:.4px}
+    .fc-badge svg{color:#FF8A00}
+    .fc-h1{position:relative;z-index:3;font-size:56px;font-weight:800;line-height:1.08;letter-spacing:-1.6px;color:#131313;margin:18px auto 0;max-width:700px}
+    .fc-eat{font-family:'Caveat',cursive;font-style:italic;font-weight:700;color:#FF6A00;font-size:1.3em;position:relative;display:inline-block;line-height:.8;margin:0 8px 0 4px;letter-spacing:0}
+    .fc-eat svg{position:absolute;left:-3%;bottom:-12px;width:106%;height:16px}
+    .fc-sub{position:relative;z-index:3;font-size:21px;color:#262626;margin-top:14px;font-weight:400}
+    .fc-card{position:relative;z-index:5;max-width:892px;margin:28px auto 0;background:#fff;border-radius:28px;box-shadow:0 14px 50px rgba(255,106,0,.12),0 2px 8px rgba(0,0,0,.04);padding:22px 30px 28px;text-align:left}
+    .fc-ct{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;color:#111}
+    .fc-ct svg{color:#FF6A00}
+    .fc-row{display:flex;align-items:stretch;gap:24px;margin-top:10px}
+    .fc-ing{flex:0 0 330px;position:relative;height:66px;border:1px solid #E6E6E6;border-radius:34px;display:flex;align-items:center;padding:0 22px;gap:14px;background:#fff;color:#555;align-self:center}
+    .fc-ing input{flex:1;border:none;outline:none;background:transparent;font-size:16px!important;font-family:inherit;height:100%;color:#111;position:relative;z-index:2;min-width:0}
+    .fc-ph{position:absolute;left:60px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8a8a8a;font-size:15.5px;line-height:1.35;z-index:1}
+    .fc-ph span{display:block;color:#666}
+    .fc-div{width:1px;background:#E8E8E8;margin:0}
+    .fc-cz{flex:1;min-width:0}
+    .fc-czt{font-size:15px;font-weight:700;color:#111;margin-top:6px}
+    .fc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .fc-chip{padding:7px 10px;border-radius:20px;border:1px solid #E3E3E3;background:#fff;font-size:13px;color:#222;cursor:pointer;font-family:inherit;white-space:nowrap}
+    .fc-chip.on{background:#FF6A00;border-color:#FF6A00;color:#fff;font-weight:600}
+    .fc-go{width:100%;height:50px;margin-top:20px;border:none;border-radius:27px;background:#FF6A00;color:#fff;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;box-shadow:0 8px 24px rgba(255,106,0,.3)}
+    .fc-go:disabled{opacity:.7;cursor:not-allowed}
+    .fc-more{display:block;margin:14px auto 0;background:none;border:none;color:#888;font-size:13px;cursor:pointer;font-family:inherit}
+    .fc-cust{margin-top:12px;background:#0B0B0F;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+    .fc-ban{position:relative;width:calc(100% - 120px);max-width:1153px;margin:46px auto 0;min-height:103px;background:#FEF1E5;border-radius:24px;display:flex;align-items:center;padding:0 30px;gap:22px;z-index:4}
+    .fc-ban .pin{color:#FF6A00;flex-shrink:0}
+    .fc-ban h3{font-size:21px;font-weight:800;color:#111;line-height:1.2}
+    .fc-ban p{font-size:15px;color:#444;margin-top:3px}
+    .fc-bdiv{width:1px;align-self:stretch;background:#EBCDB8;margin:22px 8px;opacity:.7}
+    .fc-find{display:flex;align-items:center;gap:8px;border:1.5px solid #FF6A00;color:#FF6A00;background:#fff;border-radius:26px;padding:11px 24px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+    .fc-find svg{flex-shrink:0}
+    .fc-bld{position:absolute;right:0;bottom:-7px;height:145px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70px);mask-image:linear-gradient(90deg,transparent 0,#000 70px)}
+    .fc-ban .bt{position:relative;z-index:2}
+    .fc-feat{max-width:1180px;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 24px}
+    .fc-fi{display:flex;align-items:center;gap:14px;padding:0 14px}
+    .fc-fi+.fc-fi{border-left:1px solid #E6DED8}
+    .fc-fi .ic{color:#FF6A00;flex-shrink:0}
+    .fc-fi h4{font-size:19.5px;font-weight:800;color:#111;white-space:nowrap}
+    .fc-fi p{font-size:15.5px;color:#555;line-height:1.35;margin-top:4px}
+    .fc-pop{position:relative;max-width:1170px;margin:58px auto 0;padding:0 56px 90px}
+    .fc-pt{display:flex;align-items:center;justify-content:center;gap:24px;font-size:34px;font-weight:800;color:#111;letter-spacing:-.5px}
+    .fc-pt:before,.fc-pt:after{content:"";height:2px;width:150px;background:#F6A860}
+    .fc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+    .fc-cc{border:none;padding:0;background:none;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.14);display:block;transition:transform .2s}
+    .fc-cc:hover{transform:translateY(-3px)}
+    .fc-cc img{display:block;width:100%;height:auto}
+    .fc-ex{display:flex;align-items:center;gap:10px;margin:34px auto 0;border:1.5px solid #FF6A00;color:#FF6A00;background:#fff;border-radius:30px;padding:14px 34px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+    .fc-all{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+    .fc-wave{position:absolute;left:calc(50% - 50vw);bottom:0;width:100vw;height:90px;pointer-events:none;z-index:0}
+    .fc-res{position:relative;z-index:5;max-width:640px;margin:10px auto 44px;background:#0B0B0F;color:#fff;border-radius:28px;padding:22px 16px calc(40px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .fc-info{background:#FDEFE3;padding:6px 20px 8px;position:relative;z-index:2}.fc-info>div{max-width:700px;margin:0 auto}
+    .fc-foot{text-align:center;padding:24px 20px 48px;background:#FDEFE3}
+    @media (max-width:860px){
+      .fc-nav{height:68px;padding:0 16px}
+      .fc-logo img{height:48px}.fc-logo span{font-size:19px}
+      .fc-links{display:none}
+      .fc-search{width:40px;padding:0;justify-content:center}.fc-search .t{display:none}
+      .fc-prof{margin-left:10px}
+      .fc-burger{display:flex}
+      .fc-mobile{display:block;position:absolute;top:68px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 16px 50px rgba(0,0,0,.18);padding:8px;z-index:70}
+      .fc-hero{padding-top:20px}
+      .fc-hl,.fc-hr{display:none}
+      .fc-ph{font-size:13px;left:54px;right:12px;white-space:nowrap;overflow:hidden}.fc-ph span{overflow:hidden;text-overflow:ellipsis}
+      .fc-fi h4{white-space:normal}
+      .fc-h1{font-size:36px;letter-spacing:-1px}.fc-sub{font-size:16px}
+      .fc-card{margin:26px 14px 0;padding:18px 16px 20px;border-radius:24px}
+      .fc-ct{font-size:20px}
+      .fc-row{flex-direction:column;gap:14px}.fc-div{display:none}
+      .fc-ing{height:60px;align-self:stretch;flex:none;width:auto}
+      .fc-ban{width:calc(100% - 28px);flex-wrap:wrap;padding:18px 16px;gap:12px;min-height:0;margin-top:30px}
+      .fc-bdiv{display:none}.fc-bld{display:none}
+      .fc-ban .bt{flex:1;min-width:0}
+      .fc-find{width:100%;justify-content:center}
+      .fc-feat{grid-template-columns:1fr;gap:20px;margin-top:30px}
+      .fc-fi+.fc-fi{border-left:none}.fc-fi{padding:0 8px}
+      .fc-pop{padding:0 16px 70px;margin-top:40px}
+      .fc-pt{font-size:25px;gap:12px}.fc-pt:before,.fc-pt:after{width:28px}
+      .fc-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+      .fc-cc{flex:0 0 170px;scroll-snap-align:start}
+      .fc-res{margin:10px 12px 0;border-radius:24px}
+    }
     @keyframes spin{to{transform:rotate(360deg);}}
     @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
     @keyframes shimmer{from{background-position:-200% 0;}to{background-position:200% 0;}}
@@ -821,9 +968,11 @@ export default function App() {
     html{-webkit-text-size-adjust:100%;}
     body{overscroll-behavior-y:contain;}
   `;
+  const hasResults = !!(error||loadingOptions||loading||dishOptions||recipe||restaurants||showHistory||showFavourites);
 
   return (
-    <div style={{ minHeight:"100vh", background:bg, fontFamily:"'Inter','SF Pro Display',-apple-system,system-ui,sans-serif", color:darkMode?"#fff":"#111", overflowX:"hidden", transition:"background 0.3s, color 0.3s" }}>
+
+    <div className="fc-wrap" style={{ fontFamily:"'Inter','SF Pro Display',-apple-system,system-ui,sans-serif" }}>
       <style>{css}</style>
       {showCooking&&recipe&&<CookingMode recipe={recipe} onClose={()=>setShowCooking(false)}/>}
       {showShopping&&recipe&&<ShoppingList ingredients={recipe.ingredients.map(i=>scaleIng(i))} onClose={()=>setShowShopping(false)}/>}
@@ -832,86 +981,156 @@ export default function App() {
       {showMap&&restaurants&&<MapView restaurants={restaurants} cuisine={cuisine} onClose={()=>setShowMap(false)}/>}
       {subIngredient&&<SubstitutionModal ingredient={subIngredient} cuisine={cuisine} onClose={()=>setSubIngredient(null)}/>}
 
+      {showSignInPrompt&&<div onClick={()=>setShowSignInPrompt(false)} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.55)", zIndex:300, display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
+        <div onClick={e=>e.stopPropagation()} style={{ background:"#fff", borderRadius:24, padding:"30px 26px 24px", maxWidth:360, width:"100%", textAlign:"center", boxShadow:"0 30px 80px rgba(0,0,0,0.35)" }}>
+          <div style={{ fontSize:40, marginBottom:10 }}>❤️</div>
+          <h3 style={{ fontSize:21, fontWeight:800, color:"#111", marginBottom:8 }}>Save your favourite recipes</h3>
+          <p style={{ fontSize:14, color:"#666", lineHeight:1.6, marginBottom:20 }}>Sign in with Google to save recipes and find them again on any device.</p>
+          <button onClick={async()=>{ setPendingSave(true); await handleSignIn(); setShowSignInPrompt(false); }} style={{ width:"100%", padding:"14px", borderRadius:14, border:"1px solid #ddd", background:"#fff", color:"#222", fontSize:15, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:10 }}>
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            Continue with Google
+          </button>
+          <button onClick={()=>setShowSignInPrompt(false)} style={{ marginTop:12, background:"none", border:"none", color:"#999", fontSize:13, cursor:"pointer" }}>Not now</button>
+        </div>
+      </div>}
+
+      {navMenu&&<div onClick={()=>setNavMenu(null)} style={{ position:"fixed", inset:0, zIndex:40 }}/>}
+
+      {/* NAVBAR */}
+      <div className="fc-nav">
+        <button className="fc-logo" onClick={goHome} aria-label="Food Continent home">
+          <img src="/img/logo.webp" alt="" style={{ mixBlendMode:"multiply" }}/>
+          <span>Food<br/>Continent</span>
+        </button>
+        <div className="fc-links">
+          <div className="fc-nw"><button className="fc-link on" onClick={goHome}>Home</button></div>
+          <div className="fc-nw" style={{ zIndex:50 }}>
+            <button className="fc-link" onClick={()=>setNavMenu(navMenu==="recipes"?null:"recipes")}>Recipes {Ico.chev()}</button>
+            {navMenu==="recipes"&&<div className="fc-menu">
+              <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowSearch(true);}}>🔍 Search recipes</button>
+              <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowHistory(true);scrollTo("fc-results");}}>🕐 Recent recipes</button>
+              <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowFavourites(true);scrollTo("fc-results");}}>❤️ Saved recipes</button>
+              <a className="fc-mi" href="/guides">📖 Cuisine guides</a>
+            </div>}
+          </div>
+          <div className="fc-nw" style={{ zIndex:50 }}>
+            <button className="fc-link" onClick={()=>setNavMenu(navMenu==="cuisines"?null:"cuisines")}>Cuisines {Ico.chev()}</button>
+            {navMenu==="cuisines"&&<div className="fc-menu grid">
+              {NAV_CUISINES.map(c=><button key={c} className="fc-mi" onClick={()=>pickCuisine(c)}>{c}</button>)}
+            </div>}
+          </div>
+          <div className="fc-nw"><button className="fc-link" onClick={findNearMe}>Restaurants</button></div>
+          <div className="fc-nw"><a className="fc-link" href="/about">About</a></div>
+        </div>
+        <div className="fc-right">
+          <button className="fc-search" onClick={()=>setShowSearch(true)} aria-label="Search recipes">{Ico.search()}<span className="t">Search recipes, cuisines…</span></button>
+          <div className="fc-nw" style={{ zIndex:50 }}>
+            <button className="fc-prof" aria-label="Account" onClick={()=>{ if(user) setNavMenu(navMenu==="profile"?null:"profile"); else handleSignIn(); }}>
+              {user?.photoURL?<img src={user.photoURL} alt="" referrerPolicy="no-referrer"/>:Ico.user()}
+            </button>
+            {navMenu==="profile"&&user&&<div className="fc-menu rt">
+              <div style={{ padding:"8px 14px 6px", fontSize:12, color:"#888" }}>{user.displayName||user.email}</div>
+              <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowFavourites(true);scrollTo("fc-results");}}>❤️ Saved recipes</button>
+              <button className="fc-mi" onClick={()=>{setNavMenu(null);handleSignOut();}}>Sign out</button>
+            </div>}
+          </div>
+          <button className="fc-burger" aria-label="Menu" onClick={()=>setNavMenu(navMenu==="mobile"?null:"mobile")}>{Ico.burger()}</button>
+        </div>
+        {navMenu==="mobile"&&<div className="fc-mobile">
+          <button className="fc-mi" onClick={goHome}>🏠 Home</button>
+          <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowSearch(true);}}>🔍 Search recipes</button>
+          <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowHistory(true);scrollTo("fc-results");}}>🕐 Recent recipes</button>
+          <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowFavourites(true);scrollTo("fc-results");}}>❤️ Saved recipes</button>
+          <button className="fc-mi" onClick={()=>{setNavMenu(null);scrollTo("fc-popular");}}>🌍 Cuisines</button>
+          <button className="fc-mi" onClick={findNearMe}>📍 Restaurants near me</button>
+          <a className="fc-mi" href="/guides">📖 Cuisine guides</a>
+          <a className="fc-mi" href="/about">ℹ️ About</a>
+          {user&&<button className="fc-mi" onClick={()=>{setNavMenu(null);handleSignOut();}}>Sign out</button>}
+        </div>}
+      </div>
+
       {/* HERO */}
-      <div style={{ position:"relative", height:"min(380px,55vw)", minHeight:260, overflow:"hidden" }}>
-        <img src={heroImg} alt="Food" style={{ width:"100%", height:"100%", objectFit:"cover", filter:"brightness(0.3)" }}/>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,rgba(11,11,15,0.1) 0%,rgba(11,11,15,0.65) 60%,#0B0B0F 100%)" }}/>
-        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", justifyContent:"flex-end", padding:"0 20px 28px" }}>
-          <div style={{ animation:"fadeUp 0.6s ease" }}>
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end" }}>
-              <div>
-                <div onClick={()=>{setCuisine(todayCuisine.value);reset();}} style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(255,122,0,0.15)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"4px 12px", marginBottom:10, cursor:"pointer" }}>
-                  <span style={{ width:6, height:6, borderRadius:"50%", background:"#FF7A00", animation:"pulse 2s infinite", display:"inline-block" }}/>
-                  <span style={{ fontSize:11, fontWeight:600, color:"#FF7A00", letterSpacing:1, textTransform:"uppercase" }}>Today · {todayCuisine.label}</span>
-                </div>
-                <h1 style={{ fontSize:"clamp(22px,6vw,30px)", fontWeight:900, lineHeight:1.15, marginBottom:8, letterSpacing:"-0.5px" }}>What Should I<br/><span style={{ background:"linear-gradient(90deg,#FF7A00,#FFC857)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Cook Tonight?</span></h1>
-              </div>
-              {/* Search button */}
-<div style={{ display:"flex", gap:8, flexShrink:0, marginBottom:8 }}>
-                <button onClick={toggleDarkMode} style={{ background:"rgba(255,255,255,0.08)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:14, padding:"10px 12px", color:"#fff", fontSize:16, cursor:"pointer", minHeight:44, minWidth:44 }}>{darkMode?"☀️":"🌙"}</button>
-                <button onClick={()=>setShowSearch(true)} style={{ background:"rgba(255,255,255,0.08)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:14, padding:"10px 14px", color:"#fff", fontSize:13, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", gap:6, minHeight:44 }}>🔍 Search</button>
+      <div className="fc-hero">
+        <img className="fc-hl" src="/img/hero-left.webp" alt="" />
+        <img className="fc-hr" src="/img/hero-right.webp" alt="" />
+        <div className="fc-badge">{Ico.spark(17)}FREE AI FOOD GENERATOR</div>
+        <h1 className="fc-h1">What would you like<br/>to <span className="fc-eat">eat<svg viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 11C28 3 70 2 118 6" fill="none" stroke="#FF6A00" strokeWidth="4" strokeLinecap="round"/></svg></span> today?</h1>
+        <p className="fc-sub">Discover recipes from over 40 cuisines around the world.</p>
+
+        <div className="fc-card" id="fc-create">
+          <div className="fc-ct">{Ico.hat(40)}<span>Create your recipe</span></div>
+          <div className="fc-row">
+            <label className="fc-ing">
+              {Ico.fork(24)}
+              {!ingText&&<div className="fc-ph">What ingredients do you have?<span>e.g. chicken, rice, garlic, onions…</span></div>}
+              <input value={ingText} maxLength={120} onChange={e=>setIngText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} aria-label="Ingredients you have"/>
+            </label>
+            <div className="fc-div"/>
+            <div className="fc-cz">
+              <div className="fc-czt">Choose a cuisine</div>
+              <div className="fc-chips">
+                <button className={"fc-chip"+(!cuisine?" on":"")} onClick={()=>{setCuisine("");reset();}}>Any</button>
+                {cuisine&&!HOME_CHIPS.includes(cuisine)&&<button className="fc-chip on" onClick={()=>{setCuisine("");reset();}}>{cuisine} ✕</button>}
+                {HOME_CHIPS.map(c=><button key={c} className={"fc-chip"+(cuisine===c?" on":"")} onClick={()=>{setCuisine(c);reset();}}>{c}</button>)}
               </div>
             </div>
           </div>
+          <button className="fc-go" onClick={onGenerate} disabled={loading||loadingOptions}>
+            {(loading||loadingOptions)?<><span style={{ width:18, height:18, borderRadius:"50%", border:"2px solid rgba(255,255,255,0.4)", borderTopColor:"#fff", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"Finding dishes…":"Creating your recipe…"}</>:<>{Ico.spark(20)}Generate My Recipe {Ico.arrow(20)}</>}
+          </button>
+          <button className="fc-more" onClick={()=>setShowCustomize(!showCustomize)}>{showCustomize?"Hide options ▴":"More options: all cuisines, diet, dish type, language ▾"}</button>
+          {showCustomize&&<div className="fc-cust">
+            <CuisineSearch cuisine={cuisine} setCuisine={(v)=>{setCuisine(v);reset();}}/>
+            <Dropdown icon="🥗" value={mealStyle} onChange={setMealStyle} options={MEAL_STYLES} placeholder="Any dietary style…"/>
+            <Dropdown icon="🍽️" value={mealType} onChange={setMealType} options={MEAL_TYPES} placeholder="What type of dish?…"/>
+            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)" }}>
+              <span>🥩</span>
+              <input value={craving} maxLength={60} onChange={e=>setCraving(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:"#fff", fontSize:16 }}/>
+            </div>
+            <Dropdown icon="🌐" value={language} onChange={setLanguage} options={LANGUAGES} placeholder="Language…"/>
+          </div>}
         </div>
       </div>
 
-      <div style={{ padding:"0 16px calc(80px + env(safe-area-inset-bottom, 0px))", maxWidth:600, margin:"0 auto" }}>
-
-        {/* Cook / Eat Out */}
-        <div style={{ marginTop:-16, marginBottom:20 }}>
-          <div style={{ display:"flex", background:darkMode?"rgba(255,255,255,0.04)":"rgba(0,0,0,0.05)", borderRadius:18, padding:4, border:"1px solid "+(darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.08)"), position:"relative" }}>
-            <div style={{ position:"absolute", top:4, bottom:4, left:tab==="cook"?4:"calc(50% + 2px)", width:"calc(50% - 6px)", background:"linear-gradient(135deg,#FF7A00,#FFC857)", borderRadius:14, transition:"left 0.35s cubic-bezier(0.4,0,0.2,1)", boxShadow:"0 4px 20px rgba(255,122,0,0.4)" }}/>
-            {[["cook","👨‍🍳 Cook"],["eat","🍴 Eat Out"]].map(([val,lbl])=><button key={val} onClick={()=>{setTab(val);reset();setEatIngredients([]);setEatIngInput("");}} style={{ flex:1, padding:"13px 0", border:"none", background:"transparent", color:tab===val?"#0B0B0F":darkMode?"rgba(255,255,255,0.4)":"rgba(0,0,0,0.5)", fontSize:14, fontWeight:tab===val?800:500, cursor:"pointer", position:"relative", zIndex:1, borderRadius:14, transition:"color 0.3s", minHeight:48 }}>{lbl}</button>)}
-          </div>
+      {/* RESTAURANT BANNER */}
+      <div className="fc-ban">
+        <span className="pin">{Ico.pin(44)}</span>
+        <div className="bt">
+          <h3>Not sure what to eat?</h3>
+          <p>Find restaurants near you and discover somewhere new.</p>
         </div>
+        <div className="fc-bdiv"/>
+        <button className="fc-find" onClick={findNearMe} style={{ position:"relative", zIndex:2 }}>{Ico.pin(18)}Find Restaurants Near Me {Ico.arrow(17)}</button>
+        <img className="fc-bld" src="/img/banner.webp" alt=""/>
+      </div>
 
-        {/* Quick Chips */}
-        <div style={{ marginBottom:18 }}>
-          <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5, marginBottom:8 }}>Quick Pick</p>
-          <div style={{ display:"flex", gap:7, overflowX:"auto", paddingBottom:6, WebkitOverflowScrolling:"touch" }}>
-            {shuffledChips.map(c=>{const active=cuisine===c.value;return<button key={c.value} onClick={()=>{setCuisine(c.value);reset();}} style={{ flexShrink:0, padding:"8px 14px", borderRadius:20, border:"1px solid "+(active?"rgba(255,122,0,0.8)":chipBorder), background:active?"rgba(255,122,0,0.15)":chipBg, color:active?"#FF7A00":chipColor, fontSize:12, fontWeight:active?700:400, cursor:"pointer", boxShadow:active?"0 0 16px rgba(255,122,0,0.2)":"none", transition:"all 0.2s", whiteSpace:"nowrap", minHeight:36 }}>{c.label}</button>;})}
+      {/* FEATURES */}
+      <div className="fc-feat">
+        <div className="fc-fi"><span className="ic">{Ico.globe(58)}</span><div><h4>Explore 40+ Cuisines</h4><p>From Italian to Japanese,<br/>find your favorite.</p></div></div>
+        <div className="fc-fi"><span className="ic">{Ico.sparkles(58)}</span><div><h4>Powered by AI</h4><p>Get personalized recipes<br/>in seconds.</p></div></div>
+        <div className="fc-fi"><span className="ic">{Ico.forkknife(58)}</span><div><h4>Discover Local Restaurants</h4><p>Find great places to eat near you.</p></div></div>
+      </div>
+
+      {/* POPULAR CUISINES */}
+      <div className="fc-pop" id="fc-popular">
+        <svg className="fc-wave" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 62C200 12 420 4 640 38S1040 88 1200 26V90H0z" fill="#FDEFE3"/></svg>
+        <div style={{ position:"relative", zIndex:1 }}>
+          <h2 className="fc-pt">Popular Cuisines</h2>
+          <div className="fc-grid">
+            {POPULAR.map(c=><button key={c.v} className="fc-cc" onClick={()=>pickAndGo(c.v)} aria-label={"Find "+c.v+" recipes"}><img src={c.img} alt={c.v}/></button>)}
           </div>
+          <button className="fc-ex" onClick={()=>setShowAllCuisines(!showAllCuisines)}>{showAllCuisines?"Hide cuisines":"Explore All Cuisines"} {Ico.arrow(18)}</button>
+          {showAllCuisines&&<div className="fc-all">
+            {[...new Set(ALL_CUISINES.map(c=>c.value))].map(v=><button key={v} className={"fc-chip"+(cuisine===v?" on":"")} onClick={()=>pickAndGo(v)}>{ALL_CUISINES.find(c=>c.value===v).label}</button>)}
+          </div>}
         </div>
+      </div>
 
-        {/* Mode Cards */}
-        {tab==="cook"&&<div style={{ display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:10, marginBottom:18 }}>
-          {[{val:"random",icon:"🎲",title:"Surprise Me",desc:"Get a random recipe"},{val:"pantry",icon:"🧺",title:"My Ingredients",desc:"Cook what you have"}].map(item=><button key={item.val} onClick={()=>{setMode(item.val);reset();}} style={{ padding:"16px", borderRadius:16, border:"1px solid "+(mode===item.val?"rgba(255,122,0,0.5)":cardBorder), background:mode===item.val?"rgba(255,122,0,0.1)":cardBg, cursor:"pointer", textAlign:"left", transition:"all 0.2s", boxShadow:mode===item.val?"0 0 24px rgba(255,122,0,0.15)":"none", minHeight:90 }}>
-            <div style={{ fontSize:22, marginBottom:6 }}>{item.icon}</div>
-            <div style={{ fontSize:13, fontWeight:700, color:mode===item.val?"#FF7A00":"#fff", marginBottom:2 }}>{item.title}</div>
-            <div style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>{item.desc}</div>
-          </button>)}
+      {/* RESULTS */}
+      {hasResults&&<div className="fc-res" id="fc-results" ref={resultsRef}>
+        {(loading||loadingOptions)&&<div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:12, padding:"26px 0", color:"rgba(255,255,255,0.7)", fontSize:14 }}>
+          <span style={{ width:18, height:18, borderRadius:"50%", border:"2px solid #333", borderTopColor:"#FF7A00", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"🍽️ Finding dishes for you…":"✨ Generating your recipe…"}
         </div>}
-
-        {/* Inputs */}
-        <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:18 }}>
-          <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5 }}>Customize</p>
-          <CuisineSearch cuisine={cuisine} setCuisine={(v)=>{setCuisine(v);reset();}}/>
-          <Dropdown icon="🥗" value={mealStyle} onChange={setMealStyle} options={MEAL_STYLES} placeholder="Any dietary style…"/>
-          {tab==="cook"&&mode==="random"&&<>
-            <Dropdown icon="🍽️" value={mealType} onChange={setMealType} options={MEAL_TYPES} placeholder="What type of dish?…"/>
-            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid "+(craving?"rgba(255,122,0,0.5)":"rgba(255,255,255,0.08)"), background:craving?"rgba(255,122,0,0.08)":"rgba(255,255,255,0.04)" }}>
-              <span>🥩</span>
-              <input value={craving} maxLength={60} onChange={e=>{setCraving(e.target.value);}} onKeyDown={e=>{if(e.key==="Enter")generateOptions();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:darkMode?"#fff":"#111", fontSize:16 }}/>
-            </div>
-          </>}
-          <Dropdown icon="🌐" value={language} onChange={setLanguage} options={LANGUAGES} placeholder="Language…"/>
-          {tab==="cook"&&mode==="pantry"&&<div style={{ padding:"13px 16px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)" }}>
-            <div style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5, marginBottom:10 }}>🧺 Your Ingredients</div>
-            <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginBottom:pantryItems.length>0?10:0 }}>
-              {pantryItems.map((item,i)=><span key={item} style={{ background:`${TAG_COLORS[i%TAG_COLORS.length]}18`, border:`1px solid ${TAG_COLORS[i%TAG_COLORS.length]}40`, color:TAG_COLORS[i%TAG_COLORS.length], borderRadius:20, padding:"4px 12px", fontSize:12, fontWeight:600, display:"flex", alignItems:"center", gap:5, minHeight:32 }}>{item}<span onClick={()=>removeItem(item)} style={{ cursor:"pointer", opacity:0.6, fontSize:16, padding:"0 2px" }}>×</span></span>)}
-            </div>
-            <input value={pantryInput} onChange={e=>setPantryInput(e.target.value)} onKeyDown={addPantryItem} onBlur={addPantryItemOnBlur} placeholder="Add ingredients, press Enter…" style={{ width:"100%", background:"transparent", border:"none", outline:"none", color:"#fff", fontSize:16 }}/>
-          </div>}
-          {tab==="eat"&&<div style={{ padding:"13px 16px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)" }}>
-            <div style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5, marginBottom:10 }}>🥗 Ingredients I'm craving</div>
-            <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginBottom:eatIngredients.length>0?10:0 }}>
-              {eatIngredients.map((item,i)=><span key={item} style={{ background:`${TAG_COLORS[i%TAG_COLORS.length]}18`, border:`1px solid ${TAG_COLORS[i%TAG_COLORS.length]}40`, color:TAG_COLORS[i%TAG_COLORS.length], borderRadius:20, padding:"4px 12px", fontSize:12, fontWeight:600, display:"flex", alignItems:"center", gap:5, minHeight:32 }}>{item}<span onClick={()=>removeEatIng(item)} style={{ cursor:"pointer", opacity:0.6, fontSize:16, padding:"0 2px" }}>×</span></span>)}
-            </div>
-            <input value={eatIngInput} onChange={e=>setEatIngInput(e.target.value)} onKeyDown={addEatIng} onBlur={addEatIngBlur} placeholder="e.g. chicken, garlic… press Enter" style={{ width:"100%", background:"transparent", border:"none", outline:"none", color:"#fff", fontSize:16 }}/>
-          </div>}
-        </div>
-
         {error&&<div style={{ background:"rgba(255,80,80,0.08)", border:"1px solid rgba(255,80,80,0.25)", borderRadius:10, padding:"10px 14px", marginBottom:14, fontSize:13, color:"#ff6b6b" }}>⚠️ {error}</div>}
 
         {/* History */}
@@ -920,6 +1139,7 @@ export default function App() {
           {favourites.length>0&&!recipe&&<button onClick={()=>setShowFavourites(!showFavourites)} style={{ flex:1, padding:"11px", borderRadius:12, border:"1px solid rgba(255,122,0,0.2)", background:"rgba(255,122,0,0.05)", color:"rgba(255,122,0,0.7)", fontSize:12, cursor:"pointer", minHeight:44 }}>❤️ Saved ({favourites.length})</button>}
         </div>
         {showHistory&&<div style={{ background:"#121218", borderRadius:14, border:"1px solid rgba(255,255,255,0.06)", overflow:"hidden", marginBottom:14 }}>
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 16px", borderBottom:"1px solid rgba(255,255,255,0.06)" }}><p style={{ fontSize:14, fontWeight:700, color:"#fff" }}>🕐 Recent recipes</p><button onClick={()=>setShowHistory(false)} style={{ background:"transparent", border:"none", color:"#888", fontSize:16, cursor:"pointer" }}>✕</button></div>{history.length===0&&<p style={{ padding:"18px 16px", color:"rgba(255,255,255,0.35)", fontSize:13, textAlign:"center" }}>No recent recipes yet.</p>}
           {history.map((h,i)=><div key={i} onClick={()=>{setRecipe(h);setServings(h.servings||4);setShowHistory(false);if(h.calories)setNutrition({calories:h.calories,protein:h.protein,carbs:h.carbs,fat:h.fat});}} style={{ padding:"12px 16px", borderBottom:i<history.length-1?"1px solid rgba(255,255,255,0.04)":"none", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"center", minHeight:56 }}>
             <div><p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>{h.name}</p><p style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>{h.cuisine} · {h.time} min</p></div>
             <span style={{ color:"rgba(255,255,255,0.2)", fontSize:18 }}>→</span>
@@ -950,12 +1170,6 @@ export default function App() {
           </div>
         )}
 
-        {/* CTA */}
-        <button onClick={tab==="cook"?()=>generateOptions():()=>findRestaurants(false)} disabled={loading||loadingOptions} onMouseEnter={()=>setBtnHover(true)} onMouseLeave={()=>setBtnHover(false)} style={{ width:"100%", padding:"17px", borderRadius:16, border:"none", background:loading?"#1A1A22":"linear-gradient(135deg,#FF7A00 0%,#FFC857 100%)", color:loading?"#444":"#0B0B0F", fontSize:15, fontWeight:800, cursor:loading?"not-allowed":"pointer", boxShadow:loading?"none":btnHover?"0 8px 40px rgba(255,122,0,0.6)":"0 4px 24px rgba(255,122,0,0.35)", transition:"all 0.25s", transform:btnHover&&!loading?"translateY(-1px)":"none", marginBottom:24, minHeight:56 }}>
-          {(loading||loadingOptions)?<span style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:10 }}><span style={{ width:16, height:16, borderRadius:"50%", border:"2px solid #333", borderTopColor:"#666", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"🍽️ Finding options…":"✨ Generating recipe…"}</span>
-            :tab==="eat"?"📍 Find Restaurants Near Me":mode==="pantry"?"🧺 Show Me Options":"🍽️ Show Me Options"}
-        </button>
-
         {/* DISH OPTIONS GRID */}
         {dishOptions && !recipe && (
           <div style={{ animation:"fadeUp 0.5s ease", marginBottom:16 }}>
@@ -968,7 +1182,7 @@ export default function App() {
                 <div key={i} onClick={async () => {
                   setDishOptions(null);
                   setRecipeImage(optionImages[dish.name] || null);
-                  await generateRecipe(`Generate a full authentic${cuisine ? ` ${cuisine}` : ""} recipe for "${dish.name}".${mealStyle ? ` Must be ${mealStyle}.` : ""}`);
+                  await generateRecipe(`Generate a full authentic${cuisine ? ` ${cuisine}` : ""} recipe for "${dish.name}".${mealStyle ? ` Must be ${mealStyle}.` : ""}${language!=="English" ? ` Translate the entire recipe into ${language}.` : ""}`);
                 }} style={{ borderRadius:16, overflow:"hidden", border:"1px solid "+cardBorder, background:cardBg, cursor:"pointer", transition:"all 0.2s" }}
                 onMouseEnter={e => e.currentTarget.style.border="1px solid rgba(255,122,0,0.5)"}
                 onMouseLeave={e => e.currentTarget.style.border="1px solid "+cardBorder}>
@@ -1132,7 +1346,7 @@ export default function App() {
             📍 Real restaurants show your actual location. Tap name to open in Google.
           </div>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
-            <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5 }}>🍴 {cuisine} Restaurants</p>
+            <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5 }}>🍴 {cuisine||"Nearby"} Restaurants</p>
             <button onClick={()=>setShowMap(true)} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF7A00", fontSize:11, fontWeight:700, cursor:"pointer", minHeight:32 }}>🗺️ Map View</button>
           </div>
           {restaurants.map((r,i)=><div key={i} style={{ background:"#121218", borderRadius:20, border:"1px solid rgba(255,255,255,0.06)", marginBottom:16, overflow:"hidden", boxShadow:"0 8px 40px rgba(0,0,0,0.4)" }}>
@@ -1168,26 +1382,27 @@ export default function App() {
           </div>)}
           <button onClick={()=>findRestaurants(true)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF7A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 Find Different Restaurants</button>
         </div>}
-      {/* How it works */}
-      <div style={{ maxWidth:700, margin:"32px auto 0", padding:"0 20px" }}>
-        <h2 style={{ fontSize:18, fontWeight:800, color:darkMode?"#fff":"#111", marginBottom:8 }}>How Food Continent works</h2>
-        <p style={{ fontSize:13, lineHeight:1.8, color:textMuted }}>Pick a cuisine, add any dietary restrictions, and choose a type of dish. We show you several dishes with photos. Tap one to get a full recipe with ingredients, steps, nutrition and a shopping list. Not in the mood to cook? Switch to Eat Out to find real restaurants near you. New to a cuisine? Read our <a href="/guides" style={{ color:"#FF7A00" }}>cuisine guides</a>.</p>
-      </div>
-      {/* Footer */}
-      <div style={{ textAlign:"center", padding:"28px 20px 48px", borderTop:"1px solid "+(darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.08)"), marginTop:20, background:darkMode?"rgba(0,0,0,0.2)":"rgba(0,0,0,0.03)" }}>
-        <div style={{ fontSize:28, marginBottom:8 }}>🍽️</div>
-        <p style={{ fontSize:13, fontWeight:700, color:textMuted, marginBottom:16 }}>Food Continent</p>
+      </div>}
+
+      {/* HOW IT WORKS */}
+      <div className="fc-info"><div>
+        <h2 style={{ fontSize:18, fontWeight:800, color:"#111", marginBottom:8 }}>How Food Continent works</h2>
+        <p style={{ fontSize:13.5, lineHeight:1.8, color:"#666" }}>Type the ingredients you have, or pick a cuisine, and we show you several dishes with photos. Tap one to get a full recipe with ingredients, steps, nutrition and a shopping list. Not in the mood to cook? Tap Find Restaurants Near Me. New to a cuisine? Read our <a href="/guides" style={{ color:"#FF6A00", fontWeight:600 }}>cuisine guides</a>.</p>
+      </div></div>
+
+      {/* FOOTER */}
+      <div className="fc-foot">
+        <p style={{ fontSize:13, fontWeight:700, color:"#777", marginBottom:14 }}>Food Continent</p>
         <div style={{ display:"flex", justifyContent:"center", flexWrap:"wrap", gap:16, marginBottom:16 }}>
-          <a href="/guides" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Guides</a>
-          <a href="/about" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>About</a>
-          <a href="/contact" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Contact</a>
-          <a href="/privacy" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Privacy Policy</a>
-          <a href="/terms" style={{ color:textMuted, fontSize:12, textDecoration:"none" }}>Terms of Service</a>
+          <a href="/guides" style={{ color:"#777", fontSize:12 }}>Guides</a>
+          <a href="/about" style={{ color:"#777", fontSize:12 }}>About</a>
+          <a href="/contact" style={{ color:"#777", fontSize:12 }}>Contact</a>
+          <a href="/privacy" style={{ color:"#777", fontSize:12 }}>Privacy Policy</a>
+          <a href="/terms" style={{ color:"#777", fontSize:12 }}>Terms of Service</a>
         </div>
-        <p style={{ color:"rgba(255,255,255,0.12)", fontSize:11 }}>© 2026 Food Continent. All rights reserved.</p>
-        <p style={{ color:"rgba(255,255,255,0.1)", fontSize:10, marginTop:4 }}>AI-powered recipes and restaurant discovery</p>
-        <p style={{ color:"rgba(255,255,255,0.08)", fontSize:9, marginTop:4, maxWidth:500, margin:"4px auto 0", lineHeight:1.6 }}>Food Continent participates in affiliate programs including Amazon Associates, HelloFresh, and other programs. We may earn commissions from qualifying purchases and signups at no extra cost to you. Sponsored content is clearly labeled.</p>
-      </div>
+        <p style={{ color:"#999", fontSize:11 }}>© 2026 Food Continent. All rights reserved.</p>
+        <p style={{ color:"#aaa", fontSize:10, marginTop:4 }}>AI-powered recipes and restaurant discovery</p>
+        <p style={{ color:"#b5b5b5", fontSize:9.5, marginTop:6, maxWidth:520, margin:"6px auto 0", lineHeight:1.6 }}>Food Continent participates in affiliate programs including Amazon Associates, HelloFresh, and other programs. We may earn commissions from qualifying purchases and signups at no extra cost to you. Sponsored content is clearly labeled.</p>
       </div>
     </div>
   );
