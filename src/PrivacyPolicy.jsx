@@ -1,10 +1,12 @@
 export default function PrivacyPolicy() {
   return (
-    <div style={{ minHeight:"100vh", background:"#0B0B0F", fontFamily:"'Inter',system-ui,sans-serif", color:"#fff", padding:"40px 20px" }}>
+    <>
+    <SiteHeader />
+    <div style={{ minHeight:"100vh", background:"#FEFAF8", fontFamily:"'Inter',system-ui,sans-serif", color:"#1a1a1a", padding:"40px 20px" }}>
       <div style={{ maxWidth:700, margin:"0 auto" }}>
-        <a href="/" style={{ color:"#FF7A00", fontSize:13, textDecoration:"none", display:"inline-block", marginBottom:24 }}>← Back to Food Continent</a>
-        <h1 style={{ fontSize:32, fontWeight:900, marginBottom:8, background:"linear-gradient(90deg,#FF7A00,#FFC857)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Privacy Policy</h1>
-        <p style={{ color:"rgba(255,255,255,0.4)", fontSize:13, marginBottom:40 }}>Last updated: June 27, 2026</p>
+        <a href="/" style={{ color:"#FF6A00", fontSize:13, textDecoration:"none", display:"inline-block", marginBottom:24 }}>← Back to Food Continent</a>
+        <h1 style={{ fontSize:32, fontWeight:900, marginBottom:8, background:"linear-gradient(90deg,#FF6A00,#FF8A1F)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Privacy Policy</h1>
+        <p style={{ color:"rgba(0,0,0,0.52)", fontSize:13, marginBottom:40 }}>Last updated: June 27, 2026</p>
 
         {[
           { title:"1. Introduction", body:`Food Continent ("we", "our", or "us") operates the website foodcontinent.com. This Privacy Policy informs you of our policies regarding the collection, use, and disclosure of personal data when you use our service and the choices you have associated with that data.\n\nBy using our Service, you agree to the collection and use of information in accordance with this policy.` },
@@ -22,21 +24,22 @@ export default function PrivacyPolicy() {
           { title:"13. Contact Us", body:`If you have any questions about this Privacy Policy, please contact us:\n\nEmail: support@foodcontinent.com\nWebsite: https://www.foodcontinent.com/contact\n\nFood Continent\nwww.foodcontinent.com` },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom:32 }}>
-            <h2 style={{ fontSize:18, fontWeight:700, color:"#FF7A00", marginBottom:12 }}>{section.title}</h2>
-            <p style={{ fontSize:14, color:"rgba(255,255,255,0.6)", lineHeight:1.8, whiteSpace:"pre-line" }}>{section.body}</p>
+            <h2 style={{ fontSize:18, fontWeight:700, color:"#FF6A00", marginBottom:12 }}>{section.title}</h2>
+            <p style={{ fontSize:14, color:"rgba(0,0,0,0.65)", lineHeight:1.8, whiteSpace:"pre-line" }}>{section.body}</p>
           </div>
         ))}
 
         <div style={{ textAlign:"center", marginTop:40, padding:24, background:"rgba(255,122,0,0.06)", borderRadius:16, border:"1px solid rgba(255,122,0,0.15)" }}>
-          <p style={{ fontSize:13, color:"rgba(255,255,255,0.4)" }}>Questions about this policy? <a href="mailto:support@foodcontinent.com" style={{ color:"#FF7A00" }}>Contact us</a></p>
+          <p style={{ fontSize:13, color:"rgba(0,0,0,0.52)" }}>Questions about this policy? <a href="mailto:support@foodcontinent.com" style={{ color:"#FF6A00" }}>Contact us</a></p>
         </div>
 
         <div style={{ textAlign:"center", marginTop:24, display:"flex", justifyContent:"center", gap:24 }}>
-          <a href="/" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>Home</a>
-          <a href="/about" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>About</a>
-          <a href="/contact" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>Contact</a>
+          <a href="/" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>Home</a>
+          <a href="/about" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>About</a>
+          <a href="/contact" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>Contact</a>
         </div>
       </div>
     </div>
+    </>
   );
 }

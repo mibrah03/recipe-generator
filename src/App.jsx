@@ -90,7 +90,7 @@ const LANGUAGES = [
   { label: "🇮🇳 Hindi", value: "Hindi" },
 ];
 
-const TAG_COLORS = ["#FF7A00","#FFC857","#a78bfa","#34d399","#60a5fa","#f472b6"];
+const TAG_COLORS = ["#FF6A00","#FFC857","#a78bfa","#34d399","#60a5fa","#f472b6"];
 const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
   "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80",
@@ -152,12 +152,12 @@ function Dropdown({ icon, value, onChange, options, placeholder }) {
   const selected = options.find(o => o.value === value);
   return (
     <div ref={ref} style={{ position:"relative" }}>
-      <button onClick={() => setOpen(!open)} style={{ width:"100%", padding:"13px 16px", borderRadius:14, border:"1px solid "+(value?"rgba(255,122,0,0.5)":"rgba(255,255,255,0.08)"), background:value?"rgba(255,122,0,0.08)":"rgba(255,255,255,0.04)", color:value?"#FF7A00":"#666", fontSize:14, cursor:"pointer", textAlign:"left", display:"flex", justifyContent:"space-between", alignItems:"center", transition:"all 0.2s" }}>
+      <button onClick={() => setOpen(!open)} style={{ width:"100%", padding:"13px 16px", borderRadius:14, border:"1px solid "+(value?"rgba(255,122,0,0.5)":"rgba(0,0,0,0.09)"), background:value?"rgba(255,122,0,0.08)":"rgba(0,0,0,0.035)", color:value?"#FF6A00":"#666", fontSize:14, cursor:"pointer", textAlign:"left", display:"flex", justifyContent:"space-between", alignItems:"center", transition:"all 0.2s" }}>
         <span style={{ display:"flex", alignItems:"center", gap:8 }}><span>{icon}</span><span style={{ fontWeight:value?600:400 }}>{selected?selected.label:placeholder}</span></span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ transition:"transform 0.2s", transform:open?"rotate(180deg)":"rotate(0deg)", opacity:0.4 }}><path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
       </button>
-      {open && <div style={{ position:"absolute", top:"calc(100% + 8px)", left:0, right:0, zIndex:300, background:"#1A1A22", border:"1px solid rgba(255,255,255,0.08)", borderRadius:14, overflow:"hidden", boxShadow:"0 20px 60px rgba(0,0,0,0.8)", maxHeight:280, overflowY:"auto" }}>
-        {options.map((o,i) => <button key={String(o.value)} onClick={() => { onChange(o.value); setOpen(false); }} style={{ width:"100%", padding:"12px 16px", background:value===o.value?"rgba(255,122,0,0.12)":"transparent", border:"none", borderBottom:i<options.length-1?"1px solid rgba(255,255,255,0.04)":"none", color:value===o.value?"#FF7A00":"#ccc", fontSize:13, cursor:"pointer", textAlign:"left", fontWeight:value===o.value?700:400 }}>{o.label}</button>)}
+      {open && <div style={{ position:"absolute", top:"calc(100% + 8px)", left:0, right:0, zIndex:300, background:"#F6EEE8", border:"1px solid rgba(0,0,0,0.09)", borderRadius:14, overflow:"hidden", boxShadow:"0 20px 60px rgba(0,0,0,0.8)", maxHeight:280, overflowY:"auto" }}>
+        {options.map((o,i) => <button key={String(o.value)} onClick={() => { onChange(o.value); setOpen(false); }} style={{ width:"100%", padding:"12px 16px", background:value===o.value?"rgba(255,122,0,0.12)":"transparent", border:"none", borderBottom:i<options.length-1?"1px solid rgba(0,0,0,0.035)":"none", color:value===o.value?"#FF6A00":"#ccc", fontSize:13, cursor:"pointer", textAlign:"left", fontWeight:value===o.value?700:400 }}>{o.label}</button>)}
       </div>}
     </div>
   );
@@ -175,13 +175,13 @@ function CuisineSearch({ cuisine, setCuisine }) {
   const select = (c) => { setInput(c.label); setCuisine(c.value); setSuggestions([]); setOpen(false); };
   return (
     <div ref={ref} style={{ position:"relative" }}>
-      <div style={{ display:"flex", alignItems:"center", gap:10, border:"1px solid "+(focused?"rgba(255,122,0,0.6)":cuisine?"rgba(255,122,0,0.4)":"rgba(255,255,255,0.08)"), borderRadius:14, background:"rgba(255,255,255,0.04)", transition:"all 0.2s", boxShadow:focused?"0 0 0 3px rgba(255,122,0,0.1)":"none", padding:"13px 16px" }}>
+      <div style={{ display:"flex", alignItems:"center", gap:10, border:"1px solid "+(focused?"rgba(255,122,0,0.6)":cuisine?"rgba(255,122,0,0.4)":"rgba(0,0,0,0.09)"), borderRadius:14, background:"rgba(0,0,0,0.035)", transition:"all 0.2s", boxShadow:focused?"0 0 0 3px rgba(255,122,0,0.1)":"none", padding:"13px 16px" }}>
         <span>🌍</span>
-        <input value={input} onChange={e => handleInput(e.target.value)} onFocus={() => { setFocused(true); if(suggestions.length>0) setOpen(true); }} placeholder="Search country or cuisine…" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:cuisine?"#FF7A00":"#fff", fontSize:16, fontWeight:cuisine?600:400 }} />
-        {input && <button onClick={() => { setInput(""); setCuisine(""); setSuggestions([]); setOpen(false); }} style={{ background:"rgba(255,255,255,0.08)", border:"none", color:"#888", fontSize:14, cursor:"pointer", width:22, height:22, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>×</button>}
+        <input value={input} onChange={e => handleInput(e.target.value)} onFocus={() => { setFocused(true); if(suggestions.length>0) setOpen(true); }} placeholder="Search country or cuisine…" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:cuisine?"#FF6A00":"#fff", fontSize:16, fontWeight:cuisine?600:400 }} />
+        {input && <button onClick={() => { setInput(""); setCuisine(""); setSuggestions([]); setOpen(false); }} style={{ background:"rgba(0,0,0,0.09)", border:"none", color:"#888", fontSize:14, cursor:"pointer", width:22, height:22, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>×</button>}
       </div>
-      {open && suggestions.length>0 && <div style={{ position:"absolute", top:"calc(100% + 8px)", left:0, right:0, zIndex:300, background:"#1A1A22", border:"1px solid rgba(255,255,255,0.08)", borderRadius:14, overflow:"hidden", boxShadow:"0 20px 60px rgba(0,0,0,0.8)" }}>
-        {suggestions.map((c,i) => <button key={c.value} onClick={() => select(c)} style={{ width:"100%", padding:"11px 16px", background:"transparent", border:"none", borderBottom:i<suggestions.length-1?"1px solid rgba(255,255,255,0.04)":"none", color:"#ddd", fontSize:13, cursor:"pointer", textAlign:"left", display:"flex", alignItems:"center", gap:10 }}><span style={{ fontSize:20 }}>{c.label.split(" ")[0]}</span><span>{c.label.split(" ").slice(1).join(" ")}</span></button>)}
+      {open && suggestions.length>0 && <div style={{ position:"absolute", top:"calc(100% + 8px)", left:0, right:0, zIndex:300, background:"#F6EEE8", border:"1px solid rgba(0,0,0,0.09)", borderRadius:14, overflow:"hidden", boxShadow:"0 20px 60px rgba(0,0,0,0.8)" }}>
+        {suggestions.map((c,i) => <button key={c.value} onClick={() => select(c)} style={{ width:"100%", padding:"11px 16px", background:"transparent", border:"none", borderBottom:i<suggestions.length-1?"1px solid rgba(0,0,0,0.035)":"none", color:"#ddd", fontSize:13, cursor:"pointer", textAlign:"left", display:"flex", alignItems:"center", gap:10 }}><span style={{ fontSize:20 }}>{c.label.split(" ")[0]}</span><span>{c.label.split(" ").slice(1).join(" ")}</span></button>)}
       </div>}
     </div>
   );
@@ -194,7 +194,7 @@ function Timer({ seconds:init }) {
   const ref = useRef(null);
   useEffect(() => { if(running&&seconds>0){ref.current=setInterval(()=>setSeconds(s=>{if(s<=1){clearInterval(ref.current);setRunning(false);setDone(true);return 0;}return s-1;}),1000);} return()=>clearInterval(ref.current); },[running]);
   const m=Math.floor(seconds/60),s=seconds%60;
-  return <button onClick={()=>{if(done){setSeconds(init);setDone(false);}else setRunning(!running);}} style={{ background:done?"rgba(52,211,153,0.15)":running?"rgba(255,122,0,0.15)":"rgba(255,255,255,0.06)", border:"1px solid "+(done?"rgba(52,211,153,0.4)":running?"rgba(255,122,0,0.4)":"rgba(255,255,255,0.1)"), borderRadius:20, padding:"4px 12px", color:done?"#34d399":running?"#FF7A00":"#888", fontSize:11, fontWeight:600, cursor:"pointer", minHeight:32 }}>{done?"✅ Done":running?`⏱ ${m}:${String(s).padStart(2,"0")} — tap to pause`:`▶ ${m}:${String(s).padStart(2,"0")}`}</button>;
+  return <button onClick={()=>{if(done){setSeconds(init);setDone(false);}else setRunning(!running);}} style={{ background:done?"rgba(52,211,153,0.15)":running?"rgba(255,122,0,0.15)":"rgba(0,0,0,0.05)", border:"1px solid "+(done?"rgba(52,211,153,0.4)":running?"rgba(255,122,0,0.4)":"rgba(0,0,0,0.1)"), borderRadius:20, padding:"4px 12px", color:done?"#34d399":running?"#FF6A00":"#888", fontSize:11, fontWeight:600, cursor:"pointer", minHeight:32 }}>{done?"✅ Done":running?`⏱ ${m}:${String(s).padStart(2,"0")} — tap to pause`:`▶ ${m}:${String(s).padStart(2,"0")}`}</button>;
 }
 
 function ShoppingList({ ingredients, onClose }) {
@@ -204,19 +204,19 @@ function ShoppingList({ ingredients, onClose }) {
   const share=async()=>{const text="🛒 Shopping List\n\n"+ingredients.filter((_,i)=>!checked[i]).map(i=>"• "+i).join("\n");try{if(navigator.share)await navigator.share({title:"Shopping List",text});else{await navigator.clipboard.writeText(text);alert("Copied!");}}catch(e){}};
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.85)", zIndex:1000, display:"flex", alignItems:"flex-end", backdropFilter:"blur(4px)" }} onClick={onClose}>
-      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#121218", borderRadius:"20px 20px 0 0", padding:"20px 20px calc(40px + env(safe-area-inset-bottom, 0px))", maxHeight:"85vh", overflow:"hidden", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
+      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#FFFFFF", borderRadius:"20px 20px 0 0", padding:"20px 20px calc(40px + env(safe-area-inset-bottom, 0px))", maxHeight:"85vh", overflow:"hidden", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
-          <h3 style={{ fontSize:18, fontWeight:800, color:"#fff" }}>🛒 Shopping List</h3>
+          <h3 style={{ fontSize:18, fontWeight:800, color:"#1a1a1a" }}>🛒 Shopping List</h3>
           <div style={{ display:"flex", gap:8 }}>
-            <button onClick={copy} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF7A00", fontSize:12, fontWeight:700, cursor:"pointer" }}>📋 Copy</button>
+            <button onClick={copy} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF6A00", fontSize:12, fontWeight:700, cursor:"pointer" }}>📋 Copy</button>
             <button onClick={share} style={{ background:"rgba(96,165,250,0.1)", border:"1px solid rgba(96,165,250,0.3)", borderRadius:20, padding:"6px 12px", color:"#60a5fa", fontSize:12, fontWeight:700, cursor:"pointer" }}>📤 Share</button>
-            <button onClick={onClose} style={{ background:"rgba(255,255,255,0.06)", border:"none", borderRadius:20, padding:"6px 12px", color:"#888", fontSize:12, cursor:"pointer" }}>✕</button>
+            <button onClick={onClose} style={{ background:"rgba(0,0,0,0.05)", border:"none", borderRadius:20, padding:"6px 12px", color:"#888", fontSize:12, cursor:"pointer" }}>✕</button>
           </div>
         </div>
         <div style={{ overflowY:"auto", flex:1 }}>
-          {ingredients.map((ing,i) => <div key={i} onClick={()=>toggle(i)} style={{ display:"flex", alignItems:"center", gap:12, padding:"13px 0", borderBottom:"1px solid rgba(255,255,255,0.04)", cursor:"pointer", minHeight:48 }}>
-            <div style={{ width:22, height:22, borderRadius:6, border:"2px solid "+(checked[i]?"#FF7A00":"rgba(255,255,255,0.2)"), background:checked[i]?"#FF7A00":"transparent", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, transition:"all 0.15s" }}>{checked[i]&&<span style={{ color:"#fff", fontSize:12 }}>✓</span>}</div>
-            <span style={{ fontSize:14, color:checked[i]?"rgba(255,255,255,0.25)":"rgba(255,255,255,0.8)", textDecoration:checked[i]?"line-through":"none" }}>{ing}</span>
+          {ingredients.map((ing,i) => <div key={i} onClick={()=>toggle(i)} style={{ display:"flex", alignItems:"center", gap:12, padding:"13px 0", borderBottom:"1px solid rgba(0,0,0,0.035)", cursor:"pointer", minHeight:48 }}>
+            <div style={{ width:22, height:22, borderRadius:6, border:"2px solid "+(checked[i]?"#FF6A00":"rgba(0,0,0,0.35)"), background:checked[i]?"#FF6A00":"transparent", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, transition:"all 0.15s" }}>{checked[i]&&<span style={{ color:"#1a1a1a", fontSize:12 }}>✓</span>}</div>
+            <span style={{ fontSize:14, color:checked[i]?"rgba(0,0,0,0.4)":"rgba(0,0,0,0.78)", textDecoration:checked[i]?"line-through":"none" }}>{ing}</span>
           </div>)}
         </div>
       </div>
@@ -228,20 +228,20 @@ function CookingMode({ recipe, onClose }) {
   const [step, setStep] = useState(0);
   const total = recipe.steps.length;
   return (
-    <div style={{ position:"fixed", inset:0, background:"#0B0B0F", zIndex:2000, display:"flex", flexDirection:"column", fontFamily:"'Inter',system-ui,sans-serif" }}>
-      <div style={{ padding:"20px 20px 12px", borderBottom:"1px solid rgba(255,255,255,0.06)", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-        <div><p style={{ fontSize:11, color:"rgba(255,122,0,0.8)", fontWeight:700, textTransform:"uppercase", letterSpacing:1.2, marginBottom:2 }}>Step {step+1} of {total}</p><p style={{ fontSize:13, color:"rgba(255,255,255,0.4)" }}>{recipe.name}</p></div>
-        <button onClick={onClose} style={{ background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:20, padding:"7px 14px", color:"#888", fontSize:12, cursor:"pointer", minHeight:36 }}>✕ Exit</button>
+    <div style={{ position:"fixed", inset:0, background:"#FEFAF8", zIndex:2000, display:"flex", flexDirection:"column", fontFamily:"'Inter',system-ui,sans-serif" }}>
+      <div style={{ padding:"20px 20px 12px", borderBottom:"1px solid rgba(0,0,0,0.05)", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+        <div><p style={{ fontSize:11, color:"rgba(255,122,0,0.8)", fontWeight:700, textTransform:"uppercase", letterSpacing:1.2, marginBottom:2 }}>Step {step+1} of {total}</p><p style={{ fontSize:13, color:"rgba(0,0,0,0.52)" }}>{recipe.name}</p></div>
+        <button onClick={onClose} style={{ background:"rgba(0,0,0,0.05)", border:"1px solid rgba(0,0,0,0.1)", borderRadius:20, padding:"7px 14px", color:"#888", fontSize:12, cursor:"pointer", minHeight:36 }}>✕ Exit</button>
       </div>
-      <div style={{ height:3, background:"rgba(255,255,255,0.06)" }}><div style={{ height:"100%", width:((step+1)/total*100)+"%", background:"linear-gradient(90deg,#FF7A00,#FFC857)", transition:"width 0.4s ease", borderRadius:2 }} /></div>
+      <div style={{ height:3, background:"rgba(0,0,0,0.05)" }}><div style={{ height:"100%", width:((step+1)/total*100)+"%", background:"linear-gradient(90deg,#FF6A00,#FF8A1F)", transition:"width 0.4s ease", borderRadius:2 }} /></div>
       <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"40px 24px", textAlign:"center" }}>
-        <div style={{ width:56, height:56, borderRadius:"50%", background:"linear-gradient(135deg,#FF7A00,#FFC857)", color:"#0B0B0F", fontWeight:900, fontSize:22, display:"flex", alignItems:"center", justifyContent:"center", marginBottom:32, boxShadow:"0 8px 32px rgba(255,122,0,0.4)" }}>{step+1}</div>
-        <p style={{ fontSize:"clamp(18px,4vw,22px)", fontWeight:700, color:"#fff", lineHeight:1.6, maxWidth:480, marginBottom:32 }}>{recipe.steps[step]}</p>
+        <div style={{ width:56, height:56, borderRadius:"50%", background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", color:"#fff", fontWeight:900, fontSize:22, display:"flex", alignItems:"center", justifyContent:"center", marginBottom:32, boxShadow:"0 8px 32px rgba(255,122,0,0.4)" }}>{step+1}</div>
+        <p style={{ fontSize:"clamp(18px,4vw,22px)", fontWeight:700, color:"#1a1a1a", lineHeight:1.6, maxWidth:480, marginBottom:32 }}>{recipe.steps[step]}</p>
         {recipe.stepTimes?.[step]>0 && <div style={{ marginBottom:24 }}><Timer seconds={recipe.stepTimes[step]} /></div>}
       </div>
       <div style={{ padding:"16px 20px calc(40px + env(safe-area-inset-bottom, 0px))", display:"flex", gap:10 }}>
-        <button onClick={()=>setStep(Math.max(0,step-1))} disabled={step===0} style={{ flex:1, padding:"15px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)", color:step===0?"#333":"#fff", fontSize:14, fontWeight:700, cursor:step===0?"not-allowed":"pointer", minHeight:52 }}>← Prev</button>
-        {step<total-1?<button onClick={()=>setStep(step+1)} style={{ flex:2, padding:"15px", borderRadius:14, border:"none", background:"linear-gradient(135deg,#FF7A00,#FFC857)", color:"#0B0B0F", fontSize:14, fontWeight:800, cursor:"pointer", minHeight:52 }}>Next Step →</button>
+        <button onClick={()=>setStep(Math.max(0,step-1))} disabled={step===0} style={{ flex:1, padding:"15px", borderRadius:14, border:"1px solid rgba(0,0,0,0.09)", background:"rgba(0,0,0,0.035)", color:step===0?"#333":"#fff", fontSize:14, fontWeight:700, cursor:step===0?"not-allowed":"pointer", minHeight:52 }}>← Prev</button>
+        {step<total-1?<button onClick={()=>setStep(step+1)} style={{ flex:2, padding:"15px", borderRadius:14, border:"none", background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", color:"#fff", fontSize:14, fontWeight:800, cursor:"pointer", minHeight:52 }}>Next Step →</button>
         :<button onClick={onClose} style={{ flex:2, padding:"15px", borderRadius:14, border:"none", background:"linear-gradient(135deg,#34d399,#059669)", color:"#fff", fontSize:14, fontWeight:800, cursor:"pointer", minHeight:52 }}>🎉 Finished!</button>}
       </div>
     </div>
@@ -262,7 +262,7 @@ function ShareImageModal({ recipe, image, onClose }) {
     const draw = async () => {
       // Background
       const bg = ctx.createLinearGradient(0,0,1080,1080);
-      bg.addColorStop(0,"#0B0B0F"); bg.addColorStop(1,"#1A1A22");
+      bg.addColorStop(0,"#FEFAF8"); bg.addColorStop(1,"#F6EEE8");
       ctx.fillStyle = bg; ctx.fillRect(0,0,1080,1080);
 
       // Food image
@@ -274,38 +274,38 @@ function ShareImageModal({ recipe, image, onClose }) {
           ctx.drawImage(img,40,40,1000,500); ctx.restore();
           // Gradient over image
           const grad = ctx.createLinearGradient(0,300,0,540);
-          grad.addColorStop(0,"transparent"); grad.addColorStop(1,"rgba(11,11,15,0.95)");
+          grad.addColorStop(0,"transparent"); grad.addColorStop(1,"rgba(254,250,248,0.95)");
           ctx.fillStyle=grad; ctx.fillRect(40,40,1000,500);
         } catch(e) {}
       }
 
       // Orange accent bar
       const accentGrad = ctx.createLinearGradient(40,0,1040,0);
-      accentGrad.addColorStop(0,"#FF7A00"); accentGrad.addColorStop(1,"#FFC857");
+      accentGrad.addColorStop(0,"#FF6A00"); accentGrad.addColorStop(1,"#FFC857");
       ctx.fillStyle=accentGrad; ctx.fillRect(40,560,1000,6);
 
       // Recipe name
-      ctx.fillStyle="#fff"; ctx.font="bold 64px Inter, Arial";
+      ctx.fillStyle="#1a1a1a"; ctx.font="bold 64px Inter, Arial";
       ctx.fillText(recipe.name.length>22 ? recipe.name.slice(0,22)+"…" : recipe.name, 40, 640);
 
       // Description
-      ctx.fillStyle="rgba(255,255,255,0.5)"; ctx.font="32px Inter, Arial";
+      ctx.fillStyle="rgba(0,0,0,0.6)"; ctx.font="32px Inter, Arial";
       const desc = recipe.description?.length>60 ? recipe.description.slice(0,60)+"…" : recipe.description||"";
       ctx.fillText(desc, 40, 690);
 
       // Stats
-      ctx.fillStyle="#FF7A00"; ctx.font="bold 36px Inter, Arial";
+      ctx.fillStyle="#FF6A00"; ctx.font="bold 36px Inter, Arial";
       ctx.fillText(`⏱ ${recipe.time} min`, 40, 760);
       ctx.fillText(`📊 ${recipe.difficulty}`, 320, 760);
       ctx.fillText(`👥 Serves ${recipe.servings}`, 580, 760);
 
       // Top ingredients
-      ctx.fillStyle="rgba(255,255,255,0.35)"; ctx.font="28px Inter, Arial";
+      ctx.fillStyle="rgba(0,0,0,0.48)"; ctx.font="28px Inter, Arial";
       ctx.fillText("Ingredients: " + (recipe.ingredients||[]).slice(0,3).join(" • "), 40, 820);
 
       // Branding
-      ctx.fillStyle="rgba(255,255,255,0.2)"; ctx.font="24px Inter, Arial";
-      ctx.fillText("Generated by What Should I Cook?", 40, 1040);
+      ctx.fillStyle="rgba(0,0,0,0.35)"; ctx.font="24px Inter, Arial";
+      ctx.fillText("Food Continent · foodcontinent.com", 40, 1040);
 
       setGenerated(true);
     };
@@ -332,16 +332,16 @@ function ShareImageModal({ recipe, image, onClose }) {
 
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.9)", zIndex:2000, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:20 }} onClick={onClose}>
-      <div style={{ background:"#121218", borderRadius:20, padding:20, maxWidth:400, width:"100%", border:"1px solid rgba(255,255,255,0.08)" }} onClick={e=>e.stopPropagation()}>
+      <div style={{ background:"#FFFFFF", borderRadius:20, padding:20, maxWidth:400, width:"100%", border:"1px solid rgba(0,0,0,0.09)" }} onClick={e=>e.stopPropagation()}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
-          <h3 style={{ fontSize:16, fontWeight:800, color:"#fff" }}>🖼️ Share Recipe Card</h3>
+          <h3 style={{ fontSize:16, fontWeight:800, color:"#1a1a1a" }}>🖼️ Share Recipe Card</h3>
           <button onClick={onClose} style={{ background:"transparent", border:"none", color:"#888", fontSize:20, cursor:"pointer" }}>✕</button>
         </div>
         <canvas ref={canvasRef} style={{ width:"100%", borderRadius:12, display:"block", marginBottom:16 }} />
-        {!generated && <p style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textAlign:"center", marginBottom:12 }}>Generating image…</p>}
+        {!generated && <p style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textAlign:"center", marginBottom:12 }}>Generating image…</p>}
         <div style={{ display:"flex", gap:10 }}>
-          <button onClick={download} style={{ flex:1, padding:"12px", borderRadius:12, border:"1px solid rgba(255,122,0,0.3)", background:"rgba(255,122,0,0.1)", color:"#FF7A00", fontSize:13, fontWeight:700, cursor:"pointer" }}>⬇️ Download</button>
-          <button onClick={share} style={{ flex:1, padding:"12px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#FF7A00,#FFC857)", color:"#0B0B0F", fontSize:13, fontWeight:800, cursor:"pointer" }}>📤 Share</button>
+          <button onClick={download} style={{ flex:1, padding:"12px", borderRadius:12, border:"1px solid rgba(255,122,0,0.3)", background:"rgba(255,122,0,0.1)", color:"#FF6A00", fontSize:13, fontWeight:700, cursor:"pointer" }}>⬇️ Download</button>
+          <button onClick={share} style={{ flex:1, padding:"12px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>📤 Share</button>
         </div>
       </div>
     </div>
@@ -368,27 +368,27 @@ function DishDetail({ dish, image, restaurantName, cuisine, onClose }) {
     };
     fetch_();
   }, [dish]);
-  const spiceColors = {"Mild":"#34d399","Medium":"#FFC857","Hot":"#FF7A00","Very Hot":"#ef4444"};
+  const spiceColors = {"Mild":"#34d399","Medium":"#FFC857","Hot":"#FF6A00","Very Hot":"#ef4444"};
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.9)", zIndex:2000, display:"flex", alignItems:"flex-end", backdropFilter:"blur(8px)", fontFamily:"'Inter',system-ui,sans-serif" }} onClick={onClose}>
-      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#121218", borderRadius:"24px 24px 0 0", overflow:"hidden", maxHeight:"90vh", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
-        <div style={{ position:"relative", height:200, background:"#1A1A22", flexShrink:0 }}>
+      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#FFFFFF", borderRadius:"24px 24px 0 0", overflow:"hidden", maxHeight:"90vh", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
+        <div style={{ position:"relative", height:200, background:"#F6EEE8", flexShrink:0 }}>
           {image?<img src={image} alt={dish} style={{ width:"100%", height:"100%", objectFit:"cover" }}/>:<div style={{ width:"100%", height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:64 }}>🍽️</div>}
-          <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,transparent 40%,#121218 100%)" }}/>
-          <button onClick={onClose} style={{ position:"absolute", top:14, right:14, background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:"50%", width:36, height:36, color:"#fff", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+          <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,transparent 40%,#FFFFFF 100%)" }}/>
+          <button onClick={onClose} style={{ position:"absolute", top:14, right:14, background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(0,0,0,0.12)", borderRadius:"50%", width:36, height:36, color:"#fff", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
         </div>
         <div style={{ padding:"20px 20px 36px", overflowY:"auto" }}>
-          <h2 style={{ fontSize:20, fontWeight:800, color:"#fff", marginBottom:4 }}>{dish}</h2>
+          <h2 style={{ fontSize:20, fontWeight:800, color:"#1a1a1a", marginBottom:4 }}>{dish}</h2>
           <p style={{ fontSize:12, color:"rgba(255,122,0,0.7)", fontWeight:600, marginBottom:14 }}>{restaurantName} · {cuisine}</p>
-          {loading?<div style={{ color:"rgba(255,255,255,0.3)", fontSize:13 }}>Loading dish info…</div>:info&&<>
-            <p style={{ fontSize:13, color:"rgba(255,255,255,0.6)", lineHeight:1.7, marginBottom:14 }}>{info.description}</p>
+          {loading?<div style={{ color:"rgba(0,0,0,0.42)", fontSize:13 }}>Loading dish info…</div>:info&&<>
+            <p style={{ fontSize:13, color:"rgba(0,0,0,0.65)", lineHeight:1.7, marginBottom:14 }}>{info.description}</p>
             <div style={{ display:"flex", gap:8, marginBottom:14, flexWrap:"wrap" }}>
-              {info.calories&&<div style={{ background:"rgba(255,122,0,0.08)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"5px 12px", fontSize:12, color:"#FFC857", fontWeight:600 }}>🔥 ~{info.calories}</div>}
-              {info.spiceLevel&&<div style={{ background:`${spiceColors[info.spiceLevel]||"#FF7A00"}18`, border:`1px solid ${spiceColors[info.spiceLevel]||"#FF7A00"}40`, borderRadius:20, padding:"5px 12px", fontSize:12, color:spiceColors[info.spiceLevel]||"#FF7A00", fontWeight:600 }}>🌶 {info.spiceLevel}</div>}
+              {info.calories&&<div style={{ background:"rgba(255,122,0,0.08)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"5px 12px", fontSize:12, color:"#D95A00", fontWeight:600 }}>🔥 ~{info.calories}</div>}
+              {info.spiceLevel&&<div style={{ background:`${spiceColors[info.spiceLevel]||"#FF6A00"}18`, border:`1px solid ${spiceColors[info.spiceLevel]||"#FF6A00"}40`, borderRadius:20, padding:"5px 12px", fontSize:12, color:spiceColors[info.spiceLevel]||"#FF6A00", fontWeight:600 }}>🌶 {info.spiceLevel}</div>}
             </div>
-            {info.taste&&<div style={{ background:"rgba(255,255,255,0.03)", borderRadius:12, padding:"12px 14px", marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:6 }}>Taste</p><p style={{ fontSize:13, color:"rgba(255,255,255,0.6)" }}>{info.taste}</p></div>}
-            {info.ingredients?.length>0&&<div style={{ marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:8 }}>Key Ingredients</p><div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>{info.ingredients.map((ing,i)=><span key={i} style={{ background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:20, padding:"4px 12px", fontSize:12, color:"rgba(255,255,255,0.55)" }}>{ing}</span>)}</div></div>}
-            {info.allergens?.length>0&&<div style={{ background:"rgba(255,80,80,0.06)", border:"1px solid rgba(255,80,80,0.15)", borderRadius:12, padding:"10px 14px", marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,80,80,0.7)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:4 }}>⚠️ Allergens</p><p style={{ fontSize:12, color:"rgba(255,255,255,0.4)" }}>{info.allergens.join(", ")}</p></div>}
+            {info.taste&&<div style={{ background:"rgba(0,0,0,0.03)", borderRadius:12, padding:"12px 14px", marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:6 }}>Taste</p><p style={{ fontSize:13, color:"rgba(0,0,0,0.65)" }}>{info.taste}</p></div>}
+            {info.ingredients?.length>0&&<div style={{ marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:8 }}>Key Ingredients</p><div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>{info.ingredients.map((ing,i)=><span key={i} style={{ background:"rgba(0,0,0,0.035)", border:"1px solid rgba(0,0,0,0.09)", borderRadius:20, padding:"4px 12px", fontSize:12, color:"rgba(0,0,0,0.62)" }}>{ing}</span>)}</div></div>}
+            {info.allergens?.length>0&&<div style={{ background:"rgba(255,80,80,0.06)", border:"1px solid rgba(255,80,80,0.15)", borderRadius:12, padding:"10px 14px", marginBottom:12 }}><p style={{ fontSize:10, fontWeight:700, color:"rgba(255,80,80,0.7)", textTransform:"uppercase", letterSpacing:1.2, marginBottom:4 }}>⚠️ Allergens</p><p style={{ fontSize:12, color:"rgba(0,0,0,0.52)" }}>{info.allergens.join(", ")}</p></div>}
           </>}
           <div style={{ marginTop:16, display:"flex", gap:8 }}>
             <a href={`https://www.ubereats.com/search?q=${encodeURIComponent(dish)}`} target="_blank" rel="noopener noreferrer" style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", background:"rgba(6,181,93,0.1)", border:"1px solid rgba(6,181,93,0.3)", borderRadius:12, padding:"11px 6px", color:"#06B55D", fontSize:12, fontWeight:700, minHeight:44 }}>🟢 Uber Eats</a>
@@ -410,18 +410,18 @@ function DishMenu({ dishes, restaurantName, dishImages, cuisine }) {
       {selectedDish&&<DishDetail dish={selectedDish} image={dishImages[selectedDish]} restaurantName={restaurantName} cuisine={cuisine} onClose={()=>setSelectedDish(null)}/>}
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
         <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.5 }}>🍴 Signature Dishes</p>
-        <span style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>Tap to view</span>
+        <span style={{ fontSize:11, color:"rgba(0,0,0,0.42)" }}>Tap to view</span>
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-        {visible.map((dish,j) => <div key={j} onClick={()=>setSelectedDish(dish)} style={{ display:"flex", alignItems:"center", gap:12, background:"rgba(255,255,255,0.03)", borderRadius:12, border:"1px solid rgba(255,255,255,0.06)", overflow:"hidden", cursor:"pointer", minHeight:72, transition:"border 0.2s" }} onMouseEnter={e=>e.currentTarget.style.border="1px solid rgba(255,122,0,0.3)"} onMouseLeave={e=>e.currentTarget.style.border="1px solid rgba(255,255,255,0.06)"}>
-          <div style={{ width:68, height:68, flexShrink:0, background:"#1A1A22", overflow:"hidden" }}>
-            {dishImages[dish]?<img src={dishImages[dish]} alt={dish} style={{ width:"100%", height:"100%", objectFit:"cover" }} onError={e=>e.currentTarget.style.display="none"}/>:<div style={{ width:"100%", height:"100%", background:"linear-gradient(90deg,#1A1A22 25%,#242430 50%,#1A1A22 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}/>}
+        {visible.map((dish,j) => <div key={j} onClick={()=>setSelectedDish(dish)} style={{ display:"flex", alignItems:"center", gap:12, background:"rgba(0,0,0,0.03)", borderRadius:12, border:"1px solid rgba(0,0,0,0.05)", overflow:"hidden", cursor:"pointer", minHeight:72, transition:"border 0.2s" }} onMouseEnter={e=>e.currentTarget.style.border="1px solid rgba(255,122,0,0.3)"} onMouseLeave={e=>e.currentTarget.style.border="1px solid rgba(0,0,0,0.05)"}>
+          <div style={{ width:68, height:68, flexShrink:0, background:"#F6EEE8", overflow:"hidden" }}>
+            {dishImages[dish]?<img src={dishImages[dish]} alt={dish} style={{ width:"100%", height:"100%", objectFit:"cover" }} onError={e=>e.currentTarget.style.display="none"}/>:<div style={{ width:"100%", height:"100%", background:"linear-gradient(90deg,#F6EEE8 25%,#EFE5DD 50%,#F6EEE8 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}/>}
           </div>
-          <div style={{ flex:1, padding:"0 4px 0 0" }}><p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>{dish}</p><p style={{ fontSize:11, color:"rgba(255,255,255,0.25)" }}>{restaurantName}</p></div>
+          <div style={{ flex:1, padding:"0 4px 0 0" }}><p style={{ fontSize:13, fontWeight:600, color:"#1a1a1a", marginBottom:2 }}>{dish}</p><p style={{ fontSize:11, color:"rgba(0,0,0,0.4)" }}>{restaurantName}</p></div>
           <span style={{ color:"rgba(255,122,0,0.5)", fontSize:18, paddingRight:14 }}>›</span>
         </div>)}
       </div>
-      {dishes.length>4&&<button onClick={()=>setExpanded(!expanded)} style={{ width:"100%", marginTop:10, padding:"10px", borderRadius:10, border:"1px solid rgba(255,255,255,0.07)", background:"rgba(255,255,255,0.03)", color:"rgba(255,255,255,0.4)", fontSize:12, fontWeight:600, cursor:"pointer", minHeight:40 }}>{expanded?`Show Less ↑`:`Show All ${dishes.length} Dishes ↓`}</button>}
+      {dishes.length>4&&<button onClick={()=>setExpanded(!expanded)} style={{ width:"100%", marginTop:10, padding:"10px", borderRadius:10, border:"1px solid rgba(0,0,0,0.06)", background:"rgba(0,0,0,0.03)", color:"rgba(0,0,0,0.52)", fontSize:12, fontWeight:600, cursor:"pointer", minHeight:40 }}>{expanded?`Show Less ↑`:`Show All ${dishes.length} Dishes ↓`}</button>}
     </div>
   );
 }
@@ -448,27 +448,27 @@ function RecipeSearchModal({ onClose, onSelect }) {
   };
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.9)", zIndex:2000, display:"flex", flexDirection:"column", backdropFilter:"blur(8px)", fontFamily:"'Inter',system-ui,sans-serif" }} onClick={onClose}>
-      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#121218", borderRadius:"0 0 24px 24px", padding:"20px 20px 28px", maxHeight:"90vh", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
+      <div style={{ width:"100%", maxWidth:600, margin:"0 auto", background:"#FFFFFF", borderRadius:"0 0 24px 24px", padding:"20px 20px 28px", maxHeight:"90vh", display:"flex", flexDirection:"column" }} onClick={e=>e.stopPropagation()}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
-          <h3 style={{ fontSize:18, fontWeight:800, color:"#fff" }}>🔍 Search Recipes</h3>
+          <h3 style={{ fontSize:18, fontWeight:800, color:"#1a1a1a" }}>🔍 Search Recipes</h3>
           <button onClick={onClose} style={{ background:"transparent", border:"none", color:"#888", fontSize:20, cursor:"pointer" }}>✕</button>
         </div>
         <div style={{ display:"flex", gap:10, marginBottom:16 }}>
-          <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==="Enter"&&search()} placeholder="e.g. chicken pasta, vegan soup, quick breakfast…" style={{ flex:1, background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:12, padding:"12px 16px", color:"#fff", fontSize:16, outline:"none" }} autoFocus />
-          <button onClick={search} style={{ padding:"12px 18px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#FF7A00,#FFC857)", color:"#0B0B0F", fontWeight:800, fontSize:14, cursor:"pointer", minWidth:60, minHeight:48 }}>Go</button>
+          <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==="Enter"&&search()} placeholder="e.g. chicken pasta, vegan soup, quick breakfast…" style={{ flex:1, background:"rgba(0,0,0,0.05)", border:"1px solid rgba(0,0,0,0.12)", borderRadius:12, padding:"12px 16px", color:"#1a1a1a", fontSize:16, outline:"none" }} autoFocus />
+          <button onClick={search} style={{ padding:"12px 18px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", color:"#fff", fontWeight:800, fontSize:14, cursor:"pointer", minWidth:60, minHeight:48 }}>Go</button>
         </div>
-        {loading&&<p style={{ color:"rgba(255,255,255,0.3)", fontSize:13, textAlign:"center" }}>Searching…</p>}
+        {loading&&<p style={{ color:"rgba(0,0,0,0.42)", fontSize:13, textAlign:"center" }}>Searching…</p>}
         <div style={{ overflowY:"auto", flex:1 }}>
-          {results.map((r,i) => <div key={i} onClick={()=>onSelect(r)} style={{ padding:"14px 16px", background:"rgba(255,255,255,0.03)", borderRadius:14, marginBottom:10, border:"1px solid rgba(255,255,255,0.06)", cursor:"pointer" }} onMouseEnter={e=>e.currentTarget.style.border="1px solid rgba(255,122,0,0.3)"} onMouseLeave={e=>e.currentTarget.style.border="1px solid rgba(255,255,255,0.06)"}>
+          {results.map((r,i) => <div key={i} onClick={()=>onSelect(r)} style={{ padding:"14px 16px", background:"rgba(0,0,0,0.03)", borderRadius:14, marginBottom:10, border:"1px solid rgba(0,0,0,0.05)", cursor:"pointer" }} onMouseEnter={e=>e.currentTarget.style.border="1px solid rgba(255,122,0,0.3)"} onMouseLeave={e=>e.currentTarget.style.border="1px solid rgba(0,0,0,0.05)"}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:4 }}>
-              <p style={{ fontSize:14, fontWeight:700, color:"#fff" }}>{r.name}</p>
+              <p style={{ fontSize:14, fontWeight:700, color:"#1a1a1a" }}>{r.name}</p>
               <div style={{ display:"flex", gap:6, flexShrink:0, marginLeft:8 }}>
-                <span style={{ background:"rgba(255,122,0,0.08)", borderRadius:20, padding:"2px 8px", fontSize:11, color:"#FFC857" }}>⏱ {r.time}m</span>
-                <span style={{ background:"rgba(255,122,0,0.08)", borderRadius:20, padding:"2px 8px", fontSize:11, color:"#FFC857" }}>{r.difficulty}</span>
+                <span style={{ background:"rgba(255,122,0,0.08)", borderRadius:20, padding:"2px 8px", fontSize:11, color:"#D95A00" }}>⏱ {r.time}m</span>
+                <span style={{ background:"rgba(255,122,0,0.08)", borderRadius:20, padding:"2px 8px", fontSize:11, color:"#D95A00" }}>{r.difficulty}</span>
               </div>
             </div>
-            <p style={{ fontSize:12, color:"rgba(255,255,255,0.4)", marginBottom:2 }}>{r.cuisine}</p>
-            <p style={{ fontSize:12, color:"rgba(255,255,255,0.3)" }}>{r.description}</p>
+            <p style={{ fontSize:12, color:"rgba(0,0,0,0.52)", marginBottom:2 }}>{r.cuisine}</p>
+            <p style={{ fontSize:12, color:"rgba(0,0,0,0.42)" }}>{r.description}</p>
           </div>)}
         </div>
       </div>
@@ -497,18 +497,18 @@ function SubstitutionModal({ ingredient, cuisine, onClose }) {
   }, [ingredient]);
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.9)", zIndex:3000, display:"flex", alignItems:"center", justifyContent:"center", padding:20, backdropFilter:"blur(8px)" }} onClick={onClose}>
-      <div style={{ background:"#121218", borderRadius:20, padding:24, maxWidth:400, width:"100%", border:"1px solid rgba(255,255,255,0.08)" }} onClick={e=>e.stopPropagation()}>
+      <div style={{ background:"#FFFFFF", borderRadius:20, padding:24, maxWidth:400, width:"100%", border:"1px solid rgba(0,0,0,0.09)" }} onClick={e=>e.stopPropagation()}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
-          <h3 style={{ fontSize:16, fontWeight:800, color:"#fff" }}>🔄 Substitutes for <span style={{ color:"#FF7A00" }}>{ingredient}</span></h3>
+          <h3 style={{ fontSize:16, fontWeight:800, color:"#1a1a1a" }}>🔄 Substitutes for <span style={{ color:"#FF6A00" }}>{ingredient}</span></h3>
           <button onClick={onClose} style={{ background:"transparent", border:"none", color:"#888", fontSize:20, cursor:"pointer" }}>✕</button>
         </div>
-        {loading?<p style={{ color:"rgba(255,255,255,0.3)", fontSize:13 }}>Finding substitutes…</p>
-        :result?.substitutes?.map((s,i)=><div key={i} style={{ background:"rgba(255,255,255,0.03)", borderRadius:12, padding:"12px 14px", marginBottom:10, border:"1px solid rgba(255,255,255,0.06)" }}>
+        {loading?<p style={{ color:"rgba(0,0,0,0.42)", fontSize:13 }}>Finding substitutes…</p>
+        :result?.substitutes?.map((s,i)=><div key={i} style={{ background:"rgba(0,0,0,0.03)", borderRadius:12, padding:"12px 14px", marginBottom:10, border:"1px solid rgba(0,0,0,0.05)" }}>
           <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4 }}>
-            <p style={{ fontSize:14, fontWeight:700, color:"#FF7A00" }}>{s.name}</p>
-            <span style={{ fontSize:12, color:"rgba(255,255,255,0.4)", background:"rgba(255,255,255,0.06)", borderRadius:20, padding:"2px 10px" }}>{s.ratio}</span>
+            <p style={{ fontSize:14, fontWeight:700, color:"#FF6A00" }}>{s.name}</p>
+            <span style={{ fontSize:12, color:"rgba(0,0,0,0.52)", background:"rgba(0,0,0,0.05)", borderRadius:20, padding:"2px 10px" }}>{s.ratio}</span>
           </div>
-          <p style={{ fontSize:12, color:"rgba(255,255,255,0.45)" }}>{s.note}</p>
+          <p style={{ fontSize:12, color:"rgba(0,0,0,0.5700000000000001)" }}>{s.note}</p>
         </div>)}
       </div>
     </div>
@@ -523,18 +523,18 @@ function MapView({ restaurants, cuisine, onClose }) {
   const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(cuisine + " restaurant")}`;
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.95)", zIndex:2000, display:"flex", flexDirection:"column", fontFamily:"'Inter',system-ui,sans-serif" }}>
-      <div style={{ padding:"16px 20px", display:"flex", justifyContent:"space-between", alignItems:"center", borderBottom:"1px solid rgba(255,255,255,0.06)" }}>
-        <h3 style={{ fontSize:16, fontWeight:800, color:"#fff" }}>📍 {cuisine} Restaurants Near You</h3>
-        <button onClick={onClose} style={{ background:"rgba(255,255,255,0.06)", border:"none", borderRadius:20, padding:"7px 14px", color:"#888", fontSize:12, cursor:"pointer" }}>✕ Close</button>
+      <div style={{ padding:"16px 20px", display:"flex", justifyContent:"space-between", alignItems:"center", borderBottom:"1px solid rgba(0,0,0,0.05)" }}>
+        <h3 style={{ fontSize:16, fontWeight:800, color:"#1a1a1a" }}>📍 {cuisine} Restaurants Near You</h3>
+        <button onClick={onClose} style={{ background:"rgba(0,0,0,0.05)", border:"none", borderRadius:20, padding:"7px 14px", color:"#888", fontSize:12, cursor:"pointer" }}>✕ Close</button>
       </div>
       <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:24 }}>
         <div style={{ fontSize:64, marginBottom:16 }}>🗺️</div>
-        <p style={{ color:"rgba(255,255,255,0.6)", fontSize:15, textAlign:"center", marginBottom:24, lineHeight:1.6 }}>View all nearby {cuisine} restaurants on Google Maps</p>
-        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", gap:8, background:"linear-gradient(135deg,#FF7A00,#FFC857)", borderRadius:14, padding:"14px 28px", color:"#0B0B0F", fontSize:14, fontWeight:800, textDecoration:"none" }}>📍 Open in Google Maps</a>
+        <p style={{ color:"rgba(0,0,0,0.65)", fontSize:15, textAlign:"center", marginBottom:24, lineHeight:1.6 }}>View all nearby {cuisine} restaurants on Google Maps</p>
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", gap:8, background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", borderRadius:14, padding:"14px 28px", color:"#fff", fontSize:14, fontWeight:800, textDecoration:"none" }}>📍 Open in Google Maps</a>
         <div style={{ marginTop:32, width:"100%", maxWidth:400 }}>
-          {restaurants.map((r,i) => r.address && <a key={i} href={r.mapsUri||`https://www.google.com/maps/search/${encodeURIComponent(r.name)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", background:"rgba(255,255,255,0.04)", borderRadius:12, marginBottom:8, border:"1px solid rgba(255,255,255,0.06)", textDecoration:"none" }}>
+          {restaurants.map((r,i) => r.address && <a key={i} href={r.mapsUri||`https://www.google.com/maps/search/${encodeURIComponent(r.name)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", background:"rgba(0,0,0,0.035)", borderRadius:12, marginBottom:8, border:"1px solid rgba(0,0,0,0.05)", textDecoration:"none" }}>
             <span style={{ fontSize:20 }}>📍</span>
-            <div><p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>{r.name}</p><p style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>{r.address}</p></div>
+            <div><p style={{ fontSize:13, fontWeight:600, color:"#1a1a1a", marginBottom:2 }}>{r.name}</p><p style={{ fontSize:11, color:"rgba(0,0,0,0.42)" }}>{r.address}</p></div>
           </a>)}
         </div>
       </div>
@@ -579,7 +579,7 @@ export default function App() {
   const [craving, setCraving] = useState("");
   const [timeFilter, setTimeFilter] = useState(0);
   const [difficultyFilter, setDifficultyFilter] = useState("");
-  const darkMode = true; // results panel is always dark
+  const darkMode = false;
   const [language, setLanguage] = useState("English");
   const [pantryInput, setPantryInput] = useState("");
   const [pantryItems, setPantryItems] = useState([]);
@@ -821,31 +821,31 @@ export default function App() {
 
   const shareRecipe=async()=>{
     if(!recipe)return;
-    const text=`🍽️ ${recipe.name}\n\n${recipe.description}\n\n⏱️ ${recipe.time} min | Serves ${servings}\n\n🛒 Ingredients:\n${recipe.ingredients.map(i=>"• "+scaleIng(i)).join("\n")}\n\nGenerated by What Should I Cook?`;
+    const text=`🍽️ ${recipe.name}\n\n${recipe.description}\n\n⏱️ ${recipe.time} min | Serves ${servings}\n\n🛒 Ingredients:\n${recipe.ingredients.map(i=>"• "+scaleIng(i)).join("\n")}\n\nFood Continent · foodcontinent.com`;
     try{if(navigator.share)await navigator.share({title:recipe.name,text});else{await navigator.clipboard.writeText(text);setShareMsg("Copied!");setTimeout(()=>setShareMsg(""),2500);}}catch(e){}
   };
 
   const printRecipe=()=>{
     if(!recipe)return;
     const win=window.open("","_blank");
-    win.document.write(`<html><head><title>${recipe.name}</title><style>body{font-family:Georgia,serif;max-width:600px;margin:40px auto;color:#222;line-height:1.6}h1{font-size:28px}h2{font-size:16px;text-transform:uppercase;letter-spacing:1px;color:#FF7A00;margin-top:24px}ul,ol{padding-left:20px}li{margin-bottom:6px}.tip{background:#fff8f0;border-left:3px solid #FF7A00;padding:10px 14px;margin-top:20px;font-style:italic}</style></head><body><h1>${recipe.name}</h1><p>${recipe.description}</p><p>⏱ ${recipe.time} min · ${recipe.difficulty} · Serves ${servings}${nutrition?` · 🔥 ${nutrition.calories} cal`:""}</p><h2>Ingredients</h2><ul>${recipe.ingredients.map(i=>`<li>${scaleIng(i)}</li>`).join("")}</ul><h2>Instructions</h2><ol>${recipe.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${recipe.tip?`<div class="tip">👨‍🍳 ${recipe.tip}</div>`:""}</body></html>`);
+    win.document.write(`<html><head><title>${recipe.name}</title><style>body{font-family:Georgia,serif;max-width:600px;margin:40px auto;color:#222;line-height:1.6}h1{font-size:28px}h2{font-size:16px;text-transform:uppercase;letter-spacing:1px;color:#FF6A00;margin-top:24px}ul,ol{padding-left:20px}li{margin-bottom:6px}.tip{background:#fff8f0;border-left:3px solid #FF6A00;padding:10px 14px;margin-top:20px;font-style:italic}</style></head><body><h1>${recipe.name}</h1><p>${recipe.description}</p><p>⏱ ${recipe.time} min · ${recipe.difficulty} · Serves ${servings}${nutrition?` · 🔥 ${nutrition.calories} cal`:""}</p><h2>Ingredients</h2><ul>${recipe.ingredients.map(i=>`<li>${scaleIng(i)}</li>`).join("")}</ul><h2>Instructions</h2><ol>${recipe.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${recipe.tip?`<div class="tip">👨‍🍳 ${recipe.tip}</div>`:""}</body></html>`);
     win.document.close();win.print();
   };
 
   const scaleIng=(ing)=>{if(!recipe)return ing;const ratio=servings/(recipe.servings||4);if(ratio===1)return ing;return ing.replace(/(\d+(\.\d+)?)/g,m=>{const s=parseFloat(m)*ratio;return s%1===0?s:s.toFixed(1);});};
   const reset=()=>{setRecipe(null);setRestaurants(null);setRecipeImage(null);setDishImages({});setNutrition(null);setError("");setFeedback(null);};
 
-  const bg = darkMode ? '#0B0B0F' : '#FFFFFF';
-  const cardBg = darkMode ? '#121218' : '#F5F5F5';
-  const cardBorder = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)';
+  const bg = darkMode ? '#FEFAF8' : '#FFFFFF';
+  const cardBg = darkMode ? '#FFFFFF' : '#FFFFFF';
+  const cardBorder = darkMode ? 'rgba(0,0,0,0.09)' : 'rgba(0,0,0,0.1)';
   const textPrimary = darkMode ? '#ffffff' : '#111111';
-  const textSecondary = darkMode ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)';
-  const textMuted = darkMode ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.35)';
-  const inputBg = darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)';
-  const inputBorder = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.12)';
-  const chipBg = darkMode ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)';
-  const chipBorder = darkMode ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.1)';
-  const chipColor = darkMode ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)';
+  const textSecondary = darkMode ? 'rgba(0,0,0,0.5700000000000001)' : 'rgba(0,0,0,0.5)';
+  const textMuted = darkMode ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.35)';
+  const inputBg = darkMode ? 'rgba(0,0,0,0.035)' : 'rgba(0,0,0,0.04)';
+  const inputBorder = darkMode ? 'rgba(0,0,0,0.09)' : 'rgba(0,0,0,0.12)';
+  const chipBg = darkMode ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0.04)';
+  const chipBorder = darkMode ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.1)';
+  const chipColor = darkMode ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.5)';
 
   const css=`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
@@ -861,7 +861,7 @@ export default function App() {
     .fc-link.on{color:#FF6A00}
     .fc-link.on:after{content:"";position:absolute;left:0;right:0;bottom:19px;height:3px;border-radius:2px;background:#FF6A00}
     .fc-right{margin-left:auto;display:flex;align-items:center;gap:0}
-    .fc-search{width:244px;height:42px;border:1px solid #DDD;border-radius:21px;background:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px;padding:0 16px;color:#777;font-size:14px;cursor:pointer;font-family:inherit;text-align:left}
+    .fc-search{width:244px;height:42px;border:1px solid #DDD;border-radius:21px;background:rgba(0,0,0,0.75);display:flex;align-items:center;gap:10px;padding:0 16px;color:#777;font-size:14px;cursor:pointer;font-family:inherit;text-align:left}
     .fc-prof{width:36px;height:36px;border-radius:50%;border:1.6px solid #BDBDBD;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:20px;color:#111;padding:0;overflow:hidden}
     .fc-prof img{width:100%;height:100%;object-fit:cover}
     .fc-burger{display:none;background:none;border:none;color:#111;cursor:pointer;margin-left:10px;padding:6px}
@@ -897,7 +897,7 @@ export default function App() {
     .fc-go{width:100%;height:50px;margin-top:20px;border:none;border-radius:27px;background:#FF6A00;color:#fff;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;box-shadow:0 8px 24px rgba(255,106,0,.3)}
     .fc-go:disabled{opacity:.7;cursor:not-allowed}
     .fc-more{display:block;margin:14px auto 0;background:none;border:none;color:#888;font-size:13px;cursor:pointer;font-family:inherit}
-    .fc-cust{margin-top:12px;background:#0B0B0F;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+    .fc-cust{margin-top:14px;background:#FEFAF8;border:1px solid #F0E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
     .fc-ban{position:relative;width:calc(100% - 120px);max-width:1153px;margin:46px auto 0;min-height:103px;background:#FEF1E5;border-radius:24px;display:flex;align-items:center;padding:0 30px;gap:22px;z-index:4}
     .fc-ban .pin{color:#FF6A00;flex-shrink:0}
     .fc-ban h3{font-size:21px;font-weight:800;color:#111;line-height:1.2}
@@ -923,7 +923,7 @@ export default function App() {
     .fc-ex{display:flex;align-items:center;gap:10px;margin:34px auto 0;border:1.5px solid #FF6A00;color:#FF6A00;background:#fff;border-radius:30px;padding:14px 34px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
     .fc-all{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
     .fc-wave{position:absolute;left:calc(50% - 50vw);bottom:0;width:100vw;height:90px;pointer-events:none;z-index:0}
-    .fc-res{position:relative;z-index:5;max-width:640px;margin:10px auto 44px;background:#0B0B0F;color:#fff;border-radius:28px;padding:22px 16px calc(40px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .fc-res{position:relative;z-index:5;max-width:700px;margin:10px auto 44px;color:#111;padding:6px 16px calc(24px + env(safe-area-inset-bottom,0px))}
     .fc-info{background:#FDEFE3;padding:6px 20px 8px;position:relative;z-index:2}.fc-info>div{max-width:700px;margin:0 auto}
     .fc-foot{text-align:center;padding:24px 20px 48px;background:#FDEFE3}
     @media (max-width:860px){
@@ -961,7 +961,7 @@ export default function App() {
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
     ::-webkit-scrollbar{width:0;height:0;}
-    input::placeholder{color:#444;}
+    input::placeholder{color:#9a9a9a;}
     input,textarea,select{font-size:16px!important;}
     a{text-decoration:none;}
     button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
@@ -1083,9 +1083,9 @@ export default function App() {
             <CuisineSearch cuisine={cuisine} setCuisine={(v)=>{setCuisine(v);reset();}}/>
             <Dropdown icon="🥗" value={mealStyle} onChange={setMealStyle} options={MEAL_STYLES} placeholder="Any dietary style…"/>
             <Dropdown icon="🍽️" value={mealType} onChange={setMealType} options={MEAL_TYPES} placeholder="What type of dish?…"/>
-            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid rgba(255,255,255,0.08)", background:"rgba(255,255,255,0.04)" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid rgba(0,0,0,0.09)", background:"rgba(0,0,0,0.035)" }}>
               <span>🥩</span>
-              <input value={craving} maxLength={60} onChange={e=>setCraving(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:"#fff", fontSize:16 }}/>
+              <input value={craving} maxLength={60} onChange={e=>setCraving(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:"#1a1a1a", fontSize:16 }}/>
             </div>
             <Dropdown icon="🌐" value={language} onChange={setLanguage} options={LANGUAGES} placeholder="Language…"/>
           </div>}
@@ -1128,43 +1128,43 @@ export default function App() {
 
       {/* RESULTS */}
       {hasResults&&<div className="fc-res" id="fc-results" ref={resultsRef}>
-        {(loading||loadingOptions)&&<div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:12, padding:"26px 0", color:"rgba(255,255,255,0.7)", fontSize:14 }}>
-          <span style={{ width:18, height:18, borderRadius:"50%", border:"2px solid #333", borderTopColor:"#FF7A00", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"🍽️ Finding dishes for you…":"✨ Generating your recipe…"}
+        {(loading||loadingOptions)&&<div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:12, padding:"26px 0", color:"rgba(0,0,0,0.72)", fontSize:14 }}>
+          <span style={{ width:18, height:18, borderRadius:"50%", border:"2px solid #E8DDD5", borderTopColor:"#FF6A00", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"🍽️ Finding dishes for you…":"✨ Generating your recipe…"}
         </div>}
         {error&&<div style={{ background:"rgba(255,80,80,0.08)", border:"1px solid rgba(255,80,80,0.25)", borderRadius:10, padding:"10px 14px", marginBottom:14, fontSize:13, color:"#ff6b6b" }}>⚠️ {error}</div>}
 
         {/* History */}
         <div style={{ display:"flex", gap:8, marginBottom:12 }}>
-          {history.length>0&&!recipe&&<button onClick={()=>setShowHistory(!showHistory)} style={{ flex:1, padding:"11px", borderRadius:12, border:"1px solid rgba(255,255,255,0.07)", background:"rgba(255,255,255,0.03)", color:"rgba(255,255,255,0.35)", fontSize:12, cursor:"pointer", minHeight:44 }}>🕐 Recent ({history.length})</button>}
+          {history.length>0&&!recipe&&<button onClick={()=>setShowHistory(!showHistory)} style={{ flex:1, padding:"11px", borderRadius:12, border:"1px solid rgba(0,0,0,0.06)", background:"rgba(0,0,0,0.03)", color:"rgba(0,0,0,0.48)", fontSize:12, cursor:"pointer", minHeight:44 }}>🕐 Recent ({history.length})</button>}
           {favourites.length>0&&!recipe&&<button onClick={()=>setShowFavourites(!showFavourites)} style={{ flex:1, padding:"11px", borderRadius:12, border:"1px solid rgba(255,122,0,0.2)", background:"rgba(255,122,0,0.05)", color:"rgba(255,122,0,0.7)", fontSize:12, cursor:"pointer", minHeight:44 }}>❤️ Saved ({favourites.length})</button>}
         </div>
-        {showHistory&&<div style={{ background:"#121218", borderRadius:14, border:"1px solid rgba(255,255,255,0.06)", overflow:"hidden", marginBottom:14 }}>
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 16px", borderBottom:"1px solid rgba(255,255,255,0.06)" }}><p style={{ fontSize:14, fontWeight:700, color:"#fff" }}>🕐 Recent recipes</p><button onClick={()=>setShowHistory(false)} style={{ background:"transparent", border:"none", color:"#888", fontSize:16, cursor:"pointer" }}>✕</button></div>{history.length===0&&<p style={{ padding:"18px 16px", color:"rgba(255,255,255,0.35)", fontSize:13, textAlign:"center" }}>No recent recipes yet.</p>}
-          {history.map((h,i)=><div key={i} onClick={()=>{setRecipe(h);setServings(h.servings||4);setShowHistory(false);if(h.calories)setNutrition({calories:h.calories,protein:h.protein,carbs:h.carbs,fat:h.fat});}} style={{ padding:"12px 16px", borderBottom:i<history.length-1?"1px solid rgba(255,255,255,0.04)":"none", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"center", minHeight:56 }}>
-            <div><p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>{h.name}</p><p style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>{h.cuisine} · {h.time} min</p></div>
-            <span style={{ color:"rgba(255,255,255,0.2)", fontSize:18 }}>→</span>
+        {showHistory&&<div style={{ background:"#FFFFFF", borderRadius:14, border:"1px solid rgba(0,0,0,0.05)", overflow:"hidden", marginBottom:14 }}>
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 16px", borderBottom:"1px solid rgba(0,0,0,0.05)" }}><p style={{ fontSize:14, fontWeight:700, color:"#1a1a1a" }}>🕐 Recent recipes</p><button onClick={()=>setShowHistory(false)} style={{ background:"transparent", border:"none", color:"#888", fontSize:16, cursor:"pointer" }}>✕</button></div>{history.length===0&&<p style={{ padding:"18px 16px", color:"rgba(0,0,0,0.48)", fontSize:13, textAlign:"center" }}>No recent recipes yet.</p>}
+          {history.map((h,i)=><div key={i} onClick={()=>{setRecipe(h);setServings(h.servings||4);setShowHistory(false);if(h.calories)setNutrition({calories:h.calories,protein:h.protein,carbs:h.carbs,fat:h.fat});}} style={{ padding:"12px 16px", borderBottom:i<history.length-1?"1px solid rgba(0,0,0,0.035)":"none", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"center", minHeight:56 }}>
+            <div><p style={{ fontSize:13, fontWeight:600, color:"#1a1a1a", marginBottom:2 }}>{h.name}</p><p style={{ fontSize:11, color:"rgba(0,0,0,0.42)" }}>{h.cuisine} · {h.time} min</p></div>
+            <span style={{ color:"rgba(0,0,0,0.35)", fontSize:18 }}>→</span>
           </div>)}
         </div>}
 
         {/* Favourites Panel */}
         {showFavourites && (
-          <div style={{ background:"#121218", borderRadius:16, border:"1px solid rgba(255,255,255,0.08)", overflow:"hidden", marginBottom:16, animation:"fadeUp 0.3s ease" }}>
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"14px 16px", borderBottom:"1px solid rgba(255,255,255,0.06)" }}>
-              <p style={{ fontSize:14, fontWeight:700, color:"#fff" }}>❤️ Saved Recipes ({favourites.length})</p>
+          <div style={{ background:"#FFFFFF", borderRadius:16, border:"1px solid rgba(0,0,0,0.09)", overflow:"hidden", marginBottom:16, animation:"fadeUp 0.3s ease" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"14px 16px", borderBottom:"1px solid rgba(0,0,0,0.05)" }}>
+              <p style={{ fontSize:14, fontWeight:700, color:"#1a1a1a" }}>❤️ Saved Recipes ({favourites.length})</p>
               <button onClick={()=>setShowFavourites(false)} style={{ background:"transparent", border:"none", color:"#888", fontSize:16, cursor:"pointer" }}>✕</button>
             </div>
             {favourites.length === 0 ? (
-              <p style={{ padding:"20px 16px", color:"rgba(255,255,255,0.3)", fontSize:13, textAlign:"center" }}>No saved recipes yet. Tap ❤️ on a recipe to save it!</p>
+              <p style={{ padding:"20px 16px", color:"rgba(0,0,0,0.42)", fontSize:13, textAlign:"center" }}>No saved recipes yet. Tap ❤️ on a recipe to save it!</p>
             ) : favourites.map((fav, i) => (
-              <div key={i} onClick={() => { setRecipe(fav); setRecipeImage(fav.image||null); setServings(fav.servings||4); setShowFavourites(false); setMadeThis(false); setUserRating(null); }} style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", borderBottom:i<favourites.length-1?"1px solid rgba(255,255,255,0.04)":"none", cursor:"pointer" }}>
-                <div style={{ width:52, height:52, borderRadius:10, overflow:"hidden", background:"#1A1A22", flexShrink:0 }}>
+              <div key={i} onClick={() => { setRecipe(fav); setRecipeImage(fav.image||null); setServings(fav.servings||4); setShowFavourites(false); setMadeThis(false); setUserRating(null); }} style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", borderBottom:i<favourites.length-1?"1px solid rgba(0,0,0,0.035)":"none", cursor:"pointer" }}>
+                <div style={{ width:52, height:52, borderRadius:10, overflow:"hidden", background:"#F6EEE8", flexShrink:0 }}>
                   {fav.image ? <img src={fav.image} alt={fav.name} style={{ width:"100%", height:"100%", objectFit:"cover" }}/> : <div style={{ width:"100%", height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:24 }}>🍽️</div>}
                 </div>
                 <div style={{ flex:1 }}>
-                  <p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>{fav.name}</p>
-                  <p style={{ fontSize:11, color:"rgba(255,255,255,0.3)" }}>{fav.cuisine} · ⏱ {fav.time} min</p>
+                  <p style={{ fontSize:13, fontWeight:600, color:"#1a1a1a", marginBottom:2 }}>{fav.name}</p>
+                  <p style={{ fontSize:11, color:"rgba(0,0,0,0.42)" }}>{fav.cuisine} · ⏱ {fav.time} min</p>
                 </div>
-                <button onClick={e => { e.stopPropagation(); const next = favourites.filter((_,j)=>j!==i); setFavourites(next); save("favourites",next); }} style={{ background:"transparent", border:"none", color:"rgba(255,255,255,0.2)", fontSize:18, cursor:"pointer", padding:"0 4px" }}>×</button>
+                <button onClick={e => { e.stopPropagation(); const next = favourites.filter((_,j)=>j!==i); setFavourites(next); save("favourites",next); }} style={{ background:"transparent", border:"none", color:"rgba(0,0,0,0.35)", fontSize:18, cursor:"pointer", padding:"0 4px" }}>×</button>
               </div>
             ))}
           </div>
@@ -1175,7 +1175,7 @@ export default function App() {
           <div style={{ animation:"fadeUp 0.5s ease", marginBottom:16 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
               <p style={{ fontSize:13, fontWeight:700, color:textPrimary }}>Pick a dish you like 👇</p>
-              <button onClick={()=>{ setDishOptions(null); setOptionImages({}); }} style={{ background:"transparent", border:"1px solid rgba(255,255,255,0.1)", borderRadius:20, padding:"5px 12px", color:"rgba(255,255,255,0.3)", fontSize:11, cursor:"pointer" }}>✕ Clear</button>
+              <button onClick={()=>{ setDishOptions(null); setOptionImages({}); }} style={{ background:"transparent", border:"1px solid rgba(0,0,0,0.1)", borderRadius:20, padding:"5px 12px", color:"rgba(0,0,0,0.42)", fontSize:11, cursor:"pointer" }}>✕ Clear</button>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(2, 1fr)", gap:10 }}>
               {dishOptions.map((dish, i) => (
@@ -1187,10 +1187,10 @@ export default function App() {
                 onMouseEnter={e => e.currentTarget.style.border="1px solid rgba(255,122,0,0.5)"}
                 onMouseLeave={e => e.currentTarget.style.border="1px solid "+cardBorder}>
                   {/* Dish image */}
-                  <div style={{ height:110, background:"#1A1A22", position:"relative", overflow:"hidden" }}>
+                  <div style={{ height:110, background:"#F6EEE8", position:"relative", overflow:"hidden" }}>
                     {optionImages[dish.name]
                       ? <img src={optionImages[dish.name]} alt={dish.name} style={{ width:"100%", height:"100%", objectFit:"cover" }} onError={e=>e.currentTarget.style.display="none"}/>
-                      : <div style={{ width:"100%", height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:36, background:"linear-gradient(90deg,#1A1A22 25%,#242430 50%,#1A1A22 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}>{dish.emoji||"🍽️"}</div>}
+                      : <div style={{ width:"100%", height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:36, background:"linear-gradient(90deg,#F6EEE8 25%,#EFE5DD 50%,#F6EEE8 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}>{dish.emoji||"🍽️"}</div>}
                     <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.7) 100%)" }}/>
                     <div style={{ position:"absolute", bottom:6, left:8, right:8 }}>
                       <p style={{ fontSize:12, fontWeight:700, color:"#fff", marginBottom:2, lineHeight:1.3 }}>{dish.name}</p>
@@ -1200,8 +1200,8 @@ export default function App() {
                   <div style={{ padding:"10px 12px" }}>
                     <p style={{ fontSize:10, color:textSecondary, lineHeight:1.4, marginBottom:8 }}>{dish.description}</p>
                     <div style={{ display:"flex", gap:6 }}>
-                      <span style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"2px 8px", fontSize:10, color:"#FFC857", fontWeight:600 }}>⏱ {dish.time}m</span>
-                      <span style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"2px 8px", fontSize:10, color:"#FFC857", fontWeight:600 }}>{dish.difficulty}</span>
+                      <span style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"2px 8px", fontSize:10, color:"#D95A00", fontWeight:600 }}>⏱ {dish.time}m</span>
+                      <span style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"2px 8px", fontSize:10, color:"#D95A00", fontWeight:600 }}>{dish.difficulty}</span>
                     </div>
                   </div>
                 </div>
@@ -1211,48 +1211,48 @@ export default function App() {
         )}
 
         {/* RECIPE CARD */}
-        {recipe&&<div style={{ animation:"fadeUp 0.5s ease", borderRadius:20, overflow:"hidden", border:"1px solid rgba(255,255,255,0.08)", background:"#121218", boxShadow:"0 24px 80px rgba(0,0,0,0.6)", marginBottom:16 }}>
-          <div style={{ position:"relative", height:260, background:"#1A1A22" }}>
-            {imageLoading&&<div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,#1A1A22 25%,#242430 50%,#1A1A22 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}/>}
+        {recipe&&<div style={{ animation:"fadeUp 0.5s ease", borderRadius:20, overflow:"hidden", border:"1px solid rgba(0,0,0,0.09)", background:"#FFFFFF", boxShadow:"0 18px 50px rgba(150,70,0,0.12)", marginBottom:16 }}>
+          <div style={{ position:"relative", height:260, background:"#F6EEE8" }}>
+            {imageLoading&&<div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,#F6EEE8 25%,#EFE5DD 50%,#F6EEE8 75%)", backgroundSize:"200% 100%", animation:"shimmer 1.5s infinite" }}/>}
             {recipeImage&&<img src={recipeImage} alt={recipe.name} style={{ width:"100%", height:"100%", objectFit:"cover" }} onError={()=>setRecipeImage(null)}/>}
             {!imageLoading&&!recipeImage&&<div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"center", fontSize:64 }}>🍽️</div>}
-            <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,transparent 40%,#121218 100%)" }}/>
+            <div style={{ position:"absolute", inset:0, background:"linear-gradient(180deg,transparent 40%,#FFFFFF 100%)" }}/>
             <div style={{ position:"absolute", top:14, right:14, display:"flex", gap:8 }}>
-              <button onClick={()=>setShowShareImage(true)} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer", minWidth:44 }}>🖼️</button>
-  <button onClick={shareRecipe} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer" }}>{shareMsg||"📤 Share"}</button>
-              <button onClick={printRecipe} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer" }}>🖨️</button>
+              <button onClick={()=>setShowShareImage(true)} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(0,0,0,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer", minWidth:44 }}>🖼️</button>
+  <button onClick={shareRecipe} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(0,0,0,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer" }}>{shareMsg||"📤 Share"}</button>
+              <button onClick={printRecipe} style={{ background:"rgba(0,0,0,0.6)", backdropFilter:"blur(10px)", border:"1px solid rgba(0,0,0,0.12)", borderRadius:20, padding:"0 12px", height:36, color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer" }}>🖨️</button>
             </div>
           </div>
           <div style={{ padding:"20px 20px 24px" }}>
             <h2 style={{ fontSize:22, fontWeight:800, marginBottom:6, letterSpacing:"-0.3px", color:textPrimary }}>{recipe.name}</h2>
             <p style={{ fontSize:13, color:textSecondary, marginBottom:16, lineHeight:1.6 }}>{recipe.description}</p>
             <div style={{ display:"flex", gap:8, marginBottom:16, flexWrap:"wrap" }}>
-              {[{icon:"⏱",label:`${recipe.time} min`},{icon:"📊",label:recipe.difficulty},{icon:"👥",label:`${servings} servings`}].map((s,i)=><div key={i} style={{ background:"rgba(255,122,0,0.08)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"5px 12px", fontSize:12, color:"#FFC857", fontWeight:600, display:"flex", alignItems:"center", gap:5 }}>{s.icon} {s.label}</div>)}
+              {[{icon:"⏱",label:`${recipe.time} min`},{icon:"📊",label:recipe.difficulty},{icon:"👥",label:`${servings} servings`}].map((s,i)=><div key={i} style={{ background:"rgba(255,122,0,0.08)", border:"1px solid rgba(255,122,0,0.2)", borderRadius:20, padding:"5px 12px", fontSize:12, color:"#D95A00", fontWeight:600, display:"flex", alignItems:"center", gap:5 }}>{s.icon} {s.label}</div>)}
             </div>
             {nutrition&&<div style={{ display:"grid", gridTemplateColumns:"repeat(4,minmax(0,1fr))", gap:6, marginBottom:16 }}>
-              {[{label:"Calories",val:Math.round(nutrition.calories*(servings/(recipe.servings||4))),unit:""},{label:"Protein",val:Math.round(nutrition.protein*(servings/(recipe.servings||4))),unit:"g"},{label:"Carbs",val:Math.round(nutrition.carbs*(servings/(recipe.servings||4))),unit:"g"},{label:"Fat",val:Math.round(nutrition.fat*(servings/(recipe.servings||4))),unit:"g"}].map((n,i)=><div key={i} style={{ background:"rgba(255,255,255,0.03)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:12, padding:"10px 8px", textAlign:"center" }}>
-                <p style={{ fontSize:15, fontWeight:800, color:"#fff" }}>{n.val}{n.unit}</p>
-                <p style={{ fontSize:10, color:"rgba(255,255,255,0.3)", marginTop:2 }}>{n.label}</p>
+              {[{label:"Calories",val:Math.round(nutrition.calories*(servings/(recipe.servings||4))),unit:""},{label:"Protein",val:Math.round(nutrition.protein*(servings/(recipe.servings||4))),unit:"g"},{label:"Carbs",val:Math.round(nutrition.carbs*(servings/(recipe.servings||4))),unit:"g"},{label:"Fat",val:Math.round(nutrition.fat*(servings/(recipe.servings||4))),unit:"g"}].map((n,i)=><div key={i} style={{ background:"rgba(0,0,0,0.03)", border:"1px solid rgba(0,0,0,0.05)", borderRadius:12, padding:"10px 8px", textAlign:"center" }}>
+                <p style={{ fontSize:15, fontWeight:800, color:"#1a1a1a" }}>{n.val}{n.unit}</p>
+                <p style={{ fontSize:10, color:"rgba(0,0,0,0.42)", marginTop:2 }}>{n.label}</p>
               </div>)}
             </div>}
-            <div style={{ display:"flex", alignItems:"center", gap:12, background:"rgba(255,255,255,0.03)", borderRadius:12, padding:"12px 16px", marginBottom:16 }}>
-              <span style={{ fontSize:12, color:"rgba(255,255,255,0.4)", flex:1 }}>Adjust servings</span>
-              <button onClick={()=>setServings(Math.max(1,servings-1))} style={{ width:36, height:36, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.1)", background:"rgba(255,255,255,0.05)", color:"#fff", fontSize:18, cursor:"pointer" }}>−</button>
-              <span style={{ fontSize:15, fontWeight:700, color:"#FF7A00", minWidth:24, textAlign:"center" }}>{servings}</span>
-              <button onClick={()=>setServings(servings+1)} style={{ width:36, height:36, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.1)", background:"rgba(255,255,255,0.05)", color:"#fff", fontSize:18, cursor:"pointer" }}>+</button>
+            <div style={{ display:"flex", alignItems:"center", gap:12, background:"rgba(0,0,0,0.03)", borderRadius:12, padding:"12px 16px", marginBottom:16 }}>
+              <span style={{ fontSize:12, color:"rgba(0,0,0,0.52)", flex:1 }}>Adjust servings</span>
+              <button onClick={()=>setServings(Math.max(1,servings-1))} style={{ width:36, height:36, borderRadius:"50%", border:"1px solid rgba(0,0,0,0.1)", background:"rgba(0,0,0,0.04)", color:"#1a1a1a", fontSize:18, cursor:"pointer" }}>−</button>
+              <span style={{ fontSize:15, fontWeight:700, color:"#FF6A00", minWidth:24, textAlign:"center" }}>{servings}</span>
+              <button onClick={()=>setServings(servings+1)} style={{ width:36, height:36, borderRadius:"50%", border:"1px solid rgba(0,0,0,0.1)", background:"rgba(0,0,0,0.04)", color:"#1a1a1a", fontSize:18, cursor:"pointer" }}>+</button>
             </div>
-            <div style={{ background:"rgba(255,255,255,0.03)", borderRadius:14, padding:"16px", marginBottom:16 }}>
+            <div style={{ background:"rgba(0,0,0,0.03)", borderRadius:14, padding:"16px", marginBottom:16 }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
                 <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.5 }}>Ingredients</p>
-                <button onClick={()=>setShowShopping(true)} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.25)", borderRadius:20, padding:"4px 10px", color:"#FF7A00", fontSize:10, fontWeight:700, cursor:"pointer", minHeight:28 }}>🛒 List</button>
+                <button onClick={()=>setShowShopping(true)} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.25)", borderRadius:20, padding:"4px 10px", color:"#FF6A00", fontSize:10, fontWeight:700, cursor:"pointer", minHeight:28 }}>🛒 List</button>
               </div>
-              {recipe.ingredients.map((ing,i)=><div key={i} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, padding:"8px 0", borderBottom:i<recipe.ingredients.length-1?"1px solid rgba(255,255,255,0.04)":"none", minHeight:36 }}>
+              {recipe.ingredients.map((ing,i)=><div key={i} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, padding:"8px 0", borderBottom:i<recipe.ingredients.length-1?"1px solid rgba(0,0,0,0.035)":"none", minHeight:36 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:10, flex:1 }}>
-                  <span style={{ width:5, height:5, borderRadius:"50%", background:"#FF7A00", flexShrink:0 }}/>
-                  <span style={{ fontSize:13, color:darkMode?"rgba(255,255,255,0.75)":"rgba(0,0,0,0.75)" }}>{scaleIng(ing)}</span>
+                  <span style={{ width:5, height:5, borderRadius:"50%", background:"#FF6A00", flexShrink:0 }}/>
+                  <span style={{ fontSize:13, color:darkMode?"rgba(0,0,0,0.75)":"rgba(0,0,0,0.75)" }}>{scaleIng(ing)}</span>
                 </div>
                 <div style={{ display:"flex", gap:5, flexShrink:0 }}>
-                  <button onClick={()=>setSubIngredient(ing.replace(/[\d\/\s]*(cup|tbsp|tsp|g|kg|oz|lb|ml|l|clove|piece|slice)s?\s*/gi,"").trim())} style={{ background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:20, padding:"3px 8px", color:"rgba(255,255,255,0.3)", fontSize:10, cursor:"pointer", whiteSpace:"nowrap" }}>Sub?</button>
+                  <button onClick={()=>setSubIngredient(ing.replace(/[\d\/\s]*(cup|tbsp|tsp|g|kg|oz|lb|ml|l|clove|piece|slice)s?\s*/gi,"").trim())} style={{ background:"rgba(0,0,0,0.035)", border:"1px solid rgba(0,0,0,0.09)", borderRadius:20, padding:"3px 8px", color:"rgba(0,0,0,0.42)", fontSize:10, cursor:"pointer", whiteSpace:"nowrap" }}>Sub?</button>
                   <a href={getAmazonLink(ing)} target="_blank" rel="noopener noreferrer" style={{ background:"rgba(255,153,0,0.1)", border:"1px solid rgba(255,153,0,0.3)", borderRadius:20, padding:"3px 8px", color:"#FF9900", fontSize:10, fontWeight:700, whiteSpace:"nowrap", textDecoration:"none", display:"flex", alignItems:"center" }}>🛒</a>
                 </div>
               </div>)}
@@ -1260,21 +1260,21 @@ export default function App() {
             <div style={{ marginBottom:16 }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
                 <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,122,0,0.8)", textTransform:"uppercase", letterSpacing:1.5 }}>Instructions</p>
-                <button onClick={()=>setShowCooking(true)} style={{ background:"linear-gradient(135deg,rgba(255,122,0,0.15),rgba(255,200,87,0.1))", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"5px 12px", color:"#FF7A00", fontSize:11, fontWeight:700, cursor:"pointer", minHeight:28 }}>👨‍🍳 Cook Mode</button>
+                <button onClick={()=>setShowCooking(true)} style={{ background:"linear-gradient(135deg,rgba(255,122,0,0.15),rgba(255,200,87,0.1))", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"5px 12px", color:"#FF6A00", fontSize:11, fontWeight:700, cursor:"pointer", minHeight:28 }}>👨‍🍳 Cook Mode</button>
               </div>
               {recipe.steps.map((step,i)=><div key={i} style={{ display:"flex", gap:12, marginBottom:14, alignItems:"flex-start" }}>
-                <div style={{ minWidth:26, height:26, borderRadius:"50%", background:"linear-gradient(135deg,#FF7A00,#FFC857)", color:"#0B0B0F", fontWeight:800, fontSize:11, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{i+1}</div>
+                <div style={{ minWidth:26, height:26, borderRadius:"50%", background:"linear-gradient(135deg,#FF6A00,#FF8A1F)", color:"#fff", fontWeight:800, fontSize:11, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{i+1}</div>
                 <div style={{ flex:1 }}>
-                  <p style={{ fontSize:13, color:darkMode?"rgba(255,255,255,0.7)":"rgba(0,0,0,0.7)", lineHeight:1.65, marginBottom:recipe.stepTimes?.[i]>0?6:0 }}>{step}</p>
+                  <p style={{ fontSize:13, color:darkMode?"rgba(0,0,0,0.72)":"rgba(0,0,0,0.7)", lineHeight:1.65, marginBottom:recipe.stepTimes?.[i]>0?6:0 }}>{step}</p>
                   {recipe.stepTimes?.[i]>0&&<Timer seconds={recipe.stepTimes[i]}/>}
                 </div>
               </div>)}
             </div>
-            {recipe.tip&&<div style={{ background:"linear-gradient(135deg,rgba(255,122,0,0.08),rgba(255,200,87,0.06))", border:"1px solid rgba(255,122,0,0.2)", borderRadius:12, padding:"12px 14px", marginBottom:16 }}><span style={{ fontWeight:700, color:"#FF7A00", fontSize:12 }}>👨‍🍳 Chef's Tip  </span><span style={{ fontSize:12, color:"rgba(255,255,255,0.55)", lineHeight:1.6 }}>{recipe.tip}</span></div>}
+            {recipe.tip&&<div style={{ background:"linear-gradient(135deg,rgba(255,122,0,0.08),rgba(255,200,87,0.06))", border:"1px solid rgba(255,122,0,0.2)", borderRadius:12, padding:"12px 14px", marginBottom:16 }}><span style={{ fontWeight:700, color:"#FF6A00", fontSize:12 }}>👨‍🍳 Chef's Tip  </span><span style={{ fontSize:12, color:"rgba(0,0,0,0.62)", lineHeight:1.6 }}>{recipe.tip}</span></div>}
 
             {/* Grocery Delivery Integration */}
-            <div style={{ background:"rgba(255,255,255,0.03)", borderRadius:14, padding:"16px", marginBottom:16, border:"1px solid rgba(255,255,255,0.06)" }}>
-              <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.3)", textTransform:"uppercase", letterSpacing:1.5, marginBottom:12 }}>🛒 Order All Ingredients</p>
+            <div style={{ background:"rgba(0,0,0,0.03)", borderRadius:14, padding:"16px", marginBottom:16, border:"1px solid rgba(0,0,0,0.05)" }}>
+              <p style={{ fontSize:10, fontWeight:700, color:"rgba(0,0,0,0.42)", textTransform:"uppercase", letterSpacing:1.5, marginBottom:12 }}>🛒 Order All Ingredients</p>
               <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
                 <a href={`https://www.instacart.com/store/s?k=${encodeURIComponent(recipe.name + " ingredients")}`} target="_blank" rel="noopener noreferrer" style={{ flex:1, minWidth:120, display:"flex", alignItems:"center", justifyContent:"center", gap:6, background:"rgba(0,168,0,0.1)", border:"1px solid rgba(0,168,0,0.3)", borderRadius:12, padding:"11px 8px", color:"#00a800", fontSize:12, fontWeight:700, minHeight:44 }}>🟢 Instacart</a>
                 <a href={`https://www.amazon.com/s?k=${encodeURIComponent(recipe.name + " ingredients fresh")}&i=amazonfresh&tag=foodcontinent-20`} target="_blank" rel="noopener noreferrer" style={{ flex:1, minWidth:120, display:"flex", alignItems:"center", justifyContent:"center", gap:6, background:"rgba(255,153,0,0.1)", border:"1px solid rgba(255,153,0,0.3)", borderRadius:12, padding:"11px 8px", color:"#FF9900", fontSize:12, fontWeight:700, minHeight:44 }}>📦 Amazon Fresh</a>
@@ -1287,7 +1287,7 @@ export default function App() {
               <div style={{ fontSize:32, flexShrink:0 }}>🥗</div>
               <div style={{ flex:1 }}>
                 <p style={{ fontSize:13, fontWeight:700, color:"#3CB878", marginBottom:3 }}>Get ingredients delivered as a meal kit</p>
-                <p style={{ fontSize:11, color:"rgba(255,255,255,0.4)", lineHeight:1.5 }}>HelloFresh delivers pre-measured ingredients straight to your door. First box from $5.99/meal.</p>
+                <p style={{ fontSize:11, color:"rgba(0,0,0,0.52)", lineHeight:1.5 }}>HelloFresh delivers pre-measured ingredients straight to your door. First box from $5.99/meal.</p>
               </div>
               <div style={{ background:"#3CB878", borderRadius:20, padding:"6px 12px", flexShrink:0 }}>
                 <p style={{ fontSize:11, fontWeight:800, color:"#fff", whiteSpace:"nowrap" }}>Try Now →</p>
@@ -1302,40 +1302,40 @@ export default function App() {
               <div style={{ display:"flex", gap:10, alignItems:"center" }}>
                 <div style={{ fontSize:28 }}>🫒</div>
                 <div style={{ flex:1 }}>
-                  <p style={{ fontSize:13, fontWeight:600, color:"#fff", marginBottom:2 }}>Elevate your cooking with premium olive oil</p>
-                  <p style={{ fontSize:11, color:"rgba(255,255,255,0.35)" }}>Used by professional chefs worldwide</p>
+                  <p style={{ fontSize:13, fontWeight:600, color:"#1a1a1a", marginBottom:2 }}>Elevate your cooking with premium olive oil</p>
+                  <p style={{ fontSize:11, color:"rgba(0,0,0,0.48)" }}>Used by professional chefs worldwide</p>
                 </div>
-                <a href={`https://www.amazon.com/s?k=premium+olive+oil+cooking&tag=foodcontinent-20`} target="_blank" rel="noopener noreferrer" style={{ background:"rgba(255,122,0,0.15)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF7A00", fontSize:11, fontWeight:700, textDecoration:"none", flexShrink:0, whiteSpace:"nowrap" }}>Shop →</a>
+                <a href={`https://www.amazon.com/s?k=premium+olive+oil+cooking&tag=foodcontinent-20`} target="_blank" rel="noopener noreferrer" style={{ background:"rgba(255,122,0,0.15)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF6A00", fontSize:11, fontWeight:700, textDecoration:"none", flexShrink:0, whiteSpace:"nowrap" }}>Shop →</a>
               </div>
             </div>
             <a href={`https://www.youtube.com/results?search_query=how+to+make+${encodeURIComponent(recipe.name)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, background:"rgba(255,0,0,0.08)", border:"1px solid rgba(255,0,0,0.2)", borderRadius:12, padding:"12px", color:"#ff4444", fontSize:13, fontWeight:700, marginBottom:14, minHeight:48 }}>▶️ Watch on YouTube</a>
             <div style={{ display:"flex", gap:8, marginBottom:14 }}>
-              <p style={{ fontSize:12, color:"rgba(255,255,255,0.3)", flex:1, alignSelf:"center" }}>Was this good?</p>
-              <button onClick={()=>regenerate("up")} style={{ background:feedback==="up"?"rgba(52,211,153,0.15)":"rgba(255,255,255,0.05)", border:"1px solid "+(feedback==="up"?"rgba(52,211,153,0.4)":"rgba(255,255,255,0.1)"), borderRadius:20, padding:"6px 16px", color:feedback==="up"?"#34d399":"#888", fontSize:13, cursor:"pointer", fontWeight:600, minHeight:36 }}>👍</button>
-              <button onClick={()=>regenerate("down")} style={{ background:feedback==="down"?"rgba(255,80,80,0.1)":"rgba(255,255,255,0.05)", border:"1px solid "+(feedback==="down"?"rgba(255,80,80,0.3)":"rgba(255,255,255,0.1)"), borderRadius:20, padding:"6px 16px", color:feedback==="down"?"#ff6b6b":"#888", fontSize:13, cursor:"pointer", fontWeight:600, minHeight:36 }}>👎 Try Another</button>
+              <p style={{ fontSize:12, color:"rgba(0,0,0,0.42)", flex:1, alignSelf:"center" }}>Was this good?</p>
+              <button onClick={()=>regenerate("up")} style={{ background:feedback==="up"?"rgba(52,211,153,0.15)":"rgba(0,0,0,0.04)", border:"1px solid "+(feedback==="up"?"rgba(52,211,153,0.4)":"rgba(0,0,0,0.1)"), borderRadius:20, padding:"6px 16px", color:feedback==="up"?"#34d399":"#888", fontSize:13, cursor:"pointer", fontWeight:600, minHeight:36 }}>👍</button>
+              <button onClick={()=>regenerate("down")} style={{ background:feedback==="down"?"rgba(255,80,80,0.1)":"rgba(0,0,0,0.04)", border:"1px solid "+(feedback==="down"?"rgba(255,80,80,0.3)":"rgba(0,0,0,0.1)"), borderRadius:20, padding:"6px 16px", color:feedback==="down"?"#ff6b6b":"#888", fontSize:13, cursor:"pointer", fontWeight:600, minHeight:36 }}>👎 Try Another</button>
             </div>
             {/* Star Rating */}
-            <div style={{ background:"rgba(255,255,255,0.03)", borderRadius:12, padding:"14px 16px", marginBottom:14 }}>
-              <p style={{ fontSize:11, color:"rgba(255,255,255,0.4)", marginBottom:10, textAlign:"center" }}>Rate this recipe</p>
+            <div style={{ background:"rgba(0,0,0,0.03)", borderRadius:12, padding:"14px 16px", marginBottom:14 }}>
+              <p style={{ fontSize:11, color:"rgba(0,0,0,0.52)", marginBottom:10, textAlign:"center" }}>Rate this recipe</p>
               <div style={{ display:"flex", justifyContent:"center", gap:8 }}>
                 {[1,2,3,4,5].map(star => <button key={star} onClick={()=>setUserRating(star)} style={{ background:"transparent", border:"none", fontSize:28, cursor:"pointer", opacity:userRating&&star<=userRating?1:0.3, transition:"all 0.15s", transform:userRating&&star<=userRating?"scale(1.2)":"scale(1)" }}>⭐</button>)}
               </div>
-              {userRating && <p style={{ fontSize:12, color:"#FFC857", textAlign:"center", marginTop:8, fontWeight:600 }}>{["","Needs work 😕","Could be better 😐","Pretty good 👍","Really good! 😊","Amazing! 🤩"][userRating]}</p>}
+              {userRating && <p style={{ fontSize:12, color:"#D95A00", textAlign:"center", marginTop:8, fontWeight:600 }}>{["","Needs work 😕","Could be better 😐","Pretty good 👍","Really good! 😊","Amazing! 🤩"][userRating]}</p>}
             </div>
 
             {/* Save Recipe Button */}
-            <button onClick={(e)=>{ e.preventDefault(); e.stopPropagation(); toggleFav(); }} style={{ width:"100%", padding:"16px", borderRadius:12, border:"2px solid "+(isFav?"#FF7A00":"rgba(255,255,255,0.15)"), background:isFav?"rgba(255,122,0,0.15)":"rgba(255,255,255,0.05)", color:isFav?"#FF7A00":"rgba(255,255,255,0.7)", fontSize:14, fontWeight:700, cursor:"pointer", minHeight:52, marginBottom:10, transition:"all 0.2s", display:"flex", alignItems:"center", justifyContent:"center", gap:8, position:"relative", zIndex:10, pointerEvents:"all" }}>
+            <button onClick={(e)=>{ e.preventDefault(); e.stopPropagation(); toggleFav(); }} style={{ width:"100%", padding:"16px", borderRadius:12, border:"2px solid "+(isFav?"#FF6A00":"rgba(0,0,0,0.14)"), background:isFav?"rgba(255,122,0,0.15)":"rgba(0,0,0,0.04)", color:isFav?"#FF6A00":"rgba(0,0,0,0.72)", fontSize:14, fontWeight:700, cursor:"pointer", minHeight:52, marginBottom:10, transition:"all 0.2s", display:"flex", alignItems:"center", justifyContent:"center", gap:8, position:"relative", zIndex:10, pointerEvents:"all" }}>
               {isFav ? "❤️ Recipe Saved!" : "🤍 Save Recipe"}
             </button>
 
             {/* Made This Button */}
-            <button onClick={()=>setMadeThis(!madThis)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid "+(madThis?"rgba(52,211,153,0.5)":"rgba(255,255,255,0.08)"), background:madThis?"rgba(52,211,153,0.1)":"rgba(255,255,255,0.03)", color:madThis?"#34d399":"rgba(255,255,255,0.4)", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48, marginBottom:10, transition:"all 0.2s" }}>
+            <button onClick={()=>setMadeThis(!madThis)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid "+(madThis?"rgba(52,211,153,0.5)":"rgba(0,0,0,0.09)"), background:madThis?"rgba(52,211,153,0.1)":"rgba(0,0,0,0.03)", color:madThis?"#34d399":"rgba(0,0,0,0.52)", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48, marginBottom:10, transition:"all 0.2s" }}>
               {madThis?"✅ Made This! Great choice 🍳":"👨‍🍳 I Made This!"}
             </button>
 
             <div style={{ display:"flex", gap:8 }}>
-              <button onClick={()=>{ setRecipe(null); setRecipeImage(null); generateOptions(); }} style={{ flex:1, padding:"13px", borderRadius:12, border:"1px solid rgba(255,255,255,0.1)", background:"rgba(255,255,255,0.03)", color:"rgba(255,255,255,0.4)", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>← Back to Options</button>
-              <button onClick={()=>generateOptions()} style={{ flex:1, padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF7A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 New Options</button>
+              <button onClick={()=>{ setRecipe(null); setRecipeImage(null); generateOptions(); }} style={{ flex:1, padding:"13px", borderRadius:12, border:"1px solid rgba(0,0,0,0.1)", background:"rgba(0,0,0,0.03)", color:"rgba(0,0,0,0.52)", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>← Back to Options</button>
+              <button onClick={()=>generateOptions()} style={{ flex:1, padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF6A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 New Options</button>
             </div>
           </div>
         </div>}
@@ -1346,41 +1346,41 @@ export default function App() {
             📍 Real restaurants show your actual location. Tap name to open in Google.
           </div>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
-            <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5 }}>🍴 {cuisine||"Nearby"} Restaurants</p>
-            <button onClick={()=>setShowMap(true)} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF7A00", fontSize:11, fontWeight:700, cursor:"pointer", minHeight:32 }}>🗺️ Map View</button>
+            <p style={{ fontSize:10, fontWeight:700, color:"rgba(0,0,0,0.4)", textTransform:"uppercase", letterSpacing:1.5 }}>🍴 {cuisine||"Nearby"} Restaurants</p>
+            <button onClick={()=>setShowMap(true)} style={{ background:"rgba(255,122,0,0.1)", border:"1px solid rgba(255,122,0,0.3)", borderRadius:20, padding:"6px 12px", color:"#FF6A00", fontSize:11, fontWeight:700, cursor:"pointer", minHeight:32 }}>🗺️ Map View</button>
           </div>
-          {restaurants.map((r,i)=><div key={i} style={{ background:"#121218", borderRadius:20, border:"1px solid rgba(255,255,255,0.06)", marginBottom:16, overflow:"hidden", boxShadow:"0 8px 40px rgba(0,0,0,0.4)" }}>
+          {restaurants.map((r,i)=><div key={i} style={{ background:"#FFFFFF", borderRadius:20, border:"1px solid rgba(0,0,0,0.05)", marginBottom:16, overflow:"hidden", boxShadow:"0 8px 40px rgba(0,0,0,0.4)" }}>
             <div style={{ padding:"18px 18px 14px" }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:6 }}>
-                <a href={r.mapsUri||(r.placeId?`https://www.google.com/maps/place/?q=place_id:${r.placeId}`:`https://www.google.com/search?q=${encodeURIComponent(r.name+" "+cuisine+" restaurant")}`)} target="_blank" rel="noopener noreferrer" style={{ fontSize:16, fontWeight:800, color:"#fff", flex:1 }}>
+                <a href={r.mapsUri||(r.placeId?`https://www.google.com/maps/place/?q=place_id:${r.placeId}`:`https://www.google.com/search?q=${encodeURIComponent(r.name+" "+cuisine+" restaurant")}`)} target="_blank" rel="noopener noreferrer" style={{ fontSize:16, fontWeight:800, color:"#1a1a1a", flex:1 }}>
                   {r.name}<span style={{ fontSize:11, color:"rgba(255,122,0,0.7)", fontWeight:600, marginLeft:6 }}>↗</span>
                 </a>
                 <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:4, marginLeft:8 }}>
-                  <span style={{ background:"rgba(255,200,87,0.1)", border:"1px solid rgba(255,200,87,0.25)", borderRadius:20, padding:"2px 9px", fontSize:11, color:"#FFC857", fontWeight:700 }}>{r.priceRange}</span>
-                  {r.isReal?<span style={{ background:"rgba(52,211,153,0.1)", border:"1px solid rgba(52,211,153,0.25)", borderRadius:20, padding:"2px 9px", fontSize:9, color:"#34d399", fontWeight:700, textTransform:"uppercase" }}>📍 Real</span>:<span style={{ background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:20, padding:"2px 9px", fontSize:9, color:"rgba(255,255,255,0.3)", fontWeight:700, textTransform:"uppercase" }}>Suggested</span>}
+                  <span style={{ background:"rgba(255,200,87,0.1)", border:"1px solid rgba(255,200,87,0.25)", borderRadius:20, padding:"2px 9px", fontSize:11, color:"#D95A00", fontWeight:700 }}>{r.priceRange}</span>
+                  {r.isReal?<span style={{ background:"rgba(52,211,153,0.1)", border:"1px solid rgba(52,211,153,0.25)", borderRadius:20, padding:"2px 9px", fontSize:9, color:"#34d399", fontWeight:700, textTransform:"uppercase" }}>📍 Real</span>:<span style={{ background:"rgba(0,0,0,0.035)", border:"1px solid rgba(0,0,0,0.09)", borderRadius:20, padding:"2px 9px", fontSize:9, color:"rgba(0,0,0,0.42)", fontWeight:700, textTransform:"uppercase" }}>Suggested</span>}
                 </div>
               </div>
               {r.address&&<p style={{ fontSize:11, color:"rgba(255,122,0,0.6)", marginBottom:4 }}>📍 {r.address}</p>}
               <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:4 }}>
-                {r.rating&&<span style={{ fontSize:12, color:"#FFC857", fontWeight:600 }}>⭐ {r.rating}</span>}
+                {r.rating&&<span style={{ fontSize:12, color:"#D95A00", fontWeight:600 }}>⭐ {r.rating}</span>}
                 {r.isOpen===true&&<span style={{ fontSize:11, color:"#34d399", fontWeight:600 }}>● Open Now</span>}
                 {r.isOpen===false&&<span style={{ fontSize:11, color:"#ef4444", fontWeight:600 }}>● Closed</span>}
               </div>
-              <p style={{ fontSize:12, color:"rgba(255,255,255,0.3)", lineHeight:1.5 }}>{r.vibe}</p>
+              <p style={{ fontSize:12, color:"rgba(0,0,0,0.42)", lineHeight:1.5 }}>{r.vibe}</p>
             </div>
-            <div style={{ height:1, background:"rgba(255,255,255,0.04)", margin:"0 18px" }}/>
+            <div style={{ height:1, background:"rgba(0,0,0,0.035)", margin:"0 18px" }}/>
             <DishMenu dishes={r.menu||r.mustOrder||[]} restaurantName={r.name} dishImages={dishImages} cuisine={cuisine}/>
             <div style={{ padding:"0 18px 18px", display:"flex", flexDirection:"column", gap:8 }}>
-              <p style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.25)", textTransform:"uppercase", letterSpacing:1.5 }}>Order Online</p>
+              <p style={{ fontSize:10, fontWeight:700, color:"rgba(0,0,0,0.4)", textTransform:"uppercase", letterSpacing:1.5 }}>Order Online</p>
               <div style={{ display:"flex", gap:6 }}>
                 <a href={`https://www.ubereats.com/search?q=${encodeURIComponent((r.menu||[])[0]+" "+cuisine)}`} target="_blank" rel="noopener noreferrer" style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", background:"rgba(6,181,93,0.1)", border:"1px solid rgba(6,181,93,0.3)", borderRadius:12, padding:"11px 6px", color:"#06B55D", fontSize:12, fontWeight:700, minHeight:44 }}>🟢 Uber Eats</a>
                 <a href={`https://www.doordash.com/search/store/${encodeURIComponent(cuisine+" "+r.name)}/`} target="_blank" rel="noopener noreferrer" style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", background:"rgba(255,60,60,0.1)", border:"1px solid rgba(255,60,60,0.3)", borderRadius:12, padding:"11px 6px", color:"#FF3C3C", fontSize:12, fontWeight:700, minHeight:44 }}>🔴 DoorDash</a>
                 <a href={`https://www.grubhub.com/search?queryText=${encodeURIComponent(cuisine+" "+(r.menu||[])[0])}`} target="_blank" rel="noopener noreferrer" style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", background:"rgba(255,153,0,0.1)", border:"1px solid rgba(255,153,0,0.3)", borderRadius:12, padding:"11px 6px", color:"#FF9900", fontSize:12, fontWeight:700, minHeight:44 }}>🟡 GrubHub</a>
               </div>
-              <a href={r.mapsUri||`https://www.google.com/maps/search/${encodeURIComponent(r.searchTip||r.name)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:12, padding:"10px", color:"rgba(255,255,255,0.4)", fontSize:12, fontWeight:600, minHeight:44 }}>📍 Google Maps</a>
+              <a href={r.mapsUri||`https://www.google.com/maps/search/${encodeURIComponent(r.searchTip||r.name)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, background:"rgba(0,0,0,0.035)", border:"1px solid rgba(0,0,0,0.09)", borderRadius:12, padding:"10px", color:"rgba(0,0,0,0.52)", fontSize:12, fontWeight:600, minHeight:44 }}>📍 Google Maps</a>
             </div>
           </div>)}
-          <button onClick={()=>findRestaurants(true)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF7A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 Find Different Restaurants</button>
+          <button onClick={()=>findRestaurants(true)} style={{ width:"100%", padding:"13px", borderRadius:12, border:"1px solid rgba(255,122,0,0.25)", background:"transparent", color:"#FF6A00", fontSize:13, fontWeight:700, cursor:"pointer", minHeight:48 }}>🔄 Find Different Restaurants</button>
         </div>}
       </div>}
 

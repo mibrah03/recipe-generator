@@ -1,10 +1,13 @@
+import SiteHeader from "./SiteHeader";
 export default function Terms() {
   return (
-    <div style={{ minHeight:"100vh", background:"#0B0B0F", fontFamily:"'Inter',system-ui,sans-serif", color:"#fff", padding:"40px 20px" }}>
+    <>
+    <SiteHeader />
+    <div style={{ minHeight:"100vh", background:"#FEFAF8", fontFamily:"'Inter',system-ui,sans-serif", color:"#1a1a1a", padding:"40px 20px" }}>
       <div style={{ maxWidth:700, margin:"0 auto" }}>
-        <a href="/" style={{ color:"#FF7A00", fontSize:13, textDecoration:"none", display:"inline-block", marginBottom:24 }}>← Back to Food Continent</a>
-        <h1 style={{ fontSize:32, fontWeight:900, marginBottom:8, background:"linear-gradient(90deg,#FF7A00,#FFC857)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Terms of Service</h1>
-        <p style={{ color:"rgba(255,255,255,0.4)", fontSize:13, marginBottom:40 }}>Last updated: June 27, 2026</p>
+        <a href="/" style={{ color:"#FF6A00", fontSize:13, textDecoration:"none", display:"inline-block", marginBottom:24 }}>← Back to Food Continent</a>
+        <h1 style={{ fontSize:32, fontWeight:900, marginBottom:8, background:"linear-gradient(90deg,#FF6A00,#FF8A1F)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Terms of Service</h1>
+        <p style={{ color:"rgba(0,0,0,0.52)", fontSize:13, marginBottom:40 }}>Last updated: June 27, 2026</p>
 
         {[
           { title:"1. Acceptance of Terms", body:`By accessing and using Food Continent at foodcontinent.com ("the Service"), you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Service.` },
@@ -20,17 +23,18 @@ export default function Terms() {
           { title:"11. Contact", body:`For questions about these Terms, contact us at support@foodcontinent.com` },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom:32 }}>
-            <h2 style={{ fontSize:18, fontWeight:700, color:"#FF7A00", marginBottom:12 }}>{section.title}</h2>
-            <p style={{ fontSize:14, color:"rgba(255,255,255,0.6)", lineHeight:1.8, whiteSpace:"pre-line" }}>{section.body}</p>
+            <h2 style={{ fontSize:18, fontWeight:700, color:"#FF6A00", marginBottom:12 }}>{section.title}</h2>
+            <p style={{ fontSize:14, color:"rgba(0,0,0,0.65)", lineHeight:1.8, whiteSpace:"pre-line" }}>{section.body}</p>
           </div>
         ))}
 
         <div style={{ textAlign:"center", marginTop:32, display:"flex", justifyContent:"center", gap:24 }}>
-          <a href="/" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>Home</a>
-          <a href="/privacy" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>Privacy Policy</a>
-          <a href="/contact" style={{ color:"rgba(255,255,255,0.3)", fontSize:12, textDecoration:"none" }}>Contact</a>
+          <a href="/" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>Home</a>
+          <a href="/privacy" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>Privacy Policy</a>
+          <a href="/contact" style={{ color:"rgba(0,0,0,0.42)", fontSize:12, textDecoration:"none" }}>Contact</a>
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -155,11 +155,11 @@ const GUIDES = [
   },
 ];
 
-const wrap = { minHeight: "100vh", background: "#0B0B0F", fontFamily: "'Inter',system-ui,sans-serif", color: "#fff", padding: "40px 20px" };
+const wrap = { minHeight: "100vh", background: "#FEFAF8", fontFamily: "'Inter',system-ui,sans-serif", color:"#1a1a1a", padding: "40px 20px" };
 const inner = { maxWidth: 700, margin: "0 auto" };
-const link = { color: "#FF7A00", fontSize: 13, textDecoration: "none", display: "inline-block", marginBottom: 24 };
-const card = { background: "rgba(255,255,255,0.04)", borderRadius: 16, padding: 24, marginBottom: 16, border: "1px solid rgba(255,255,255,0.06)" };
-const foot = { color: "rgba(255,255,255,0.3)", fontSize: 12, textDecoration: "none" };
+const link = { color: "#FF6A00", fontSize: 13, textDecoration: "none", display: "inline-block", marginBottom: 24 };
+const card = { background: "rgba(0,0,0,0.035)", borderRadius: 16, padding: 24, marginBottom: 16, border: "1px solid rgba(0,0,0,0.05)" };
+const foot = { color: "rgba(0,0,0,0.42)", fontSize: 12, textDecoration: "none" };
 
 function Footer() {
   return (
@@ -180,45 +180,45 @@ export default function Guides() {
 
   if (slug && guide) {
     return (
-      <div style={wrap}>
+      <><SiteHeader /><div style={wrap}>
         <div style={inner}>
           <a href="/guides" style={link}>← All guides</a>
           <div style={{ fontSize: 56, marginBottom: 8 }}>{guide.flag}</div>
           <h1 style={{ fontSize: 30, fontWeight: 900, marginBottom: 12 }}>{guide.title}</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.8, marginBottom: 24 }}>{guide.intro}</p>
+          <p style={{ fontSize: 16, color: "rgba(0,0,0,0.68)", lineHeight: 1.8, marginBottom: 24 }}>{guide.intro}</p>
           {guide.sections.map((s) => (
             <div key={s.h} style={card}>
               <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 10 }}>{s.h}</h2>
-              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.8 }}>{s.p}</p>
+              <p style={{ fontSize: 14, color: "rgba(0,0,0,0.65)", lineHeight: 1.8 }}>{s.p}</p>
             </div>
           ))}
           <div style={{ textAlign: "center", padding: 28, background: "rgba(255,122,0,0.06)", borderRadius: 20, border: "1px solid rgba(255,122,0,0.15)" }}>
             <p style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>Ready to cook {guide.title.split(" ")[0]} food?</p>
-            <a href="/" style={{ color: "#FF7A00", fontWeight: 700, fontSize: 15 }}>Generate a recipe on Food Continent →</a>
+            <a href="/" style={{ color: "#FF6A00", fontWeight: 700, fontSize: 15 }}>Generate a recipe on Food Continent →</a>
           </div>
           <Footer />
         </div>
-      </div>
+      </div></>
     );
   }
 
   return (
-    <div style={wrap}>
+    <><SiteHeader /><div style={wrap}>
       <div style={inner}>
         <a href="/" style={link}>← Back to Food Continent</a>
         <h1 style={{ fontSize: 32, fontWeight: 900, marginBottom: 12 }}>Cuisine Guides</h1>
-        <p style={{ fontSize: 15, color: "rgba(255,255,255,0.55)", lineHeight: 1.8, marginBottom: 28 }}>
+        <p style={{ fontSize: 15, color: "rgba(0,0,0,0.62)", lineHeight: 1.8, marginBottom: 28 }}>
           Short, practical introductions to world cuisines: the key ingredients, the techniques that matter, and a few dishes that are easy to start with.
         </p>
         {GUIDES.map((g) => (
-          <a key={g.slug} href={"/guides/" + g.slug} style={{ ...card, display: "block", textDecoration: "none", color: "#fff" }}>
+          <a key={g.slug} href={"/guides/" + g.slug} style={{ ...card, display: "block", textDecoration: "none", color:"#1a1a1a" }}>
             <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>{g.flag} {g.title}</div>
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>{g.summary}</div>
+            <div style={{ fontSize: 13, color: "rgba(0,0,0,0.6)" }}>{g.summary}</div>
           </a>
         ))}
         <Footer />
       </div>
-    </div>
+    </div></>
   );
 }
 
