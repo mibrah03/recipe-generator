@@ -577,6 +577,9 @@ export default function App() {
   const [mealStyle, setMealStyle] = useState(()=>load("pref_style",""));
   const [mealType, setMealType] = useState("");
   const [craving, setCraving] = useState("");
+  const [foodQuery, setFoodQuery] = useState("");
+  const [foodTerm, setFoodTerm] = useState("");
+  const [resTab, setResTab] = useState("eat");
   const [timeFilter, setTimeFilter] = useState(0);
   const [difficultyFilter, setDifficultyFilter] = useState("");
   const darkMode = false;
@@ -627,9 +630,10 @@ export default function App() {
   const parseIng = () => ingText.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,12);
   const goHome = () => { setNavMenu(null); setDishOptions(null); setShowHistory(false); setShowFavourites(false); reset(); setError(""); window.scrollTo({top:0,behavior:"smooth"}); };
   const pickCuisine = (v) => { setNavMenu(null); setCuisine(v); reset(); scrollTo("fc-create"); };
-  const pickAndGo = (v) => { setCuisine(v); reset(); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items, v); };
-  const onGenerate = () => { setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items); };
-  const findNearMe = () => { setNavMenu(null); setTab("eat"); setDishOptions(null); setShowHistory(false); setShowFavourites(false); findRestaurants(false); };
+  const pickAndGo = (v) => { setFoodTerm(""); setCuisine(v); reset(); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items, v); };
+  const onGenerate = () => { setFoodTerm(""); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items); };
+  const searchFood = (q) => { const term=(typeof q==="string"?q:foodQuery).trim().slice(0,60); if(!term) return; setFoodQuery(term); setResTab("eat"); setRecipe(null); setNavMenu(null); setFoodTerm(term); setTab("cook"); setShowHistory(false); setShowFavourites(false); setPantryItems([]); setExcludedRestaurants([]); generateOptions([], "", term); findRestaurants(false, term); };
+  const findNearMe = () => { setFoodTerm(""); setNavMenu(null); setTab("eat"); setDishOptions(null); setShowHistory(false); setShowFavourites(false); findRestaurants(false); };
   useEffect(()=>{ if((loadingOptions||loading||dishOptions||recipe||restaurants) && resultsRef.current){ resultsRef.current.scrollIntoView({behavior:"smooth",block:"start"}); } },[loadingOptions, loading, !!dishOptions, !!recipe, !!restaurants]);
   const todayCuisine = ALL_CUISINES[new Date().getDate()%ALL_CUISINES.length];
 
@@ -718,10 +722,10 @@ export default function App() {
     return data.text;
   };
 
-  const generateOptions = async (itemsOverride, cuisineOverride) => {
+  const generateOptions = async (itemsOverride, cuisineOverride, cravingOverride) => {
     const useCuisine = typeof cuisineOverride === "string" ? cuisineOverride : cuisine;
     const items = Array.isArray(itemsOverride) ? itemsOverride : [];
-    const wantText = craving.trim().slice(0,60);
+    const wantText = (typeof cravingOverride === "string" ? cravingOverride : craving).trim().slice(0,60);
     setError(""); setLoadingOptions(true); setDishOptions(null); setRecipe(null); setRecipeImage(null); setRestaurants(null);
     const styleText = mealStyle ? ` Must be ${mealStyle}.` : "";
     const typeText = mealType && mealType !== "any type of dish" ? ` ${mealType}` : "";
@@ -784,7 +788,8 @@ export default function App() {
 
   const regenerate=(thumbs)=>{setFeedback(thumbs);if(thumbs==="down"&&recipe)generateRecipe(`Generate a DIFFERENT authentic ${cuisine} ${mealType||"dish"} recipe. NOT ${recipe.name}.${mealStyle?` Must be ${mealStyle}.`:""}${timeFilter>0&&timeFilter<999?` Under ${timeFilter} minutes.`:""}`)};
 
-  const findRestaurants=async(findDifferent=false)=>{
+  const findRestaurants=async(findDifferent=false, termOverride)=>{
+    const q=(typeof termOverride==="string"?termOverride:(foodTerm||cuisine))||"";
     
     setError("");setLoading(true);setRestaurants(null);setDishImages({});
     try {
@@ -798,16 +803,16 @@ export default function App() {
       const excludeText=currentExcluded.length>0?` Do NOT suggest: ${currentExcluded.join(", ")}.`:"";
       let restaurantData=[];
       try {
-        const placesRes=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat,lng,cuisine:cuisine||""})});
+        const placesRes=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat,lng,cuisine:q})});
         const placesData=await placesRes.json();
         if(placesRes.ok&&placesData.places?.length>0){
           const realPlaces=placesData.places.filter(p=>!currentExcluded.includes(p.name)).slice(0,3);
-          const enrichText=await callClaude(`These are real ${cuisine||"local"} restaurants near ${locationLabel}: ${realPlaces.slice(0,3).map(p=>p.name).join(", ")}.${styleText}${eatIngText} For each suggest 5 signature dishes. Respond ONLY with JSON: {"restaurants":[{"name":"Exact name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"]}]}`, 600);
+          const enrichText=await callClaude(`These are real ${q||"local"} restaurants near ${locationLabel}: ${realPlaces.slice(0,3).map(p=>p.name).join(", ")}.${styleText}${eatIngText} For each suggest 5 signature dishes. Respond ONLY with JSON: {"restaurants":[{"name":"Exact name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"]}]}`, 600);
           const enriched=JSON.parse(enrichText);
           restaurantData=enriched.restaurants.map((r,idx)=>{const real=realPlaces[idx];const priceMap={"PRICE_LEVEL_FREE":"Free","PRICE_LEVEL_INEXPENSIVE":"$","PRICE_LEVEL_MODERATE":"$$","PRICE_LEVEL_EXPENSIVE":"$$$","PRICE_LEVEL_VERY_EXPENSIVE":"$$$$"};return{...r,name:real?.name||r.name,address:real?.address||"",rating:real?.rating||null,priceRange:real?.priceLevel?(priceMap[real.priceLevel]||"$$"):"$$",isOpen:real?.isOpen??null,placeId:real?.placeId||null,mapsUri:real?.mapsUri||null,isReal:true,lat,lng};});
         } else throw new Error("No places");
       } catch(e) {
-        const text=await callClaude(`User wants ${cuisine||"local"} food near ${locationLabel}.${styleText}${eatIngText}${excludeText} Suggest 3 DIFFERENT ${cuisine||"local"} restaurant types with 5 signature dishes each. Respond ONLY with JSON: {"restaurants":[{"name":"Name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"],"priceRange":"$$","searchTip":"Google Maps term"}]}`, 500);
+        const text=await callClaude(`User wants ${q||"local"} food near ${locationLabel}.${styleText}${eatIngText}${excludeText} Suggest 3 DIFFERENT ${q||"local"} restaurant types with 5 signature dishes each. Respond ONLY with JSON: {"restaurants":[{"name":"Name","vibe":"Atmosphere","menu":["Dish 1","Dish 2","Dish 3","Dish 4","Dish 5"],"priceRange":"$$","searchTip":"Google Maps term"}]}`, 500);
         const parsed=JSON.parse(text);
         restaurantData=parsed.restaurants.map(r=>({...r,isReal:false,lat,lng}));
       }
@@ -872,8 +877,8 @@ export default function App() {
     .fc-mi:hover{background:#FFF1E6;color:#E55A00}
     .fc-mobile{display:none}
     .fc-hero{position:relative;text-align:center;padding:36px 20px 0}
-    .fc-hl{position:absolute;left:0;top:34px;width:270px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);mask-composite:intersect}
-    .fc-hr{position:absolute;right:0;top:0;width:223px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 4%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 4%,#000 88%,transparent 100%);mask-composite:intersect}
+    .fc-hl{filter:brightness(1.05) contrast(1.03);position:absolute;left:0;top:34px;width:270px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 52%,transparent 78%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 52%,transparent 78%);mask-composite:intersect}
+    .fc-hr{filter:brightness(1.05) contrast(1.03);position:absolute;right:0;top:0;width:223px;pointer-events:none;mix-blend-mode:multiply;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 6%,#000 50%,transparent 74%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 6%,#000 50%,transparent 74%);mask-composite:intersect}
     .fc-badge{position:relative;z-index:3;display:inline-flex;align-items:center;gap:9px;background:#F1F9EA;border:1px solid #D5EBC6;color:#2F8A1F;border-radius:22px;padding:9px 22px;font-size:14px;font-weight:700;letter-spacing:.4px}
     .fc-badge svg{color:#FF8A00}
     .fc-h1{position:relative;z-index:3;font-size:56px;font-weight:800;line-height:1.08;letter-spacing:-1.6px;color:#131313;margin:18px auto 0;max-width:700px}
@@ -896,6 +901,20 @@ export default function App() {
     .fc-chip.on{background:#FF6A00;border-color:#FF6A00;color:#fff;font-weight:600}
     .fc-go{width:100%;height:50px;margin-top:20px;border:none;border-radius:27px;background:#FF6A00;color:#fff;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;box-shadow:0 8px 24px rgba(255,106,0,.3)}
     .fc-go:disabled{opacity:.7;cursor:not-allowed}
+    .fc-qs{position:relative;z-index:3;display:flex;align-items:center;gap:8px;max-width:720px;margin:26px auto 0;background:#fff;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 12px 40px rgba(150,70,0,.16);border:1px solid #F3E3D6}
+    .fc-qs:focus-within{border-color:#FF6A00}
+    .fc-qsi{display:flex;color:#FF6A00}
+    .fc-qs input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:18px;color:#111;padding:12px 4px;font-family:inherit}
+    .fc-qs button{padding:14px 30px;border-radius:999px;border:none;background:#FF6A00;color:#fff;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+    .fc-qs button:disabled{opacity:.5;cursor:default}
+    .fc-sugs{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px auto 0;max-width:720px}
+    .fc-sugs button{padding:7px 16px;border-radius:999px;border:1px solid #F0DCCB;background:rgba(255,255,255,.8);color:#333;font-size:14px;cursor:pointer;font-family:inherit}
+    .fc-sugs button:hover{border-color:#FF6A00;color:#FF6A00}
+    .fc-or{position:relative;z-index:3;text-align:center;color:#777;font-size:14px;margin:26px 0 -8px}
+    .fc-tabs{display:flex;gap:8px;margin:4px 0 14px;background:#fff;border-radius:999px;padding:5px;border:1px solid #F0E4DA}
+    .fc-tabs button{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#555;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+    .fc-tabs button.on{background:#FF6A00;color:#fff}
+    @media (max-width:860px){.fc-qs{margin:20px 12px 0;padding:6px 6px 6px 16px}.fc-qs input{font-size:16px}.fc-qs button{padding:12px 18px;font-size:15px}.fc-qsi{display:none}}
     .fc-more{display:block;margin:14px auto 0;background:none;border:none;color:#888;font-size:13px;cursor:pointer;font-family:inherit}
     .fc-cust{margin-top:14px;background:#FEFAF8;border:1px solid #F0E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
     .fc-ban{position:relative;width:calc(100% - 120px);max-width:1153px;margin:46px auto 0;min-height:103px;background:#FEF1E5;border-radius:24px;display:flex;align-items:center;padding:0 30px;gap:22px;z-index:4}
@@ -1055,7 +1074,15 @@ export default function App() {
         <img className="fc-hr" src="/img/hero-right.webp" alt="" />
         <div className="fc-badge">{Ico.spark(17)}FREE AI FOOD GENERATOR</div>
         <h1 className="fc-h1">What would you like<br/>to <span className="fc-eat">eat<svg viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 11C28 3 70 2 118 6" fill="none" stroke="#FF6A00" strokeWidth="4" strokeLinecap="round"/></svg></span> today?</h1>
-        <p className="fc-sub">Discover recipes from over 40 cuisines around the world.</p>
+        <p className="fc-sub">Search any food. See where to eat it near you, or how to cook it yourself.</p>
+
+        <div className="fc-qs">
+          <span className="fc-qsi">{Ico.search?Ico.search(22):"🔍"}</span>
+          <input value={foodQuery} maxLength={60} onChange={e=>setFoodQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")searchFood();}} placeholder="Search a food, e.g. ramen, tacos, biryani…" aria-label="What are you craving?"/>
+          <button onClick={()=>searchFood()} disabled={loading||loadingOptions||!foodQuery.trim()}>Search</button>
+        </div>
+        <div className="fc-sugs">{["Ramen","Tacos","Pizza","Biryani","Sushi","Burgers"].map(s=><button key={s} onClick={()=>searchFood(s)}>{s}</button>)}</div>
+        <p className="fc-or">or cook with what you have in your kitchen</p>
 
         <div className="fc-card" id="fc-create">
           <div className="fc-ct">{Ico.hat(40)}<span>Create your recipe</span></div>
@@ -1171,7 +1198,8 @@ export default function App() {
         )}
 
         {/* DISH OPTIONS GRID */}
-        {dishOptions && !recipe && (
+        {foodTerm&&!recipe&&<div className="fc-tabs"><button className={resTab==="eat"?"on":""} onClick={()=>setResTab("eat")}>📍 Restaurants for "{foodTerm}"</button><button className={resTab==="cook"?"on":""} onClick={()=>setResTab("cook")}>🍳 Recipes for "{foodTerm}"</button></div>}
+        {dishOptions && !recipe && (!foodTerm||resTab==="cook") && (
           <div style={{ animation:"fadeUp 0.5s ease", marginBottom:16 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
               <p style={{ fontSize:13, fontWeight:700, color:textPrimary }}>Pick a dish you like 👇</p>
@@ -1341,7 +1369,7 @@ export default function App() {
         </div>}
 
         {/* EAT OUT */}
-        {restaurants&&<div style={{ animation:"fadeUp 0.5s ease" }}>
+        {restaurants&&(!foodTerm||(resTab==="eat"&&!recipe))&&<div style={{ animation:"fadeUp 0.5s ease" }}>
           <div style={{ background:"rgba(255,200,87,0.06)", border:"1px solid rgba(255,200,87,0.15)", borderRadius:10, padding:"10px 14px", marginBottom:14, fontSize:12, color:"rgba(255,200,87,0.7)" }}>
             📍 Real restaurants show your actual location. Tap name to open in Google.
           </div>
