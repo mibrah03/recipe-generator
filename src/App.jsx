@@ -566,6 +566,7 @@ const POPULAR = [
   { v:"Indian",   img:"/img/cuisine-indian.webp" },
   { v:"Mexican",  img:"/img/cuisine-mexican.webp" },
 ];
+const PANTRY = ["Chicken","Eggs","Rice","Pasta","Potatoes","Tomatoes","Onions","Garlic","Beef","Cheese","Beans","Spinach","Bread","Fish"];
 const HOME_CHIPS = ["Italian","Chinese","Indian","Mexican","Japanese"];
 const NAV_CUISINES = ["Italian","Japanese","Chinese","Indian","Mexican","Thai","Korean","Greek","Lebanese","Nigerian","Ethiopian","Sudanese","Iraqi","Moroccan","Peruvian","French"];
 
@@ -915,6 +916,17 @@ export default function App() {
     .fc-tabs button{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#555;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
     .fc-tabs button.on{background:#FF6A00;color:#fff}
     @media (max-width:860px){.fc-qs{margin:20px 12px 0;padding:6px 6px 6px 16px}.fc-qs input{font-size:16px}.fc-qs button{padding:12px 18px;font-size:15px}.fc-qsi{display:none}}
+    .fc-kit{position:relative;z-index:3;max-width:892px;margin:34px auto 0;background:#FEF1E5;border-radius:28px;padding:28px 30px;text-align:center}
+    .fc-kit h3{font-size:26px;font-weight:800;color:#111;margin:0 0 4px}
+    .fc-kit p{font-size:15px;color:#666;margin:0 0 16px}
+    .fc-kchips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:16px}
+    .fc-kchips button{padding:9px 16px;border-radius:999px;border:1px solid #F0D9C6;background:#fff;color:#333;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+    .fc-kchips button.on{background:#FF6A00;border-color:#FF6A00;color:#fff;font-weight:700}
+    .fc-kadd input{width:100%;box-sizing:border-box;max-width:560px;padding:13px 20px;border-radius:999px;border:1px solid #F0D9C6;background:#fff;font-size:15px;color:#111;outline:none;font-family:inherit}
+    .fc-kadd input:focus{border-color:#FF6A00}
+    .fc-kgo{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:15px 34px;border-radius:999px;border:none;background:#FF6A00;color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(255,106,0,.3)}
+    .fc-kgo:disabled{opacity:.5;cursor:default;box-shadow:none}
+    @media (max-width:860px){.fc-kit{margin:26px 14px 0;padding:22px 16px;border-radius:24px}.fc-kit h3{font-size:22px}.fc-kgo{width:100%;padding:15px 10px}}
     .fc-more{display:block;margin:14px auto 0;background:none;border:none;color:#888;font-size:13px;cursor:pointer;font-family:inherit}
     .fc-cust{margin-top:14px;background:#FEFAF8;border:1px solid #F0E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
     .fc-ban{position:relative;width:calc(100% - 120px);max-width:1153px;margin:46px auto 0;min-height:103px;background:#FEF1E5;border-radius:24px;display:flex;align-items:center;padding:0 30px;gap:22px;z-index:4}
@@ -1082,53 +1094,19 @@ export default function App() {
           <button onClick={()=>searchFood()} disabled={loading||loadingOptions||!foodQuery.trim()}>Search</button>
         </div>
         <div className="fc-sugs">{["Ramen","Tacos","Pizza","Biryani","Sushi","Burgers"].map(s=><button key={s} onClick={()=>searchFood(s)}>{s}</button>)}</div>
-        <p className="fc-or">or cook with what you have in your kitchen</p>
-
-        <div className="fc-card" id="fc-create">
-          <div className="fc-ct">{Ico.hat(40)}<span>Create your recipe</span></div>
-          <div className="fc-row">
-            <label className="fc-ing">
-              {Ico.fork(24)}
-              {!ingText&&<div className="fc-ph">What ingredients do you have?<span>e.g. chicken, rice, garlic, onions…</span></div>}
-              <input value={ingText} maxLength={120} onChange={e=>setIngText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} aria-label="Ingredients you have"/>
-            </label>
-            <div className="fc-div"/>
-            <div className="fc-cz">
-              <div className="fc-czt">Choose a cuisine</div>
-              <div className="fc-chips">
-                <button className={"fc-chip"+(!cuisine?" on":"")} onClick={()=>{setCuisine("");reset();}}>Any</button>
-                {cuisine&&!HOME_CHIPS.includes(cuisine)&&<button className="fc-chip on" onClick={()=>{setCuisine("");reset();}}>{cuisine} ✕</button>}
-                {HOME_CHIPS.map(c=><button key={c} className={"fc-chip"+(cuisine===c?" on":"")} onClick={()=>{setCuisine(c);reset();}}>{c}</button>)}
-              </div>
-            </div>
-          </div>
-          <button className="fc-go" onClick={onGenerate} disabled={loading||loadingOptions}>
-            {(loading||loadingOptions)?<><span style={{ width:18, height:18, borderRadius:"50%", border:"2px solid rgba(255,255,255,0.4)", borderTopColor:"#fff", animation:"spin 0.8s linear infinite", display:"inline-block" }}/>{loadingOptions?"Finding dishes…":"Creating your recipe…"}</>:<>{Ico.spark(20)}Generate My Recipe {Ico.arrow(20)}</>}
-          </button>
-          <button className="fc-more" onClick={()=>setShowCustomize(!showCustomize)}>{showCustomize?"Hide options ▴":"More options: all cuisines, diet, dish type, language ▾"}</button>
-          {showCustomize&&<div className="fc-cust">
-            <CuisineSearch cuisine={cuisine} setCuisine={(v)=>{setCuisine(v);reset();}}/>
-            <Dropdown icon="🥗" value={mealStyle} onChange={setMealStyle} options={MEAL_STYLES} placeholder="Any dietary style…"/>
-            <Dropdown icon="🍽️" value={mealType} onChange={setMealType} options={MEAL_TYPES} placeholder="What type of dish?…"/>
-            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"13px 16px", borderRadius:14, border:"1px solid rgba(0,0,0,0.09)", background:"rgba(0,0,0,0.035)" }}>
-              <span>🥩</span>
-              <input value={craving} maxLength={60} onChange={e=>setCraving(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} placeholder="Craving something specific? e.g. steak (optional)" style={{ flex:1, background:"transparent", border:"none", outline:"none", color:"#1a1a1a", fontSize:16 }}/>
-            </div>
-            <Dropdown icon="🌐" value={language} onChange={setLanguage} options={LANGUAGES} placeholder="Language…"/>
-          </div>}
-        </div>
       </div>
 
-      {/* RESTAURANT BANNER */}
-      <div className="fc-ban">
-        <span className="pin">{Ico.pin(44)}</span>
-        <div className="bt">
-          <h3>Not sure what to eat?</h3>
-          <p>Find restaurants near you and discover somewhere new.</p>
+      {/* MAKE A RECIPE WITH WHAT YOU HAVE */}
+      <div className="fc-kit" id="fc-create">
+        <h3>What's in your kitchen?</h3>
+        <p>Tap the ingredients you have and we'll turn them into a recipe.</p>
+        <div className="fc-kchips">
+          {PANTRY.map(n=>{ const on=parseIng().some(x=>x.toLowerCase()===n.toLowerCase()); return <button key={n} className={on?"on":""} onClick={()=>{ const cur=parseIng(); const next=on?cur.filter(x=>x.toLowerCase()!==n.toLowerCase()):[...cur,n]; setIngText(next.join(", ")); }}>{on?"✓ ":"+ "}{n}</button>; })}
         </div>
-        <div className="fc-bdiv"/>
-        <button className="fc-find" onClick={findNearMe} style={{ position:"relative", zIndex:2 }}>{Ico.pin(18)}Find Restaurants Near Me {Ico.arrow(17)}</button>
-        <img className="fc-bld" src="/img/banner.webp" alt=""/>
+        <div className="fc-kadd">
+          <input value={ingText} onChange={e=>setIngText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")onGenerate();}} placeholder="Or type your own: chicken, rice, garlic…" aria-label="Ingredients you have"/>
+        </div>
+        <button className="fc-kgo" onClick={onGenerate} disabled={loading||loadingOptions||parseIng().length===0}>{Ico.sparkles(18)} Make a recipe with these {Ico.arrow(17)}</button>
       </div>
 
       {/* FEATURES */}
