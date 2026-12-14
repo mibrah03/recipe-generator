@@ -580,6 +580,7 @@ export default function App() {
   const [craving, setCraving] = useState("");
   const [foodQuery, setFoodQuery] = useState("");
   const [foodTerm, setFoodTerm] = useState("");
+  const [showKit, setShowKit] = useState(false);
   const [resTab, setResTab] = useState("eat");
   const [timeFilter, setTimeFilter] = useState(0);
   const [difficultyFilter, setDifficultyFilter] = useState("");
@@ -630,7 +631,7 @@ export default function App() {
   const scrollTo = (id) => setTimeout(()=>{ document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}); }, 60);
   const parseIng = () => ingText.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,12);
   const goHome = () => { setNavMenu(null); setDishOptions(null); setShowHistory(false); setShowFavourites(false); reset(); setError(""); window.scrollTo({top:0,behavior:"smooth"}); };
-  const pickCuisine = (v) => { setNavMenu(null); setCuisine(v); reset(); scrollTo("fc-create"); };
+  const pickCuisine = (v) => { setShowKit(true); setNavMenu(null); setCuisine(v); reset(); scrollTo("fc-create"); };
   const pickAndGo = (v) => { setFoodTerm(""); setCuisine(v); reset(); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items, v); };
   const onGenerate = () => { setFoodTerm(""); setTab("cook"); setShowHistory(false); setShowFavourites(false); const items=parseIng(); setPantryItems(items); generateOptions(items); };
   const searchFood = (q) => { const term=(typeof q==="string"?q:foodQuery).trim().slice(0,60); if(!term) return; setFoodQuery(term); setResTab("eat"); setRecipe(null); setNavMenu(null); setFoodTerm(term); setTab("cook"); setShowHistory(false); setShowFavourites(false); setPantryItems([]); setExcludedRestaurants([]); generateOptions([], "", term); findRestaurants(false, term); };
@@ -916,6 +917,9 @@ export default function App() {
     .fc-tabs button{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#555;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
     .fc-tabs button.on{background:#FF6A00;color:#fff}
     @media (max-width:860px){.fc-qs{margin:20px 12px 0;padding:6px 6px 6px 16px}.fc-qs input{font-size:16px}.fc-qs button{padding:12px 18px;font-size:15px}.fc-qsi{display:none}}
+    .fc-cookrow{position:relative;z-index:3;text-align:center;margin-top:22px}
+    .fc-cookbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;border:2px solid #FF6A00;background:#fff;color:#FF6A00;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(255,106,0,.15)}
+    .fc-cookbtn.on{background:#FF6A00;color:#fff}
     .fc-kit{position:relative;z-index:3;max-width:892px;margin:34px auto 0;background:#FEF1E5;border-radius:28px;padding:28px 30px;text-align:center}
     .fc-kit h3{font-size:26px;font-weight:800;color:#111;margin:0 0 4px}
     .fc-kit p{font-size:15px;color:#666;margin:0 0 16px}
@@ -1054,7 +1058,6 @@ export default function App() {
           <div className="fc-nw"><a className="fc-link" href="/about">About</a></div>
         </div>
         <div className="fc-right">
-          <button className="fc-search" onClick={()=>setShowSearch(true)} aria-label="Search recipes">{Ico.search()}<span className="t">Search recipes, cuisines…</span></button>
           <div className="fc-nw" style={{ zIndex:50 }}>
             <button className="fc-prof" aria-label="Account" onClick={()=>{ if(user) setNavMenu(navMenu==="profile"?null:"profile"); else handleSignIn(); }}>
               {user?.photoURL?<img src={user.photoURL} alt="" referrerPolicy="no-referrer"/>:Ico.user()}
@@ -1084,7 +1087,6 @@ export default function App() {
       <div className="fc-hero">
         <img className="fc-hl" src="/img/hero-left.webp" alt="" />
         <img className="fc-hr" src="/img/hero-right.webp" alt="" />
-        <div className="fc-badge">{Ico.spark(17)}FREE AI FOOD GENERATOR</div>
         <h1 className="fc-h1">What would you like<br/>to <span className="fc-eat">eat<svg viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 11C28 3 70 2 118 6" fill="none" stroke="#FF6A00" strokeWidth="4" strokeLinecap="round"/></svg></span> today?</h1>
         <p className="fc-sub">Search any food. See where to eat it near you, or how to cook it yourself.</p>
 
@@ -1094,9 +1096,11 @@ export default function App() {
           <button onClick={()=>searchFood()} disabled={loading||loadingOptions||!foodQuery.trim()}>Search</button>
         </div>
         <div className="fc-sugs">{["Ramen","Tacos","Pizza","Biryani","Sushi","Burgers"].map(s=><button key={s} onClick={()=>searchFood(s)}>{s}</button>)}</div>
+        <div className="fc-cookrow"><button className={"fc-cookbtn"+(showKit?" on":"")} onClick={()=>{ const n=!showKit; setShowKit(n); if(n) setTimeout(()=>{const e=document.getElementById("fc-create"); if(e) e.scrollIntoView({behavior:"smooth",block:"start"});},80); }}>{Ico.hat(20)} {showKit?"Hide cooking options":"I want to cook"}</button></div>
       </div>
 
       {/* MAKE A RECIPE WITH WHAT YOU HAVE */}
+      {showKit && (
       <div className="fc-kit" id="fc-create">
         <h3>What's in your kitchen?</h3>
         <p>Tap the ingredients you have and we'll turn them into a recipe.</p>
@@ -1108,11 +1112,11 @@ export default function App() {
         </div>
         <button className="fc-kgo" onClick={onGenerate} disabled={loading||loadingOptions||parseIng().length===0}>{Ico.sparkles(18)} Make a recipe with these {Ico.arrow(17)}</button>
       </div>
+      )}
 
       {/* FEATURES */}
       <div className="fc-feat">
         <div className="fc-fi"><span className="ic">{Ico.globe(58)}</span><div><h4>Explore 40+ Cuisines</h4><p>From Italian to Japanese,<br/>find your favorite.</p></div></div>
-        <div className="fc-fi"><span className="ic">{Ico.sparkles(58)}</span><div><h4>Powered by AI</h4><p>Get personalized recipes<br/>in seconds.</p></div></div>
         <div className="fc-fi"><span className="ic">{Ico.forkknife(58)}</span><div><h4>Discover Local Restaurants</h4><p>Find great places to eat near you.</p></div></div>
       </div>
 
