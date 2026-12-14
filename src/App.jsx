@@ -942,8 +942,8 @@ export default function App() {
     .fc-find svg{flex-shrink:0}
     .fc-bld{position:absolute;right:0;bottom:-7px;height:145px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70px);mask-image:linear-gradient(90deg,transparent 0,#000 70px)}
     .fc-ban .bt{position:relative;z-index:2}
-    .fc-feat{max-width:1180px;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 24px}
-    .fc-fi{display:flex;align-items:center;gap:14px;padding:0 14px}
+    .fc-feat{max-width:900px;margin:42px auto 0;display:grid;grid-template-columns:repeat(2,1fr);padding:0 24px}
+    .fc-fi{display:flex;justify-content:center;align-items:center;gap:14px;padding:0 14px}
     .fc-fi+.fc-fi{border-left:1px solid #E6DED8}
     .fc-fi .ic{color:#FF6A00;flex-shrink:0}
     .fc-fi h4{font-size:19.5px;font-weight:800;color:#111;white-space:nowrap}
@@ -983,7 +983,7 @@ export default function App() {
       .fc-ban .bt{flex:1;min-width:0}
       .fc-find{width:100%;justify-content:center}
       .fc-feat{grid-template-columns:1fr;gap:20px;margin-top:30px}
-      .fc-fi+.fc-fi{border-left:none}.fc-fi{padding:0 8px}
+      .fc-fi+.fc-fi{border-left:none}.fc-fi{padding:0 8px;justify-content:center;flex-direction:column;text-align:center;gap:8px}
       .fc-pop{padding:0 16px 70px;margin-top:40px}
       .fc-pt{font-size:25px;gap:12px}.fc-pt:before,.fc-pt:after{width:28px}
       .fc-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding:6px 2px 14px}
