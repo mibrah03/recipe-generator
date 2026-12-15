@@ -1054,7 +1054,7 @@ export default function App() {
               {NAV_CUISINES.map(c=><button key={c} className="fc-mi" onClick={()=>pickCuisine(c)}>{c}</button>)}
             </div>}
           </div>
-          <div className="fc-nw"><button className="fc-link" onClick={findNearMe}>Restaurants</button></div>
+          <div className="fc-nw"><button className="fc-link" onClick={findNearMe}>Food near me</button></div>
           <div className="fc-nw"><a className="fc-link" href="/about">About</a></div>
         </div>
         <div className="fc-right">
@@ -1076,7 +1076,7 @@ export default function App() {
           <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowHistory(true);scrollTo("fc-results");}}>🕐 Recent recipes</button>
           <button className="fc-mi" onClick={()=>{setNavMenu(null);setShowFavourites(true);scrollTo("fc-results");}}>❤️ Saved recipes</button>
           <button className="fc-mi" onClick={()=>{setNavMenu(null);scrollTo("fc-popular");}}>🌍 Cuisines</button>
-          <button className="fc-mi" onClick={findNearMe}>📍 Restaurants near me</button>
+          <button className="fc-mi" onClick={findNearMe}>📍 Food near me</button>
           <a className="fc-mi" href="/guides">📖 Cuisine guides</a>
           <a className="fc-mi" href="/about">ℹ️ About</a>
           {user&&<button className="fc-mi" onClick={()=>{setNavMenu(null);handleSignOut();}}>Sign out</button>}
@@ -1088,7 +1088,7 @@ export default function App() {
         <img className="fc-hl" src="/img/hero-left.webp" alt="" />
         <img className="fc-hr" src="/img/hero-right.webp" alt="" />
         <h1 className="fc-h1">What would you like<br/>to <span className="fc-eat">eat<svg viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 11C28 3 70 2 118 6" fill="none" stroke="#FF6A00" strokeWidth="4" strokeLinecap="round"/></svg></span> today?</h1>
-        <p className="fc-sub">Search any food. See where to eat it near you, or how to cook it yourself.</p>
+        <p className="fc-sub">Search any food or dish. Find where to get it near you, or learn how to cook it yourself.</p>
 
         <div className="fc-qs">
           <span className="fc-qsi">{Ico.search?Ico.search(22):"🔍"}</span>
@@ -1117,7 +1117,7 @@ export default function App() {
       {/* FEATURES */}
       <div className="fc-feat">
         <div className="fc-fi"><span className="ic">{Ico.globe(58)}</span><div><h4>Explore 40+ Cuisines</h4><p>From Italian to Japanese,<br/>find your favorite.</p></div></div>
-        <div className="fc-fi"><span className="ic">{Ico.forkknife(58)}</span><div><h4>Discover Local Restaurants</h4><p>Find great places to eat near you.</p></div></div>
+        <div className="fc-fi"><span className="ic">{Ico.forkknife(58)}</span><div><h4>Find Any Dish Nearby</h4><p>Search a dish and see who serves it.</p></div></div>
       </div>
 
       {/* POPULAR CUISINES */}
@@ -1180,7 +1180,7 @@ export default function App() {
         )}
 
         {/* DISH OPTIONS GRID */}
-        {foodTerm&&!recipe&&<div className="fc-tabs"><button className={resTab==="eat"?"on":""} onClick={()=>setResTab("eat")}>📍 Restaurants for "{foodTerm}"</button><button className={resTab==="cook"?"on":""} onClick={()=>setResTab("cook")}>🍳 Recipes for "{foodTerm}"</button></div>}
+        {foodTerm&&!recipe&&<div className="fc-tabs"><button className={resTab==="eat"?"on":""} onClick={()=>setResTab("eat")}>📍 Where to get "{foodTerm}"</button><button className={resTab==="cook"?"on":""} onClick={()=>setResTab("cook")}>🍳 Cook "{foodTerm}" at home</button></div>}
         {dishOptions && !recipe && (!foodTerm||resTab==="cook") && (
           <div style={{ animation:"fadeUp 0.5s ease", marginBottom:16 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
@@ -1411,7 +1411,7 @@ export default function App() {
           <a href="/terms" style={{ color:"#777", fontSize:12 }}>Terms of Service</a>
         </div>
         <p style={{ color:"#999", fontSize:11 }}>© 2026 Food Continent. All rights reserved.</p>
-        <p style={{ color:"#aaa", fontSize:10, marginTop:4 }}>AI-powered recipes and restaurant discovery</p>
+        <p style={{ color:"#aaa", fontSize:10, marginTop:4 }}>Search any food or dish. Find it nearby or cook it at home.</p>
         <p style={{ color:"#b5b5b5", fontSize:9.5, marginTop:6, maxWidth:520, margin:"6px auto 0", lineHeight:1.6 }}>Food Continent participates in affiliate programs including Amazon Associates, HelloFresh, and other programs. We may earn commissions from qualifying purchases and signups at no extra cost to you. Sponsored content is clearly labeled.</p>
       </div>
     </div>
