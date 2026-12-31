@@ -6,6 +6,11 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Food Continent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#FEFAF8" />
 
@@ -50,7 +55,8 @@
       * { -webkit-tap-highlight-color: transparent; }
       body { margin: 0; background: #FEFAF8; overscroll-behavior: none; }
     </style>
-  </head>
+  <script>if(/FoodContinentApp/.test(navigator.userAgent))document.documentElement.classList.add("fc-native")</script>
+</head>
   <body>
     <div id="root">
       <main style="font-family:system-ui,sans-serif;color:#222;max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.7">
@@ -80,5 +86,6 @@
       </main>
     </div>
     <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
 </html>

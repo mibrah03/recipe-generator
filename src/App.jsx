@@ -99,6 +99,7 @@ const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80",
 ];
 
+const IS_NATIVE = typeof navigator !== "undefined" && /FoodContinentApp/.test(navigator.userAgent);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -665,16 +666,16 @@ export default function App() {
 
   const toggleFav = async () => {
     if (!recipe) return;
-    if (!user) { setShowSignInPrompt(true); return; }
+    if (!user && !IS_NATIVE) { setShowSignInPrompt(true); return; }
     const exists = favourites.some(f => f.name === recipe.name);
     let next;
     if (exists) {
       next = favourites.filter(f => f.name !== recipe.name);
-      try { await removeFavourite(user.uid, recipe.name); } catch(e) {}
+      try { if (user) await removeFavourite(user.uid, recipe.name); } catch(e) {}
     } else {
       const favRecipe = { ...recipe, image: recipeImage || null, savedAt: Date.now(), cuisine };
       next = [favRecipe, ...favourites].slice(0, 50);
-      try { await saveFavourite(user.uid, favRecipe); } catch(e) { console.error("Save fav error:", e); }
+      try { if (user) await saveFavourite(user.uid, favRecipe); } catch(e) { console.error("Save fav error:", e); }
     }
     setFavourites(next); save("favourites", next);
   };
@@ -917,6 +918,7 @@ export default function App() {
     .fc-tabs button{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#555;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
     .fc-tabs button.on{background:#FF6A00;color:#fff}
     @media (max-width:860px){.fc-qs{margin:20px 12px 0;padding:6px 6px 6px 16px}.fc-qs input{font-size:16px}.fc-qs button{padding:12px 18px;font-size:15px}.fc-qsi{display:none}}
+    html.fc-native .fc-prof{display:none!important}
     .fc-cookrow{position:relative;z-index:3;text-align:center;margin-top:22px}
     .fc-cookbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;border:2px solid #FF6A00;background:#fff;color:#FF6A00;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(255,106,0,.15)}
     .fc-cookbtn.on{background:#FF6A00;color:#fff}
