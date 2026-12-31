@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { getRecipe, scaleIngredient, askClaude, dishPhoto, load, save, DAYS } from "./lib.js";
+import { getRecipe, scaleIngredient, splitIng, stepPhoto, askClaude, dishPhoto, load, save, DAYS } from "./lib.js";
 import { I, Photo } from "./ui.jsx";
 
 function beep() {
@@ -36,6 +36,7 @@ function StepTimer({ seconds, resetKey }) {
 
 export function CookMode({ recipe, image, onClose, onDone }) {
   const [i, setI] = useState(0);
+  const [sPhoto, setSPhoto] = useState(null);
   const steps = recipe.steps || [];
   const total = steps.length;
   const finished = i >= total;
@@ -45,22 +46,33 @@ export function CookMode({ recipe, image, onClose, onDone }) {
     return () => { try { lock.current && lock.current.release(); } catch {} };
   }, []);
   const secs = recipe.stepTimes?.[i] > 0 ? recipe.stepTimes[i] : 0;
+  const text = steps[i] || "";
+  const title = recipe.stepTitles?.[i] || (text.split(/[.,;]/)[0].split(" ").slice(0, 4).join(" "));
+  useEffect(() => {
+    setSPhoto(null);
+    if (finished || !title) return;
+    let live = true;
+    stepPhoto(title, recipe.name).then((u) => { if (live) setSPhoto(u || image || null); });
+    return () => { live = false; };
+  }, [i]);
   return (
     <div className="n-cook">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <button className="n-ico" onClick={onClose} aria-label="Exit cooking"><I.close /></button>
-        <b style={{ fontSize: 16, letterSpacing: "-.2px", textAlign: "center", flex: 1, padding: "0 8px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{recipe.name}</b>
+        <button className="n-ico" style={{ background: "none" }} onClick={onClose} aria-label="Exit cooking"><I.close /></button>
+        <b style={{ fontSize: 19, letterSpacing: "-.3px", textAlign: "center", flex: 1, padding: "0 8px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{recipe.name}</b>
         <span style={{ width: 40 }} />
       </div>
-      <div className="n-prog"><i style={{ width: (finished ? 100 : (i / total) * 100 + (100 / total) * 0.4) + "%" }} /></div>
       {!finished ? (
         <>
-          <div style={{ color: "#7a7068", fontWeight: 700, fontSize: 14, marginTop: 8 }}>Step {i + 1} of {total}</div>
-          <div className="n-big" key={i}>{steps[i]}</div>
-          {secs > 0 ? <StepTimer seconds={secs} resetKey={i} /> : <div style={{ marginTop: "auto" }} />}
-          <div style={{ display: "flex", gap: 10 }}>
-            <button className="n-btn ghost" style={{ flex: 1 }} onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} aria-label="Previous step">Back</button>
-            <button className="n-btn" style={{ flex: 2 }} onClick={() => setI(i + 1)}>{i === total - 1 ? "Finish" : "Next step"}</button>
+          <div style={{ color: "#6b625a", fontWeight: 600, fontSize: 17, marginTop: 10 }}>Step {i + 1} of {total}</div>
+          <div className="n-prog"><i style={{ width: ((i + 1) / total) * 100 + "%" }} /></div>
+          <div className="n-big" key={i}>{title}</div>
+          <div className="n-desc">{text}</div>
+          <div className="n-sphoto">{(sPhoto || image) && <img src={sPhoto || image} alt="" />}</div>
+          {secs > 0 && <StepTimer seconds={secs} resetKey={i} />}
+          <div style={{ display: "flex", gap: 12 }}>
+            <button className="n-btn neu" style={{ flex: 1 }} onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} aria-label="Previous step">Back</button>
+            <button className="n-btn" style={{ flex: 1 }} onClick={() => setI(i + 1)}>{i === total - 1 ? "Finish" : "Next step"}</button>
           </div>
         </>
       ) : (
@@ -176,55 +188,54 @@ export function RecipeSheet({ stub, store, onClose, toast }) {
 
   return (
     <div className="n-sheet">
-      <div className="n-rhero">
-        <Photo name={stub.name} src={image} emoji={stub.emoji || "🍽️"} />
-        <div className="n-bar">
-          <button className="n-ico" onClick={onClose} aria-label="Back"><I.back /></button>
-          <div style={{ display: "flex", gap: 8 }}>
-            <button className="n-ico" onClick={share} aria-label="Share"><I.share /></button>
-            <button className={"n-ico" + (saved ? " on" : "")} aria-label="Save" onClick={() => { if (!full) return; const now = store.toggleSave(full); toast(now ? "Saved to your cookbook" : "Removed from cookbook"); }}><I.bookmark a={saved} /></button>
-          </div>
-        </div>
+      <div className="n-rbar">
+        <button className="n-ico" style={{ background: "none" }} onClick={onClose} aria-label="Back"><I.back /></button>
+        <button className={"n-ico" + (saved ? " on" : "")} style={{ background: "none" }} aria-label="Save" onClick={() => { if (!full) return; const now = store.toggleSave(full); toast(now ? "Saved to your cookbook" : "Removed from cookbook"); }}><I.bookmark a={saved} /></button>
       </div>
       <div className="n-body">
-        {!r && !err && <div className="n-fade"><h1>{stub.name}</h1><div className="n-meta" style={{ marginBottom: 14 }}>Writing your recipe…</div><div className="n-skel" style={{ height: 64, marginBottom: 12 }} /><div className="n-skel" style={{ height: 220 }} /></div>}
-        {err && <><h1>{stub.name}</h1><div className="n-err">{err}</div><button className="n-btn" onClick={fetchIt}>Try again</button></>}
+        <div className="n-rhero"><Photo name={stub.name} src={image} emoji={stub.emoji || "🍽️"} /></div>
+        {!r && !err && <div className="n-fade" style={{ paddingTop: 16 }}><h1>{stub.name}</h1><div className="n-meta" style={{ marginBottom: 14 }}>Writing your recipe…</div><div className="n-skel" style={{ height: 64, marginBottom: 12 }} /><div className="n-skel" style={{ height: 220 }} /></div>}
+        {err && <div style={{ paddingTop: 16 }}><h1>{stub.name}</h1><div className="n-err">{err}</div><button className="n-btn" onClick={fetchIt}>Try again</button></div>}
         {r && (
-          <div className="n-fade">
+          <div className="n-fade" style={{ paddingTop: 16 }}>
             <h1>{r.name}</h1>
-            {r.cuisine && <div className="n-meta" style={{ marginTop: 0 }}>{r.cuisine}</div>}
-            <div className="n-stats">
+            {r.cuisine && <div className="n-cui"><I.bowl /> {r.cuisine}</div>}
+            <div className="n-m3">
               <span><I.clock /> {r.time} min</span><span><I.bars /> {r.difficulty}</span>
-              <span className="n-stepper" style={{ marginLeft: "auto" }}>
-                <button onClick={() => setServ(Math.max(1, serv - 1))} aria-label="Fewer servings">−</button><b><I.users /> {serv}</b><button onClick={() => setServ(Math.min(20, serv + 1))} aria-label="More servings">+</button>
+              <span className="n-sv">
+                <button onClick={() => setServ(Math.max(1, serv - 1))} aria-label="Fewer servings">−</button><I.users /> {serv} servings<button onClick={() => setServ(Math.min(20, serv + 1))} aria-label="More servings">+</button>
               </span>
             </div>
             {r.calories > 0 && <div className="n-nut">
-              <div><b>{r.calories}</b><span>Calories</span></div><div><b>{r.protein}g</b><span>Protein</span></div>
-              <div><b>{r.carbs}g</b><span>Carbs</span></div><div><b>{r.fat}g</b><span>Fat</span></div>
+              <div><b>{r.calories}</b><span>Calories</span></div><div><b>{r.protein} g</b><span>Protein</span></div>
+              <div><b>{r.carbs} g</b><span>Carbs</span></div><div><b>{r.fat} g</b><span>Fat</span></div>
             </div>}
-            {r.calories > 0 && <div className="n-meta" style={{ margin: "-8px 0 14px", fontWeight: 500 }}>Estimated per serving</div>}
-            <p style={{ margin: "0 0 14px", color: "#4a413a", lineHeight: 1.5, fontSize: 15.5 }}>{r.description}</p>
-            <div className="n-seg"><button className={tab === "ing" ? "on" : ""} onClick={() => setTab("ing")}>Ingredients</button><button className={tab === "steps" ? "on" : ""} onClick={() => setTab("steps")}>Instructions</button></div>
+            <div className="n-tab2"><button className={tab === "ing" ? "on" : ""} onClick={() => setTab("ing")}>Ingredients</button><button className={tab === "steps" ? "on" : ""} onClick={() => setTab("steps")}>Instructions</button></div>
             {tab === "ing" ? (
-              <div style={{ marginTop: 6 }}>
-                {r.ingredients.map((x, k) => (
-                  <div key={k} className={"n-ing" + (checked[k] ? " on" : "")}>
-                    <button className="n-ck" style={{ padding: 0 }} aria-label="Check ingredient" onClick={() => setChecked({ ...checked, [k]: !checked[k] })}>{checked[k] && <I.check />}</button>
-                    <span className="n-t" onClick={() => setChecked({ ...checked, [k]: !checked[k] })}>{scaleIngredient(x, ratio)}</span>
-                    <button className="n-sw" onClick={() => setSub(x)}>Swap</button>
-                  </div>
-                ))}
+              <div>
+                {r.ingredients.map((x, k) => {
+                  const sp = splitIng(scaleIngredient(x, ratio));
+                  return (
+                    <div key={k} className={"n-ing" + (checked[k] ? " on" : "")}>
+                      <button className="n-ck" style={{ padding: 0 }} aria-label="Check ingredient" onClick={() => setChecked({ ...checked, [k]: !checked[k] })}>{checked[k] && <I.check />}</button>
+                      <span className="n-t" onClick={() => setChecked({ ...checked, [k]: !checked[k] })}>{sp.name}</span>
+                      {sp.amt && <span className="n-am">{sp.amt}</span>}
+                      <button className="n-sw" onClick={() => setSub(x)} aria-label={"Swap " + sp.name}>Swap</button>
+                    </div>
+                  );
+                })}
                 <button className="n-btn soft sm" style={{ marginTop: 14 }} onClick={addGroc}><I.cart /> Add to grocery list</button>
               </div>
             ) : (
-              <div style={{ marginTop: 6 }}>{r.steps.map((x, k) => <div key={k} className="n-step"><i>{k + 1}</i><span>{x}</span></div>)}</div>
+              <div>{r.steps.map((x, k) => <div key={k} className="n-step"><i>{k + 1}</i><span>{x}</span></div>)}</div>
             )}
             {r.tip && <div style={{ background: "#FFF3E8", borderRadius: 16, padding: "13px 15px", marginTop: 16, fontSize: 14.5, lineHeight: 1.5 }}><b style={{ color: "#E85D00" }}>Chef's tip · </b>{r.tip}</div>}
-            <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
+            <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
               <button className="n-btn ghost sm" onClick={() => setModal("plan")}>Meal plan</button>
               <button className="n-btn ghost sm" onClick={() => setModal("coll")}>Collection</button>
+              <button className="n-btn ghost sm" onClick={share} aria-label="Share"><I.share /></button>
             </div>
+            {r.calories > 0 && <div className="n-meta" style={{ marginTop: 14, fontWeight: 500 }}>Nutrition is estimated per serving.</div>}
           </div>
         )}
       </div>

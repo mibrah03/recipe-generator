@@ -21,6 +21,11 @@ export const I = {
   filter: () => <svg viewBox="0 0 24 24" width="20" height="20" {...P}><path d="M4 6h16M7 12h10M10 18h4" /></svg>,
   dice: () => <svg viewBox="0 0 24 24" width="20" height="20" {...P}><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><circle cx="8.5" cy="8.5" r=".8" fill="currentColor" /><circle cx="15.5" cy="15.5" r=".8" fill="currentColor" /><circle cx="12" cy="12" r=".8" fill="currentColor" /></svg>,
   pin: () => <svg viewBox="0 0 24 24" width="18" height="18" {...P}><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>,
+  skip: () => <svg viewBox="0 0 24 24" width="22" height="22" {...P}><path d="M6 5l10 7-10 7z" /><path d="M19 5v14" /></svg>,
+  arrow: () => <svg viewBox="0 0 24 24" width="22" height="22" {...P}><path d="M5 12h14M13 6l6 6-6 6" /></svg>,
+  cal: () => <svg viewBox="0 0 24 24" width="28" height="28" {...P}><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>,
+  bowl: () => <svg viewBox="0 0 24 24" width="18" height="18" {...P}><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5" /></svg>,
+  user: () => <svg viewBox="0 0 24 24" width="22" height="22" {...P}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>,
   trash: () => <svg viewBox="0 0 24 24" width="18" height="18" {...P}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>,
 };
 

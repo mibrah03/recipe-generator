@@ -29,11 +29,11 @@ export async function askClaude(prompt, maxTokens = 1200, skipCache = false) {
 
 // ── Photos ──────────────────────────────────────────────────────────────────
 const imgCache = {};
-async function pexels(query) {
+async function pexels(query, suffix = " food dish") {
   const key = import.meta.env.VITE_PEXELS_KEY;
   if (!key) return null;
   try {
-    const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query + " food dish")}&per_page=1&orientation=landscape`, { headers: { Authorization: key } });
+    const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query + suffix)}&per_page=1&orientation=landscape`, { headers: { Authorization: key } });
     if (r.ok) { const d = await r.json(); return d.photos?.[0]?.src?.large || null; }
   } catch {}
   return null;
@@ -56,14 +56,31 @@ export async function dishPhoto(name) {
   return url;
 }
 
+export async function stepPhoto(title, dish) {
+  const k = "s:" + dish + ":" + title;
+  if (k in imgCache) return imgCache[k];
+  const stored = load("fcn_img", {});
+  if (stored[k]) { imgCache[k] = stored[k]; return stored[k]; }
+  const url = await pexels(title, " cooking food");
+  imgCache[k] = url;
+  if (url) { stored[k] = url; const keys = Object.keys(stored); if (keys.length > 150) delete stored[keys[0]]; save("fcn_img", stored); }
+  return url;
+}
+
+// "400 g ramen noodles" -> amount on the right, name on the left
+export function splitIng(str) {
+  const m = String(str).match(/^((?:\d+\s+\d\/\d|\d+\/\d+|\d+(?:\.\d+)?|[\u00bc\u00bd\u00be])(?:\s*-\s*\d+(?:\.\d+)?)?(?:\s*(?:g|kg|ml|l|tsp|tbsp|cups?|oz|lb|lbs|cloves?|stalks?|slices?|pieces?|cans?|pinch(?:es)?|bunch(?:es)?|sprigs?|fl oz)\b)?)\s+(?:of\s+)?(.+)$/i);
+  return m ? { amt: m[1], name: m[2] } : { amt: "", name: String(str) };
+}
+
 // ── Recipes ─────────────────────────────────────────────────────────────────
-export const RECIPE_SCHEMA = `{"name":"Recipe Name","description":"One sentence","time":30,"difficulty":"Easy","servings":4,"ingredients":["item with qty"],"steps":["Step 1"],"stepTimes":[0,300,0],"tip":"Chef tip","calories":450,"protein":28,"carbs":35,"fat":18}`;
+export const RECIPE_SCHEMA = `{"name":"Recipe Name","description":"One sentence","time":30,"difficulty":"Easy","servings":4,"ingredients":["item with qty"],"steps":["Full instruction for step 1"],"stepTitles":["Short step title"],"stepTimes":[0,300,0],"tip":"Chef tip","calories":450,"protein":28,"carbs":35,"fat":18}`;
 
 export async function getRecipe(name, cuisine, hint = {}) {
   const cache = load("fcn_recipes", {});
   if (cache[name]) return cache[name];
   const parsed = await askClaude(
-    `Generate a full authentic recipe for "${name}"${cuisine ? ` (${cuisine} cuisine)` : ""}. stepTimes holds the seconds of any waiting or cooking time in each step (0 if none) and must have one value per step. Respond ONLY with JSON: ${RECIPE_SCHEMA}`,
+    `Generate a full authentic recipe for "${name}"${cuisine ? ` (${cuisine} cuisine)` : ""}. stepTitles holds a short 2 to 4 word title for each step (for example "Sauté the mushrooms") and steps holds the full instruction; both must have one value per step. stepTimes holds the seconds of any waiting or cooking time in each step (0 if none) and must have one value per step. Respond ONLY with JSON: ${RECIPE_SCHEMA}`,
     1600
   );
   const r = { ...parsed, cuisine: cuisine || hint.cuisine || "" };
@@ -95,7 +112,7 @@ export const mealWord = () => { const h = new Date().getHours(); return h < 11 ?
 export const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 export const weekNumber = () => { const d = new Date(); const s = new Date(d.getFullYear(), 0, 1); return Math.floor((d - s) / 604800000); };
 
-export const CUISINE_CHIPS = ["Italian", "Japanese", "Mexican", "Indian", "Thai", "Chinese", "Korean", "Greek", "Lebanese", "Ethiopian", "French", "Peruvian"];
+export const CUISINE_CHIPS = ["Italian", "Asian", "Mexican", "Indian", "Thai", "Chinese", "Japanese", "Korean", "Greek", "Lebanese", "Ethiopian", "French", "Peruvian"];
 export const WORLD = [
   { c: "Italian", flag: "🇮🇹" }, { c: "Japanese", flag: "🇯🇵" }, { c: "Mexican", flag: "🇲🇽" },
   { c: "Indian", flag: "🇮🇳" }, { c: "Thai", flag: "🇹🇭" }, { c: "Moroccan", flag: "🇲🇦" },
@@ -103,7 +120,8 @@ export const WORLD = [
   { c: "Lebanese", flag: "🇱🇧" }, { c: "Ethiopian", flag: "🇪🇹" }, { c: "Vietnamese", flag: "🇻🇳" },
 ];
 export const CHALLENGE_CUISINES = ["Thai", "Moroccan", "Korean", "Peruvian", "Lebanese", "Indian", "Greek", "Ethiopian", "Vietnamese", "Mexican", "Japanese", "Turkish"];
-export const PANTRY = ["Chicken", "Eggs", "Rice", "Pasta", "Potatoes", "Tomatoes", "Onions", "Garlic", "Beef", "Cheese", "Beans", "Spinach", "Bread", "Fish"];
+export const PANTRY = ["Chicken", "Rice", "Eggs", "Garlic", "Tomato", "Spinach"];
+export const PANTRY_OLD = ["Chicken", "Eggs", "Rice", "Pasta", "Potatoes", "Tomatoes", "Onions", "Garlic", "Beef", "Cheese", "Beans", "Spinach", "Bread", "Fish"];
 export const DIETS = [["", "Any"], ["vegetarian", "Vegetarian"], ["vegan", "Vegan"], ["gluten-free", "Gluten-free"], ["dairy-free", "Dairy-free"], ["high protein", "High protein"]];
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

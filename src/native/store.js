@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { load, save } from "./lib.js";
+import { load, save, dishPhoto } from "./lib.js";
 
 // Everything the cookbook keeps lives on the phone (localStorage).
 export function useStore() {
@@ -35,6 +35,12 @@ export function useStore() {
     if (isSaved(r.name)) { setSaved(saved.filter((x) => x.name !== r.name)); return false; }
     setSaved([{ ...r, savedAt: Date.now() }, ...saved].slice(0, 200));
     bump(r.cuisine, 2);
+    return true;
+  };
+  const saveDish = async (d) => {
+    if (isSaved(d.name)) { toggleSave(d); return false; }
+    const image = d.image || (await dishPhoto(d.name));
+    toggleSave({ ...d, image });
     return true;
   };
   const addRecent = (r) => {
@@ -74,5 +80,5 @@ export function useStore() {
 
   const topCuisines = Object.entries(likes).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
 
-  return { saved, made, recent, collections, plan, grocery, likes, skips, topCuisines, isSaved, toggleSave, addRecent, markMade, skip, addToCollection, removeFromCollection, newCollection, deleteCollection, setPlanDay, addGrocery, toggleGrocery, removeGrocery, clearDone, bump };
+  return { saved, made, recent, collections, plan, grocery, likes, skips, topCuisines, isSaved, toggleSave, saveDish, addRecent, markMade, skip, addToCollection, removeFromCollection, newCollection, deleteCollection, setPlanDay, addGrocery, toggleGrocery, removeGrocery, clearDone, bump };
 }

@@ -79,7 +79,7 @@ export function SearchScreen({ store, openRecipe, initial, clearInitial, toast }
     if (m === "cook") runCook(t); else runNear(t);
     if (document.activeElement) document.activeElement.blur();
   };
-  useEffect(() => { if (initial) { go(initial, "cook"); setMode("cook"); clearInitial(); } }, [initial]);
+  useEffect(() => { if (initial) { const m = initial.mode || "cook"; setMode(m); go(initial.q ?? initial, m); clearInitial(); } }, [initial]);
   const switchMode = (m) => {
     setMode(m);
     if (!term) return;
@@ -179,8 +179,7 @@ function Restaurant({ p, term, openRecipe }) {
 export function CookScreen({ store, openRecipe, toast }) {
   const [sel, setSel] = useState(() => load("fcn_pantry", []));
   const [custom, setCustom] = useState("");
-  const [filters, setFilters] = useState(NO_FILTER);
-  const [showF, setShowF] = useState(false);
+  const filters = NO_FILTER;
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -202,18 +201,14 @@ export function CookScreen({ store, openRecipe, toast }) {
   return (
     <div className="n-scroll">
       <h1 className="n-h1" style={{ marginTop: 8 }}>What's in your kitchen?</h1>
-      <p className="n-sub">Pick what you have and we'll find dishes you can make.</p>
-      <div className="n-pantry">{all.map((x) => <button key={x} className={"n-chip" + (sel.includes(x) ? " on ck" : "")} onClick={() => tog(x)}>{x}</button>)}</div>
+      <p className="n-sub">Find recipes using what you have</p>
+      <div className="n-pantry" style={{ marginTop: 18 }}>{all.map((x) => <button key={x} className={"n-chip big" + (sel.includes(x) ? " on ck" : "")} onClick={() => tog(x)}>{x}</button>)}</div>
       <form className="n-search" onSubmit={(e) => { e.preventDefault(); add(); }}>
         <I.plus />
         <input placeholder="Add an ingredient" value={custom} maxLength={40} enterKeyHint="done" onChange={(e) => setCustom(e.target.value)} />
         {custom && <button type="submit" className="n-go">Add</button>}
       </form>
-      <div style={{ display: "flex", gap: 10, margin: "14px 0 0" }}>
-        <button className="n-btn" style={{ flex: 1 }} onClick={find} disabled={busy}>{busy ? "Finding…" : "Find recipes"}</button>
-        <button className="n-ico" style={{ width: 54, height: 54, borderRadius: 16 }} onClick={() => setShowF(true)} aria-label="Filters"><I.filter /></button>
-      </div>
-      {sel.length > 0 && <button className="n-chip sm" style={{ marginTop: 12, border: "none", background: "none", color: "#8d827a" }} onClick={() => { setSel([]); save("fcn_pantry", []); setRes(null); }}>Clear all</button>}
+      <button className="n-btn" style={{ marginTop: 16 }} onClick={find} disabled={busy}>{busy ? "Finding…" : "Find recipes"}</button>
       {err && <div className="n-err">{err}</div>}
       {busy && <div style={{ marginTop: 18 }}><SkelRow n={3} /></div>}
       {res && (
@@ -221,18 +216,22 @@ export function CookScreen({ store, openRecipe, toast }) {
           <div className="n-h2">Ideas for you</div>
           {res.length === 0 && <div className="n-empty"><b>No matches</b>Try adding another ingredient.</div>}
           {res.map((d, i) => (
-            <DishRow key={d.name + i} d={d} onOpen={openRecipe} extra={
-              <div style={{ marginTop: 7 }}>
-                {d.missing && d.missing.length > 0
-                  ? <><span className="n-pill r">Missing: {d.missing.slice(0, 3).join(", ")}</span>
-                    <span role="button" className="n-pill" style={{ marginLeft: 6 }} onClick={(e) => { e.stopPropagation(); const n = store.addGrocery(d.missing); toast(n ? n + " added to grocery list" : "Already on your list"); }}>+ List</span></>
-                  : <span className="n-pill g">You have everything</span>}
+            <div key={d.name + i} role="button" tabIndex={0} className="n-idea n-fade" onClick={() => openRecipe(d)}>
+              <div className="n-ip"><Photo name={d.name} emoji={d.emoji} /></div>
+              <div className="n-ib">
+                <b>{d.name}</b>
+                <div className="n-meta"><I.clock /> {d.time} min <span style={{ marginLeft: 12 }}><I.bars /> {d.difficulty}</span></div>
+                <div style={{ marginTop: 6 }}>
+                  {d.missing && d.missing.length > 0
+                    ? <><span className="n-pill r">Missing: {d.missing.slice(0, 3).join(", ")}</span>
+                      <span role="button" className="n-pill" style={{ marginLeft: 6 }} onClick={(e) => { e.stopPropagation(); const n = store.addGrocery(d.missing); toast(n ? n + " added to grocery list" : "Already on your list"); }}>+ List</span></>
+                    : <span className="n-pill g">You have everything</span>}
+                </div>
               </div>
-            } />
+            </div>
           ))}
         </>
       )}
-      {showF && <FilterSheet f={filters} setF={setFilters} onClose={() => setShowF(false)} />}
     </div>
   );
 }
@@ -240,16 +239,16 @@ export function CookScreen({ store, openRecipe, toast }) {
 // ── SAVED ───────────────────────────────────────────────────────────────────
 const dk = (d) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 
-export function SavedScreen({ store, openRecipe, goSearch, toast }) {
-  const [seg, setSeg] = useState("book");
-  const [filter, setFilter] = useState("saved");
+export function SavedScreen({ store, openRecipe, goSearch, toast, seg: segP, setSeg: setSegP }) {
+  const [segL, setSegL] = useState("book");
+  const seg = segP || segL, setSeg = setSegP || setSegL;
+  const [filter, setFilter] = useState("all");
+  const titles = { plan: "Meal plan", groc: "Shopping list", me: "My cooking journey" };
   return (
     <div className="n-scroll">
-      <h1 className="n-h1" style={{ marginTop: 8 }}>Your cookbook</h1>
-      <div className="n-seg">
-        {[["book", "Cookbook"], ["plan", "Plan"], ["groc", "Groceries"], ["me", "Journey"]].map(([k, l]) => <button key={k} style={{ fontSize: 13 }} className={seg === k ? "on" : ""} onClick={() => setSeg(k)}>{l}{k === "groc" && store.grocery.filter((g) => !g.done).length > 0 && <span className="n-dot">{store.grocery.filter((g) => !g.done).length}</span>}</button>)}
-      </div>
-      {seg === "book" && <Book store={store} filter={filter} setFilter={setFilter} openRecipe={openRecipe} goSearch={goSearch} toast={toast} />}
+      {seg !== "book" && <button className="n-backrow" onClick={() => setSeg("book")}><I.back /> Cookbook</button>}
+      <h1 className="n-h1" style={{ marginTop: seg === "book" ? 8 : 2 }}>{seg === "book" ? "Your cookbook" : titles[seg]}</h1>
+      {seg === "book" && <Book store={store} filter={filter} setFilter={setFilter} openRecipe={openRecipe} goSearch={goSearch} toast={toast} setSeg={setSeg} />}
       {seg === "plan" && <Plan store={store} openRecipe={openRecipe} toast={toast} setSeg={setSeg} />}
       {seg === "groc" && <Grocery store={store} toast={toast} />}
       {seg === "me" && <Journey store={store} goSearch={goSearch} />}
@@ -257,24 +256,28 @@ export function SavedScreen({ store, openRecipe, goSearch, toast }) {
   );
 }
 
-function Book({ store, filter, setFilter, openRecipe, goSearch, toast }) {
+function Book({ store, filter, setFilter, openRecipe, goSearch, toast, setSeg }) {
   const cols = Object.keys(store.collections);
   const [newName, setNewName] = useState("");
   const [adding, setAdding] = useState(false);
   let list = [];
-  if (filter === "saved") list = store.saved;
+  if (filter === "all") { const seen = new Set(); list = [...store.saved, ...store.made].filter((d) => !seen.has(d.name) && seen.add(d.name)); }
+  else if (filter === "fav") list = store.saved;
   else if (filter === "made") list = store.made;
   else if (filter === "recent") list = store.recent;
   else list = (store.collections[filter] || []).map((n) => store.saved.find((s) => s.name === n)).filter(Boolean);
   const empty = {
-    saved: ["Nothing saved yet", "Tap the bookmark on any recipe to keep it here."],
+    all: ["Nothing here yet", "Tap the bookmark on any recipe to keep it here."],
+    fav: ["No favorites yet", "Tap the bookmark on any recipe to keep it here."],
     made: ["Nothing cooked yet", "Finish Cook Mode and tap “I made this”."],
     recent: ["No recent recipes", "Recipes you open will show up here."],
   };
+  const days = Array.from({ length: 5 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k); return d; });
+  const left = store.grocery.filter((g) => !g.done).length;
   return (
     <>
-      <div className="n-chips">
-        {[["saved", "Saved"], ["made", "Made it"], ["recent", "Recent"]].map(([k, l]) => <button key={k} className={"n-chip" + (filter === k ? " on" : "")} onClick={() => setFilter(k)}>{l}</button>)}
+      <div className="n-chips" style={{ paddingTop: 0 }}>
+        {[["all", "All"], ["fav", "Favorites"], ["made", "Made it"], ["recent", "Recent"]].map(([k, l]) => <button key={k} className={"n-chip" + (filter === k ? " on" : "")} onClick={() => setFilter(k)}>{l}</button>)}
         {cols.map((c) => <button key={c} className={"n-chip" + (filter === c ? " on" : "")} onClick={() => setFilter(c)}>{c}</button>)}
         <button className="n-chip" onClick={() => setAdding(true)}>+ New</button>
       </div>
@@ -284,14 +287,35 @@ function Book({ store, filter, setFilter, openRecipe, goSearch, toast }) {
           <button className="n-go" type="submit">Create</button>
         </form>
       )}
-      {cols.includes(filter) && <div style={{ textAlign: "right", margin: "6px 0 0" }}><button className="n-chip sm" style={{ border: "none", background: "none", color: "#b91c1c" }} onClick={() => { store.deleteCollection(filter); setFilter("saved"); }}>Delete collection</button></div>}
-      <div style={{ marginTop: 14 }}>
+      <div className="n-week">
+        <button className="n-wh" onClick={() => setSeg("plan")}><b>This week</b><span>Meal plan ›</span></button>
+        <div className="n-wd">
+          {days.map((d, k) => {
+            const p = store.plan[dk(d)];
+            return (
+              <button key={k} onClick={() => (p ? openRecipe(p) : setSeg("plan"))} aria-label={p ? p.name : "Plan a meal"}>
+                <span>{DAYS[(d.getDay() + 6) % 7]}</span>
+                <i>{p ? <Photo name={p.name} src={p.image} /> : <I.plus />}</i>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {cols.includes(filter) && <div style={{ textAlign: "right", margin: "6px 0 0" }}><button className="n-chip sm" style={{ border: "none", background: "none", color: "#b91c1c" }} onClick={() => { store.deleteCollection(filter); setFilter("all"); }}>Delete collection</button></div>}
+      <div style={{ marginTop: 8 }}>
         {list.length === 0 && (
           <div className="n-empty"><b>{(empty[filter] || ["Empty collection", "Open a recipe and tap Collection to add it here."])[0]}</b>{(empty[filter] || ["", "Open a recipe and tap Collection to add it here."])[1]}
             <button className="n-btn soft sm" style={{ marginTop: 14 }} onClick={() => goSearch("")}>Find something to cook</button></div>
         )}
-        {list.map((d, i) => <DishRow key={d.name + i} d={d} onOpen={openRecipe} right={filter === "saved" ? <span className="n-ico on" style={{ width: 34, height: 34 }}><I.bookmark a /></span> : null} />)}
+        {list.map((d, i) => (
+          <div key={d.name + i} role="button" tabIndex={0} className="n-lr" onClick={() => openRecipe(d)}>
+            <div className="n-th"><Photo name={d.name} src={d.image} emoji={d.emoji || "🍽️"} /></div>
+            <div className="n-bd"><b>{d.name}</b>{d.time ? <div className="n-meta"><I.clock /> {d.time} min</div> : null}</div>
+            <span role="button" tabIndex={0} aria-label={store.isSaved(d.name) ? "Remove from cookbook" : "Save"} className="n-bm" onClick={(e) => { e.stopPropagation(); store.saveDish(d); }}><I.bookmark a={store.isSaved(d.name)} /></span>
+          </div>
+        ))}
       </div>
+      <button className="n-btn ghost" style={{ marginTop: 14 }} onClick={() => setSeg("groc")}><I.cart /> Shopping list{left > 0 && <span className="n-dot">{left}</span>}</button>
     </>
   );
 }
