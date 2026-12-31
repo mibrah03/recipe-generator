@@ -6,6 +6,8 @@ import About from './About.jsx'
 import Contact from './Contact.jsx'
 import Terms from './Terms.jsx'
 import Guides from './Guides.jsx'
+import NativeApp from './NativeApp.jsx'
+import { IS_APP } from './native/lib.js'
 
 const path = window.location.pathname;
 
@@ -15,7 +17,7 @@ const Component =
   path === '/contact' ? Contact :
   path === '/terms' ? Terms :
   (path === '/guides' || path.startsWith('/guides/')) ? Guides :
-  App;
+  (IS_APP ? NativeApp : App);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
